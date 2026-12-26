@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>CD 11 · 皇后乐队《白金精选》第三张（Greatest Hits III）</title>
+<style>
+  :root {
+    --bg: #faf8f5;
+    --card: #ffffff;
+    --text: #1f1f1f;
+    --sub: #4d4d52;
+    --muted: #828287;
+    --border: rgba(0, 0, 0, 0.08);
+    --base-size: 17px;
+  }
+  body.fs-lg { --base-size: 20px; }
+  body.fs-xl { --base-size: 23px; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    font-size: var(--base-size);
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+    padding-bottom: 52px;
+  }
+  .topbar {
+    position: sticky; top: 0; z-index: 20;
+    background: rgba(250, 248, 245, 0.94);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border);
+    padding: 10px 16px;
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  }
+  .nav-back {
+    text-decoration: none; color: var(--text); font-size: 15px; font-weight: 600;
+    display: inline-flex; align-items: center; gap: 4px;
+  }
+  .font-switcher {
+    display: inline-flex; background: rgba(0,0,0,0.06); padding: 3px; border-radius: 99px; gap: 2px;
+  }
+  .font-switcher button {
+    border: none; background: transparent; padding: 5px 11px; border-radius: 99px;
+    font-size: 13px; color: var(--sub); cursor: pointer; font-weight: 500;
+  }
+  .font-switcher button.active {
+    background: #fff; color: var(--text); font-weight: 700;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.1);
+  }
+  .container { max-width: 700px; margin: 0 auto; padding: 18px 16px; }
+  .hero {
+    border-radius: 20px; padding: 22px 20px; color: #fff;
+    box-shadow: 0 10px 28px rgba(0,0,0,0.12);
+    margin-bottom: 18px;
+  }
+  .hero-badge {
+    display: inline-block; background: rgba(255,255,255,0.22);
+    padding: 3px 11px; border-radius: 99px; font-size: 13px; font-weight: 700;
+    letter-spacing: 0.05em; margin-bottom: 10px;
+  }
+  .hero h1 { margin: 0 0 6px; font-size: 1.38em; line-height: 1.35; }
+  .hero-en { font-size: 0.78em; opacity: 0.88; margin-bottom: 10px; }
+  .hero-meta { font-size: 0.82em; opacity: 0.94; font-weight: 500; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+  .tag {
+    background: rgba(255,255,255,0.2); padding: 3px 10px;
+    border-radius: 99px; font-size: 13px; font-weight: 500;
+  }
+  .intro-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 18px; padding: 18px 20px; margin-bottom: 18px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.03);
+  }
+  .intro-block + .intro-block {
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px dashed rgba(0,0,0,0.09);
+  }
+  .intro-label {
+    font-size: 0.82em; font-weight: 700; color: var(--accent-c, #7b4b2a);
+    letter-spacing: 0.04em; margin-bottom: 5px;
+  }
+  .intro-text { margin: 0; color: var(--text); font-size: 0.95em; line-height: 1.75; }
+  .note-card {
+    background: #f6efe6; border: 1px solid rgba(123, 75, 42, 0.16);
+    border-radius: 16px; padding: 15px 18px; margin-bottom: 20px;
+  }
+  .note-title {
+    font-size: 0.86em; font-weight: 700; color: #7b4b2a; margin-bottom: 6px;
+  }
+  .note-text {
+    margin: 0; font-size: 0.9em; color: #4a3a2c; line-height: 1.7;
+  }
+  .sec-title {
+    font-size: 1.08em; font-weight: 700; margin: 4px 0 12px 4px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .sec-hint { font-size: 13px; font-weight: 400; color: var(--muted); }
+  .group-banner {
+    margin: 20px 0 10px;
+    padding: 8px 14px;
+    border-radius: 12px;
+    background: rgba(0,0,0,0.045);
+    border-left: 4px solid var(--accent-c, #7b4b2a);
+    font-size: 0.88em;
+    font-weight: 700;
+    color: var(--text);
+  }
+  .track-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 16px; padding: 16px 18px; margin-bottom: 13px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.025);
+  }
+  .track-head {
+    display: flex; align-items: baseline; gap: 10px;
+  }
+  .track-num {
+    font-size: 1.05em; font-weight: 800; font-variant-numeric: tabular-nums;
+    min-width: 28px; flex-shrink: 0;
+  }
+  .track-cn { font-weight: 700; font-size: 1.05em; flex: 1; line-height: 1.38; }
+  .track-dur {
+    font-size: 0.78em; color: var(--muted); font-variant-numeric: tabular-nums; flex-shrink: 0;
+  }
+  .track-en {
+    font-size: 0.75em; color: var(--muted); margin: 3px 0 9px 38px; line-height: 1.4;
+  }
+  .track-desc {
+    margin: 0 0 0 38px; color: var(--sub); font-size: 0.93em; line-height: 1.72;
+  }
+  /* Collapsible lyric guide */
+  .lyric-box {
+    margin: 11px 0 0 38px;
+    border-radius: 12px;
+    background: #faf6f1;
+    border: 1px solid rgba(0, 0, 0, 0.07);
+    overflow: hidden;
+  }
+  .lyric-box summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 9px 13px;
+    font-size: 0.84em;
+    font-weight: 700;
+    color: var(--accent-c, #8b1e3f);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .lyric-box summary::-webkit-details-marker { display: none; }
+  .lyric-box summary::after {
+    content: "展开 ▾";
+    font-size: 0.9em;
+    font-weight: 600;
+    opacity: 0.85;
+  }
+  .lyric-box[open] summary::after {
+    content: "收起 ▴";
+  }
+  .lyric-box[open] summary {
+    border-bottom: 1px dashed rgba(0, 0, 0, 0.09);
+  }
+  .lyric-body {
+    padding: 12px 14px 14px;
+    font-size: 0.88em;
+    line-height: 1.68;
+    color: #3a3532;
+  }
+  .lyric-sec-label {
+    font-size: 0.86em;
+    font-weight: 700;
+    color: var(--accent-c, #8b1e3f);
+    margin-bottom: 4px;
+  }
+  .lyric-summary {
+    margin: 0 0 11px;
+  }
+  .quote-item {
+    background: #ffffff;
+    border-left: 3px solid var(--accent-c, #8b1e3f);
+    border-radius: 8px;
+    padding: 8px 11px;
+    margin-top: 7px;
+  }
+  .quote-en {
+    font-size: 0.9em;
+    color: #5c5652;
+    font-style: italic;
+    line-height: 1.45;
+  }
+  .quote-cn {
+    font-size: 0.96em;
+    color: #1f1f1f;
+    font-weight: 600;
+    margin-top: 2px;
+    line-height: 1.5;
+  }
+  .footer-nav {
+    margin-top: 28px; text-align: center; font-size: 14px; color: var(--muted);
+  }
+  .footer-nav a {
+    display: inline-block; margin-top: 8px; padding: 10px 22px;
+    background: #fff; border: 1px solid var(--border); border-radius: 99px;
+    color: var(--text); text-decoration: none; font-weight: 600;
+  }
+  .idx-card {
+    display: block; text-decoration: none; color: inherit;
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 16px; padding: 16px 18px; margin-bottom: 12px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.03);
+    border-left: 6px solid var(--accent-c, #333);
+  }
+  .idx-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
+  .idx-num { font-size: 13px; font-weight: 800; color: var(--accent-c, #333); }
+  .idx-meta { font-size: 13px; color: var(--muted); }
+  .idx-title { font-size: 1.08em; font-weight: 700; margin-bottom: 4px; }
+  .idx-artist { font-size: 0.85em; color: var(--sub); }
+</style>
+</head>
+<body>
+<div class="topbar">
+  <a class="nav-back" href="./index.html">‹ 全部 CD 目录</a>
+  <div class="font-switcher" aria-label="字体大小">
+    <button data-sz="md">标准</button>
+    <button data-sz="lg">大字</button>
+    <button data-sz="xl">特大</button>
+  </div>
+</div>
+<div class="container">
+  <div class="hero" style="background:linear-gradient(135deg, #5a3d7a, #1f242d);">
+    <div class="hero-badge">CD 11</div>
+    <h1>皇后乐队《白金精选》第三张（Greatest Hits III）</h1>
+    <div class="hero-en">Queen+ - Greatest Hits III (2011 Japanese SHM-CD Remaster, UICX-75013)</div>
+    <div class="hero-meta">Queen / Freddie Mercury / 传奇巨星致敬合唱<br/>17 首 · 74 分钟 · 含弗雷迪个人名曲与巨星现场</div>
+    <div class="tags"><span class="tag">弗雷迪独唱</span><span class="tag">巨星致敬</span><span class="tag">含歌词含义</span></div>
+  </div>
+  <div class="intro-card" style="--accent-c:#5a3d7a">
+    <div class="intro-block">
+      <div class="intro-label">唱片背景与故事</div>
+      <p class="intro-text">《白金精选》三部曲的压轴收官盘（原版发行于 1999 年），是一张既充满传奇跨界火花、又满含深情怀念的特别合集！它专门补齐了前两张没收进来的三大宝藏：① **弗雷迪·墨丘利个人单飞最负盛名的 3 首神曲**（《Barcelona》《Living On My Own》《The Great Pretender》）；② **巨星致敬现场**（埃尔顿·约翰、乔治·迈克尔与皇后乐队的巅峰合唱）；③ 弗雷迪离世前最后录音整理而成的遗作专辑《Made in Heaven》精华，以及队友献给他的悼念曲。</p>
+    </div>
+    <div class="intro-block">
+      <div class="intro-label">这张盘的听感亮点</div>
+      <p class="intro-text">这张盘最催泪也最令人赞叹的瞬间非常多：第 3 首《Barcelona》是弗雷迪与世界级歌剧女高音卡巴耶的奥运跨界封神之作；第 5 首乔治·迈克尔在弗雷迪致敬演唱会上翻唱的《Somebody To Love》被公认为摇滚史最伟大翻唱之一；而第 16 首《These Are The Days Of Our Lives》则是弗雷迪生前留给全世界的最后一声温柔告别。</p>
+    </div>
+    <div class="intro-block">
+      <div class="intro-label">居家聆听小贴士</div>
+      <p class="intro-text">相比前两张的狂放摇滚，第三张整体氛围更加温暖、抒情与深情，白天和傍晚听都非常舒服。每首歌下方同样配有可折叠的「歌词含义与经典金句」，点开就能读懂每首名作背后的动人故事。</p>
+    </div>
+  </div>
+  <div class="sec-title">
+    <span>曲目详解</span>
+    <span class="sec-hint">曲号与 CD 机屏幕一致</span>
+  </div>
+  
+        <div class="track-card">
+          <div class="track-head">
+            <span class="track-num" style="color:#5a3d7a">01</span>
+            <span class="track-cn">演出必须继续（埃尔顿·约翰现场版）</span>
+            <span class="track-dur">04:36</span>
+          </div>
+          <div class="track-en">The Show Must Go On [Queen with Elton John]</div>
+          <p class="track-desc">1997 年巴黎一场特别慈善演出上的珍贵现场录音！弗雷迪生前挚友埃尔顿·约翰（Elton John）亲自登台，与布莱恩·梅、罗杰·泰勒和约翰·迪肯（这也是贝斯手迪肯退休前最后一次登台）联手唱响这首绝唱，满载老友间的惺惺相惜。</p>
+          <details class="lyric-box" style="--accent-c:#5a3d7a">
+            <summary>📖 歌词含义与经典金句</summary>
+            <div class="lyric-body">
+              <div class="lyric-sec-label">这首歌在唱什么</div>
+              <p class="lyric-summary">面对挚友离去与人生风浪，依然高昂头颅微笑前行——“无论心底多么不舍与破碎，舞台上的演出必须继续下去。”</p>
+              <div class="lyric-sec-label">边听边认 · 经典金句中英对照</div>
+              
+          <div class="quote-item">
+            <div class="quote-en">The show must go on! Inside my heart is breaking, but my smile still stays on.</div>
+            <div class="quote-cn">演出必须继续！纵然心碎，微笑依然不会褪去。</div>
+          </div>
+            </div>
+          </details>
+        </div>
+        <div class="track-card">
+          <div class="track-head">
+            <span class="track-num" style="color:#5a3d7a">02</span>
+            <span class="track-cn">重压之下（Rah 混音版）</span>
+            <span class="track-dur">04:09</span>
+          </div>
+          <div class="track-en">Under Pressure (Rah Mix) [Queen with David Bowie]</div>
+          <p class="track-desc">1999 年全新重新混音制作的版本，保留了弗雷迪与大卫·鲍伊经典对唱的灵魂，同时加入了更具现代节拍感与层次感的鼓点和弦乐铺陈，听感焕然一新。</p>
+          <details class="lyric-box" style="--accent-c:#5a3d7a">
+            <summary>📖 歌词含义与经典金句</summary>
+            <div class="lyric-body">
+              <div class="lyric-sec-label">这首歌在唱什么</div>
+              <p class="lyric-summary">在生活的重重压力与隔阂之中，呼唤人与人之间多一份善意与拥抱：“再给爱一次机会吧。”</p>
+              <div class="lyric-sec-label">边听边认 · 经典金句中英对照</div>
+              
+          <div class="quote-item">
+            <div class="quote-en">This is our last dance, this is ourselves under pressure.</div>
+            <div class="quote-cn">这是我们的最后一支舞，也是重压之下最真实的我们。</div>
+          </div>
+            </div>
+          </details>
+        </div>
+        <div class="track-card">
+          <div class="track-head">
+            <span class="track-num" style="color:#5a3d7a">03</span>
+            <span class="track-cn">巴塞罗那（弗雷迪个人名曲）</span>
+            <span class="track-dur">04:25</span>
+          </div>
+          <div class="track-en">Barcelona [Freddie Mercury with Montserrat Caballé]</div>
+          <p class="track-desc">弗雷迪·墨丘利个人音乐生涯最辉煌的跨界杰作！他圆梦与崇拜多年的西班牙传奇歌剧女高音蒙茨拉特·卡巴耶合作，将摇滚声线与古典美声完美融合，并成为 1992 年巴塞罗那奥运会响彻全球的传奇名曲。</p>
+          <details class="lyric-box" style="--accent-c:#5a3d7a">
+            <summary>📖 歌词含义与经典金句</summary>
+            <div class="lyric-body">
+              <div class="lyric-sec-label">这首歌在唱什么</div>
+              <p class="lyric-summary">以宏伟如交响歌剧的气势，热情赞美阳光灿烂的地中海名城巴塞罗那，以及两位不同领域艺术家惺惺相惜、梦想成真的喜悦。</p>
+              <div class="lyric-sec-label">边听边认 · 经典金句中英对照</div>
+              
+          <div class="quote-item">
+            <div class="quote-en">Barcelona! It was the first time that we met.</div>
+            <div class="quote-cn">巴塞罗那！那是我们初次相遇的地方。</div>
+          </div>
+          <div class="quote-item">
+            <div class="quote-en">If God is willing, we will meet again, someday.</div>
+            <div class="quote-cn">若天意垂怜，终有一天我们会再次重逢。</div>
+          </div>
+            </div>
+          </details>
+        </div>
+        <div class="track-card">
+          <div class="track-head">
+            <span class="track-num" style="color:#5a3d7a">04</span>
+            <span class="track-cn">太多的爱会伤人</span>
+            <span class="track-dur">04:19</span>
+          </div>
+          <div class="track-en">Too Much Love Will Kill You</div>
+          <p class="track-desc">由布莱恩·梅参与创作、弗雷迪深情献唱，收录于 1995 年遗作专辑《Made in Heaven》。当年在 1992 年致敬演唱会上就曾听哭无数观众，弗雷迪的嗓音在这里温柔克制却字字戳心。</p>
+          <details class="lyric-box" style="--accent-c:#5a3d7a">
+            <summary>📖 歌词含义与经典金句</summary>
+            <div class="lyric-body">
+              <div class="lyric-sec-label">这首歌在唱什么</div>
+              <p class="lyric-summary">唱出陷入进退两难的情感挣扎时的痛苦与无奈：爱得太深、又不知该如何抉择时，反而会让彼此遍体鳞伤。</p>
+              <div class="lyric-sec-label">边听边认 · 经典金句中英对照</div>
+              
+          <div class="quote-item">
+            <div class="quote-en">Too much love will kill you, if you can&#x27;t make up your mind.</div>
+            <div class="quote-cn">如果迟迟无法抉择，过满的爱反而会灼伤自己。</div>
+          </div>
+            </div>
+          </details>
+        </div>
+        <div class="track-card">
+          <div class="track-head">
+            <span class="track-num" style="color:#5a3d7a">05</span>
+            <span class="track-cn">找一个去爱的人（乔治·迈克尔现场版）</span>
+            <span class="track-dur">05:08</span>
+          </div>
+          <div class="track-en">Somebody To Love [Queen with George Michael]</div>
+          <p class="track-desc">1992 年温布利球场弗雷迪致敬演唱会上公认的“封神名场面”！英国巨星乔治·迈克尔（George Michael）用媲美原唱的震撼爆发力与福音灵魂唱腔，把这首高难度名曲演绎得荡气回肠，连皇后队友都赞叹不已。</p>
+          <details class="lyric-box" style="--accent-c:#5a3d7a">
+            <summary>📖 歌词含义与经典金句</summary>
+            <div class="lyric-body">
+              <div class="lyric-sec-label">这首歌在唱什么</div>
+              <p class="lyric-summary">在万人体育场里化作最炽热的福音祈祷：“请帮我找一个真心去爱、也值得去爱的人吧！”</p>
+              <div class="lyric-sec-label">边听边认 · 经典金句中英对照</div>
+              
+          <div class="quote-item">
+            <div class="quote-en">Can anybody find me somebody to love?</div>
+            <div class="quote-cn">有谁能帮我找到一个可以去爱的人？</div>
+          </div>
+            </div>
+          </details>
+        </div>
+        <div class="track-card">
+          <div class="track-head">
+            <span class="track-num" style="color:#5a3d7a">06</span>
+            <span class="track-cn">你骗不了我</span>
+            <span class="track-dur">05:23</span>
+          </div>
+          <div class="track-en">You Don&#x27;t Fool Me</div>
+          <p class="track-desc">《Made in Heaven》专辑中最神奇的一首作品！弗雷迪当年在录音棚里随口即兴唱了几句片段，制作人 David Richards 在他去世后，竟像拼图一样用这几句珍贵人声搭建出一整首时髦迷人、律动感十足的流行舞曲！</p>
+          <details class="lyric-box" style="--accent-c:#5a3d7a">
+            <summary>📖 歌词含义与经典金句</summary>
+            <div class="lyric-body">
+              <div class="lyric-sec-label">这首歌在唱什么</div>
+              <p class="lyric-summary">以冷静清醒又带点洒脱的口吻唱出看穿一段虚情假意后的释然：“别再演戏了，你骗不了我。”</p>
+              <div class="lyric-sec-label">边听边认 · 经典金句中英对照</div>
+              
+          <div class="quote-item">
+            <div class="quote-en">You don&#x27;t fool me, I can see right through you.</div>
+            <div class="quote-cn">你骗不了我，我早已看透你的心思。</div>
+          </div>
+            </div>
+          </details>
+        </div>
+        <div class="track-card">
+          <div class="track-head">
+            <span class="track-num" style="color:#5a3d7a">07</span>
+            <span class="track-cn">每个人的天堂</span>
+            <span class="track-dur">04:38</span>
+          </div>
+          <div class="track-en">Heaven For Everyone</div>
+          <p class="track-desc">原为鼓手罗杰·泰勒副团体的作品，当年特邀弗雷迪客串主唱，后来由皇后乐队重新精心编配收录于《Made in Heaven》。旋律开阔柔和，带着一种俯瞰人间的温柔与慈悲。</p>
+          <details class="lyric-box" style="--accent-c:#5a3d7a">
+            <summary>📖 歌词含义与经典金句</summary>
+            <div class="lyric-body">
+              <div class="lyric-sec-label">这首歌在唱什么</div>
+              <p class="lyric-summary">温柔地感叹这颗蔚蓝星球本该是所有人的天堂，只可惜人们常常忘记珍惜与彼此善待：“这本来可以是属于每个人的天堂啊。”</p>
+              <div class="lyric-sec-label">边听边认 · 经典金句中英对照</div>
+              
+          <div class="quote-item">
+            <div class="quote-en">This could be heaven for everyone!</div>
+            <div class="quote-cn">这本可以是属于每个人的天堂！</div>
+          </div>
+            </div>
+          </details>
+        </div>
+        <div class="track-card">
+          <div class="track-head">
+            <span class="track-num" style="color:#5a3d7a">08</span>
+            <span class="track-cn">爱的箴言</span>
+            <span class="track-dur">04:29</span>
+          </div>
+          <div class="track-en">Las Palabras De Amor (The Words Of Love)</div>
+          <p class="track-desc">布莱恩·梅在 1982 年受南美巡演与马岛战争触动而写下的深情慢板，副歌穿插着温柔的西班牙语“Las palabras de amor（爱的言语）”，柔美清澈、百听不厌。</p>
+          <details class="lyric-box" style="--accent-c:#5a3d7a">
+            <summary>📖 歌词含义与经典金句</summary>
+            <div class="lyric-body">
+              <div class="lyric-sec-label">这首歌在唱什么</div>
+              <p class="lyric-summary">呼吁在充满动荡与离别的年代里，轻声说出那些温柔的话语、不要忘记彼此：“哪怕我们相隔千里，爱的言语依然把我们紧紧相连。”</p>
+              <div class="lyric-sec-label">边听边认 · 经典金句中英对照</div>
+              
+          <div class="quote-item">
+            <div class="quote-en">Don&#x27;t touch me now, don&#x27;t hold me now, don&#x27;t break the spell, darling, now you are near.</div>
+            <div class="quote-cn">此刻轻声细语就好，别打破这美好的魔力。</div>
+          </div>
+          <div class="quote-item">
+            <div class="quote-en">Las palabras de amor, let me hear the words of love.</div>
+            <div class="quote-cn">（西英）爱的箴言，让我听见你温柔的爱语。</div>
+          </div>
+            </div>
+          </details>
+        </div>
+        <div class="track-card">
+          <div class="track-head">
+            <span class="track-num" style="color:#5a3d7a">09</span>
+            <span class="track-cn">因你而前行（布莱恩·梅独唱）</span>
+            <span class="track-dur">04:10</span>
+          </div>
+          <div class="track-en">Driven By You [Brian May]</div>
+          <p class="track-desc">吉他手布莱恩·梅最出名的个人单飞代表作！原本是为福特汽车广告创作的曲子，结果因为旋律太燃太好听，直接冲上英国单曲榜前十。布莱恩标志性的华丽红吉他音色一响起便极具辨识度。</p>
+          <details class="lyric-box" style="--accent-c:#5a3d7a">
+            <summary>📖 歌词含义与经典金句</summary>
+            <div class="lyric-body">
+              <div class="lyric-sec-label">这首歌在唱什么</div>
+              <p class="lyric-summary">表面像一首驰骋公路的驾驶之歌，实则唱的是内心那份推动自己不断向前的爱与信念：“我所做的一切，都是因你而驱动。”</p>
+              <div class="lyric-sec-label">边听边认 · 经典金句中英对照</div>
+              
+          <div class="quote-item">
+            <div class="quote-en">Everything I do is driven by you!</div>
+            <div class="quote-cn">我所做的一切，都因你而充满动力！</div>
+          </div>
+            </div>
+          </details>
+        </div>
+        <div class="track-card">
+          <div class="track-head">
+            <span class="track-num" style="color:#5a3d7a">10</span>
+            <span class="track-cn">独自生活（弗雷迪个人冠军单曲）</span>
+            <span class="track-dur">03:37</span>
+          </div>
+          <div class="track-en">Living On My Own [Freddie Mercury]</div>
+          <p class="track-desc">弗雷迪 1985 年首张个人专辑《Mr. Bad Guy》里的经典曲目，1993 年经混音重新发行后一举夺得英国单曲榜冠军！轻快的钢琴舞曲节拍搭配弗雷迪标志性的即兴“Dee-do-de-de”拟声哼唱，复古又欢乐。</p>
+          <details class="lyric-box" style="--accent-c:#5a3d7a">
+            <summary>📖 歌词含义与经典金句</summary>
+            <div class="lyric-body">
+              <div class="lyric-sec-label">这首歌在唱什么</div>
+              <p class="lyric-summary">用欢快热闹的舞曲节奏，反衬出一个人独自生活时的孤单与渴望陪伴：“有时候觉得自己要孤零零过一辈子，但我没有时间沉溺悲伤，先跳起来再说！”</p>
+              <div class="lyric-sec-label">边听边认 · 经典金句中英对照</div>
+              
+          <div class="quote-item">
+            <div class="quote-en">Sometimes I feel I&#x27;m gonna break down and cry, nowhere to go, nothing to do with my time.</div>
+            <div class="quote-cn">有时也会觉得孤单想哭，不知该去往何方。</div>
+          </div>
+          <div class="quote-item">
+            <div class="quote-en">I get lonely, lonely, lonely, yeah, living on my own.</div>
+            <div class="quote-cn">独自生活着，偶尔也会感到孤单。</div>
+          </div>
+            </div>
+          </details>
+        </div>
+        <div class="track-card">
+          <div class="track-head">
+            <span class="track-num" style="color:#5a3d7a">11</span>
+            <span class="track-cn">让我活下去</span>
+            <span class="track-dur">04:46</span>
+          </div>
+          <div class="track-en">Let Me Live</div>
+          <p class="track-desc">皇后乐队极其罕见的一首“三人接力主唱”作品！弗雷迪先唱第一段，鼓手罗杰·泰勒接唱第二段，吉他手布莱恩·梅唱第三段，再配上澎湃的福音女声合唱团，温暖大气、充满重生的力量。</p>
+          <details class="lyric-box" style="--accent-c:#5a3d7a">
+            <summary>📖 歌词含义与经典金句</summary>
+            <div class="lyric-body">
+              <div class="lyric-sec-label">这首歌在唱什么</div>
+              <p class="lyric-summary">像一首走出阴霾后的自由颂歌：告别过去消耗自己的关系与痛苦，大声宣告“放开我，让我重新自由呼吸、重新好好活一次！”</p>
+              <div class="lyric-sec-label">边听边认 · 经典金句中英对照</div>
+              
+          <div class="quote-item">
+            <div class="quote-en">Take another little piece of my heart, now baby, oh, and let me live!</div>
+            <div class="quote-cn">放手吧，让我重新自由地活下去！</div>
+          </div>
+            </div>
+          </details>
+        </div>
+        <div class="track-card">
+          <div class="track-head">
+            <span class="track-num" style="color:#5a3d7a">12</span>
+            <span class="track-cn">伟大的伪装者（弗雷迪个人名曲）</span>
+            <span class="track-dur">03:26</span>
+          </div>
+          <div class="track-en">The Great Pretender [Freddie Mercury]</div>
+          <p class="track-desc">弗雷迪 1987 年翻唱自 1955 年黑人合唱团 The Platters 的经典老歌！他在 MV 里幽默回顾了自己过往所有经典舞台造型，这首歌几乎成了他一生舞台人生的写照——把最华丽的笑容留给观众。</p>
+          <details class="lyric-box" style="--accent-c:#5a3d7a">
+            <summary>📖 歌词含义与经典金句</summary>
+            <div class="lyric-body">
+              <div class="lyric-sec-label">这首歌在唱什么</div>
+              <p class="lyric-summary">唱尽台上光鲜亮丽、台下默默咽下孤独的心声：“是的，我就是个伟大的伪装者，假装一切都很好，用微笑藏起心底所有的思念与泪水。”</p>
+              <div class="lyric-sec-label">边听边认 · 经典金句中英对照</div>
+              
+          <div class="quote-item">
+            <div class="quote-en">Oh yes, I&#x27;m the great pretender, pretending that I&#x27;m doing well.</div>
+            <div class="quote-cn">是的，我就是那个伟大的伪装者，假装自己一切都好。</div>
+          </div>
+          <div class="quote-item">
+            <div class="quote-en">Too real when I feel what my heart can&#x27;t conceal.</div>
+            <div class="quote-cn">可心底藏不住的情感，却是如此真实。</div>
+          </div>
+            </div>
+          </details>
+        </div>
+        <div class="track-card">
+          <div class="track-head">
+            <span class="track-num" style="color:#5a3d7a">13</span>
+            <span class="track-cn">宇宙王子</span>
+            <span class="track-dur">03:32</span>
+          </div>
+          <div class="track-en">Princes Of The Universe</div>
+          <p class="track-desc">电影《挑战者》的另一首高燃主打歌！弗雷迪一人包办词曲，硬派炫酷的吉他与多变激烈的节拍充满王者霸气，MV 里他甚至在片场拿着话筒架和电影主角挥剑对决，酷劲十足。</p>
+          <details class="lyric-box" style="--accent-c:#5a3d7a">
+            <summary>📖 歌词含义与经典金句</summary>
+            <div class="lyric-body">
+              <div class="lyric-sec-label">这首歌在唱什么</div>
+              <p class="lyric-summary">豪迈霸气地宣告无所畏惧的王者气概：“我们生来就是国王，是宇宙的王子，没有任何对手能阻挡我们的传奇！”</p>
+              <div class="lyric-sec-label">边听边认 · 经典金句中英对照</div>
+              
+          <div class="quote-item">
+            <div class="quote-en">Here we are, born to be kings, we&#x27;re the princes of the universe!</div>
+            <div class="quote-cn">我们站在这里，生来为王，我们是宇宙的王子！</div>
+          </div>
+            </div>
+          </details>
+        </div>
+        <div class="track-card">
+          <div class="track-head">
+            <span class="track-num" style="color:#5a3d7a">14</span>
+            <span class="track-cn">又一个倒下了（嘻哈混音版）</span>
+            <span class="track-dur">04:21</span>
+          </div>
+          <div class="track-en">Another One Bites The Dust [Queen with Wyclef Jean]</div>
+          <p class="track-desc">1998 年为电影《晶兵总动员》全新打造的跨界混音版！美国嘻哈音乐人怀克里夫·让（Wyclef Jean）在皇后经典贝斯律动之上加入说唱与节奏编排，赋予老金曲全新的街头动感。</p>
+          <details class="lyric-box" style="--accent-c:#5a3d7a">
+            <summary>📖 歌词含义与经典金句</summary>
+            <div class="lyric-body">
+              <div class="lyric-sec-label">这首歌在唱什么</div>
+              <p class="lyric-summary">延续原版所向披靡的自信气场，用新世代说唱向皇后乐队的传奇节奏致敬。</p>
+              <div class="lyric-sec-label">边听边认 · 经典金句中英对照</div>
+              
+          <div class="quote-item">
+            <div class="quote-en">Another one bites the dust!</div>
+            <div class="quote-cn">又一个对手倒下了！</div>
+          </div>
+            </div>
+          </details>
+        </div>
+        <div class="track-card">
+          <div class="track-head">
+            <span class="track-num" style="color:#5a3d7a">15</span>
+            <span class="track-cn">唯独没有你（天妒英才）</span>
+            <span class="track-dur">04:11</span>
+          </div>
+          <div class="track-en">No-One But You (Only The Good Die Young)</div>
+          <p class="track-desc">皇后乐队在弗雷迪离世六年后的 1997 年，由剩余三位成员（布莱恩·梅、罗杰·泰勒、约翰·迪肯）共同录制并献给弗雷迪的深情悼念之作，也是三人最后一次以皇后名义进棚录新歌，感人至深。</p>
+          <details class="lyric-box" style="--accent-c:#5a3d7a">
+            <summary>📖 歌词含义与经典金句</summary>
+            <div class="lyric-body">
+              <div class="lyric-sec-label">这首歌在唱什么</div>
+              <p class="lyric-summary">布莱恩与罗杰轮流用质朴真挚的嗓音追忆早逝的挚友：“手握着依然温热的回忆，仿佛你从未走远；世上或许真有天妒英才，而这杯酒，只敬唯独缺席的你。”</p>
+              <div class="lyric-sec-label">边听边认 · 经典金句中英对照</div>
+              
+          <div class="quote-item">
+            <div class="quote-en">And another good situation, only the good die young.</div>
+            <div class="quote-cn">美好总是太匆匆，似乎只有善良耀眼的灵魂才会早早离去。</div>
+          </div>
+          <div class="quote-item">
+            <div class="quote-en">All the best memories are yours and mine.</div>
+            <div class="quote-cn">最珍贵的回忆，永远属于你和我。</div>
+          </div>
+            </div>
+          </details>
+        </div>
+        <div class="track-card">
+          <div class="track-head">
+            <span class="track-num" style="color:#5a3d7a">16</span>
+            <span class="track-cn">这就是我们生命中的时光</span>
+            <span class="track-dur">04:22</span>
+          </div>
+          <div class="track-en">These Are The Days Of Our Lives</div>
+          <p class="track-desc">弗雷迪生前拍摄的最后一支黑白 MV，也是乐迷公认最催泪的皇后金曲！在 MV 的最后两秒，已经瘦弱不堪的弗雷迪直视镜头，露出温柔的微笑，轻声说出那句“I still love you（我依然爱你们）”，成为人类音乐史上最令人心碎又温暖的告别。</p>
+          <details class="lyric-box" style="--accent-c:#5a3d7a">
+            <summary>📖 歌词含义与经典金句</summary>
+            <div class="lyric-body">
+              <div class="lyric-sec-label">这首歌在唱什么</div>
+              <p class="lyric-summary">像一位老友翻开泛黄的相册，温柔回望青春年少时的欢笑与并肩同行：“那些日子早已远去，但有一件事永远不会改变——当我回首往事，我依然深深爱着你。”</p>
+              <div class="lyric-sec-label">边听边认 · 经典金句中英对照</div>
+              
+          <div class="quote-item">
+            <div class="quote-en">Those were the days of our lives, the bad things in life were so few.</div>
+            <div class="quote-cn">那是我们生命中最美好的时光，烦恼少得可怜。</div>
+          </div>
+          <div class="quote-item">
+            <div class="quote-en">When I look and I find, I still love you.</div>
+            <div class="quote-cn">当我回首望去，我发现自己依然深深爱着你。</div>
+          </div>
+            </div>
+          </details>
+        </div>
+        <div class="track-card">
+          <div class="track-head">
+            <span class="track-num" style="color:#5a3d7a">17</span>
+            <span class="track-cn">感谢上帝，圣诞节到了</span>
+            <span class="track-dur">04:22</span>
+          </div>
+          <div class="track-en">Thank God It&#x27;s Christmas</div>
+          <p class="track-desc">1984 年皇后乐队专门为节日录制的温暖圣诞金曲！清脆欢快的雪橇铃铛声与温馨复古的合成器瞬间点亮冬日客厅，让整套三张《白金精选》在温暖祥和的节日祝福中画上圆满句点。</p>
+          <details class="lyric-box" style="--accent-c:#5a3d7a">
+            <summary>📖 歌词含义与经典金句</summary>
+            <div class="lyric-body">
+              <div class="lyric-sec-label">这首歌在唱什么</div>
+              <p class="lyric-summary">唱给辛苦奔波了一整年的人们：“这一年或许漫长又疲惫，但今晚放下所有烦恼吧！感谢上帝，圣诞节到了，愿平安与欢笑陪伴你我左右。”</p>
+              <div class="lyric-sec-label">边听边认 · 经典金句中英对照</div>
+              
+          <div class="quote-item">
+            <div class="quote-en">Oh my love, we&#x27;ve had our share of tears, oh my friend, we&#x27;ve had our hopes and fears.</div>
+            <div class="quote-cn">亲爱的朋友，这一年我们有过泪水，也有过期盼与担忧。</div>
+          </div>
+          <div class="quote-item">
+            <div class="quote-en">Thank God it&#x27;s Christmas, for one night!</div>
+            <div class="quote-cn">感谢上天，今夜是温暖美好的圣诞夜！</div>
+          </div>
+            </div>
+          </details>
+        </div>
+  <div class="footer-nav">
+    <div>家里收藏 CD 导览 · 扫码即看</div>
+    <a href="./index.html">查看全部 11 张 CD 目录</a>
+  </div>
+</div>
+
+<script>
+(function(){
+  const saved = localStorage.getItem('cd_guide_fs') || 'lg';
+  function apply(sz) {
+    document.body.classList.remove('fs-lg', 'fs-xl');
+    if (sz === 'lg') document.body.classList.add('fs-lg');
+    if (sz === 'xl') document.body.classList.add('fs-xl');
+    localStorage.setItem('cd_guide_fs', sz);
+    document.querySelectorAll('.font-switcher button').forEach(b => {
+      b.classList.toggle('active', b.dataset.sz === sz);
+    });
+  }
+  document.querySelectorAll('.font-switcher button').forEach(b => {
+    b.addEventListener('click', () => apply(b.dataset.sz));
+  });
+  apply(saved);
+})();
+</script>
+
+</body>
+</html>

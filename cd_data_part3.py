@@ -559,6 +559,268 @@ CDS_PART3 = [
                 }
             ),
         ],
+    },
+    {
+        "slug": "cd11",
+        "num": "CD 11",
+        "short_label": "11 · Queen 白金精选 III",
+        "title_cn": "皇后乐队《白金精选》第三张（Greatest Hits III）",
+        "title_en": "Queen+ - Greatest Hits III (2011 Japanese SHM-CD Remaster, UICX-75013)",
+        "artist": "Queen / Freddie Mercury / 传奇巨星致敬合唱",
+        "meta": "17 首 · 74 分钟 · 含弗雷迪个人名曲与巨星现场",
+        "tags": ["弗雷迪独唱", "巨星致敬", "含歌词含义"],
+        "color": "#5a3d7a",
+        "intro_story": "《白金精选》三部曲的压轴收官盘（原版发行于 1999 年），是一张既充满传奇跨界火花、又满含深情怀念的特别合集！它专门补齐了前两张没收进来的三大宝藏：① **弗雷迪·墨丘利个人单飞最负盛名的 3 首神曲**（《Barcelona》《Living On My Own》《The Great Pretender》）；② **巨星致敬现场**（埃尔顿·约翰、乔治·迈克尔与皇后乐队的巅峰合唱）；③ 弗雷迪离世前最后录音整理而成的遗作专辑《Made in Heaven》精华，以及队友献给他的悼念曲。",
+        "intro_highlights": "这张盘最催泪也最令人赞叹的瞬间非常多：第 3 首《Barcelona》是弗雷迪与世界级歌剧女高音卡巴耶的奥运跨界封神之作；第 5 首乔治·迈克尔在弗雷迪致敬演唱会上翻唱的《Somebody To Love》被公认为摇滚史最伟大翻唱之一；而第 16 首《These Are The Days Of Our Lives》则是弗雷迪生前留给全世界的最后一声温柔告别。",
+        "intro_tips": "相比前两张的狂放摇滚，第三张整体氛围更加温暖、抒情与深情，白天和傍晚听都非常舒服。每首歌下方同样配有可折叠的「歌词含义与经典金句」，点开就能读懂每首名作背后的动人故事。",
+        "tracks": [
+            (
+                "01",
+                "演出必须继续（埃尔顿·约翰现场版）",
+                "The Show Must Go On [Queen with Elton John]",
+                "04:36",
+                "1997 年巴黎一场特别慈善演出上的珍贵现场录音！弗雷迪生前挚友埃尔顿·约翰（Elton John）亲自登台，与布莱恩·梅、罗杰·泰勒和约翰·迪肯（这也是贝斯手迪肯退休前最后一次登台）联手唱响这首绝唱，满载老友间的惺惺相惜。",
+                None,
+                {
+                    "summary": "面对挚友离去与人生风浪，依然高昂头颅微笑前行——“无论心底多么不舍与破碎，舞台上的演出必须继续下去。”",
+                    "quotes": [
+                        ("The show must go on! Inside my heart is breaking, but my smile still stays on.", "演出必须继续！纵然心碎，微笑依然不会褪去。")
+                    ]
+                }
+            ),
+            (
+                "02",
+                "重压之下（Rah 混音版）",
+                "Under Pressure (Rah Mix) [Queen with David Bowie]",
+                "04:09",
+                "1999 年全新重新混音制作的版本，保留了弗雷迪与大卫·鲍伊经典对唱的灵魂，同时加入了更具现代节拍感与层次感的鼓点和弦乐铺陈，听感焕然一新。",
+                None,
+                {
+                    "summary": "在生活的重重压力与隔阂之中，呼唤人与人之间多一份善意与拥抱：“再给爱一次机会吧。”",
+                    "quotes": [
+                        ("This is our last dance, this is ourselves under pressure.", "这是我们的最后一支舞，也是重压之下最真实的我们。")
+                    ]
+                }
+            ),
+            (
+                "03",
+                "巴塞罗那（弗雷迪个人名曲）",
+                "Barcelona [Freddie Mercury with Montserrat Caballé]",
+                "04:25",
+                "弗雷迪·墨丘利个人音乐生涯最辉煌的跨界杰作！他圆梦与崇拜多年的西班牙传奇歌剧女高音蒙茨拉特·卡巴耶合作，将摇滚声线与古典美声完美融合，并成为 1992 年巴塞罗那奥运会响彻全球的传奇名曲。",
+                None,
+                {
+                    "summary": "以宏伟如交响歌剧的气势，热情赞美阳光灿烂的地中海名城巴塞罗那，以及两位不同领域艺术家惺惺相惜、梦想成真的喜悦。",
+                    "quotes": [
+                        ("Barcelona! It was the first time that we met.", "巴塞罗那！那是我们初次相遇的地方。"),
+                        ("If God is willing, we will meet again, someday.", "若天意垂怜，终有一天我们会再次重逢。")
+                    ]
+                }
+            ),
+            (
+                "04",
+                "太多的爱会伤人",
+                "Too Much Love Will Kill You",
+                "04:19",
+                "由布莱恩·梅参与创作、弗雷迪深情献唱，收录于 1995 年遗作专辑《Made in Heaven》。当年在 1992 年致敬演唱会上就曾听哭无数观众，弗雷迪的嗓音在这里温柔克制却字字戳心。",
+                None,
+                {
+                    "summary": "唱出陷入进退两难的情感挣扎时的痛苦与无奈：爱得太深、又不知该如何抉择时，反而会让彼此遍体鳞伤。",
+                    "quotes": [
+                        ("Too much love will kill you, if you can't make up your mind.", "如果迟迟无法抉择，过满的爱反而会灼伤自己。")
+                    ]
+                }
+            ),
+            (
+                "05",
+                "找一个去爱的人（乔治·迈克尔现场版）",
+                "Somebody To Love [Queen with George Michael]",
+                "05:08",
+                "1992 年温布利球场弗雷迪致敬演唱会上公认的“封神名场面”！英国巨星乔治·迈克尔（George Michael）用媲美原唱的震撼爆发力与福音灵魂唱腔，把这首高难度名曲演绎得荡气回肠，连皇后队友都赞叹不已。",
+                None,
+                {
+                    "summary": "在万人体育场里化作最炽热的福音祈祷：“请帮我找一个真心去爱、也值得去爱的人吧！”",
+                    "quotes": [
+                        ("Can anybody find me somebody to love?", "有谁能帮我找到一个可以去爱的人？")
+                    ]
+                }
+            ),
+            (
+                "06",
+                "你骗不了我",
+                "You Don't Fool Me",
+                "05:23",
+                "《Made in Heaven》专辑中最神奇的一首作品！弗雷迪当年在录音棚里随口即兴唱了几句片段，制作人 David Richards 在他去世后，竟像拼图一样用这几句珍贵人声搭建出一整首时髦迷人、律动感十足的流行舞曲！",
+                None,
+                {
+                    "summary": "以冷静清醒又带点洒脱的口吻唱出看穿一段虚情假意后的释然：“别再演戏了，你骗不了我。”",
+                    "quotes": [
+                        ("You don't fool me, I can see right through you.", "你骗不了我，我早已看透你的心思。")
+                    ]
+                }
+            ),
+            (
+                "07",
+                "每个人的天堂",
+                "Heaven For Everyone",
+                "04:38",
+                "原为鼓手罗杰·泰勒副团体的作品，当年特邀弗雷迪客串主唱，后来由皇后乐队重新精心编配收录于《Made in Heaven》。旋律开阔柔和，带着一种俯瞰人间的温柔与慈悲。",
+                None,
+                {
+                    "summary": "温柔地感叹这颗蔚蓝星球本该是所有人的天堂，只可惜人们常常忘记珍惜与彼此善待：“这本来可以是属于每个人的天堂啊。”",
+                    "quotes": [
+                        ("This could be heaven for everyone!", "这本可以是属于每个人的天堂！")
+                    ]
+                }
+            ),
+            (
+                "08",
+                "爱的箴言",
+                "Las Palabras De Amor (The Words Of Love)",
+                "04:29",
+                "布莱恩·梅在 1982 年受南美巡演与马岛战争触动而写下的深情慢板，副歌穿插着温柔的西班牙语“Las palabras de amor（爱的言语）”，柔美清澈、百听不厌。",
+                None,
+                {
+                    "summary": "呼吁在充满动荡与离别的年代里，轻声说出那些温柔的话语、不要忘记彼此：“哪怕我们相隔千里，爱的言语依然把我们紧紧相连。”",
+                    "quotes": [
+                        ("Don't touch me now, don't hold me now, don't break the spell, darling, now you are near.", "此刻轻声细语就好，别打破这美好的魔力。"),
+                        ("Las palabras de amor, let me hear the words of love.", "（西英）爱的箴言，让我听见你温柔的爱语。")
+                    ]
+                }
+            ),
+            (
+                "09",
+                "因你而前行（布莱恩·梅独唱）",
+                "Driven By You [Brian May]",
+                "04:10",
+                "吉他手布莱恩·梅最出名的个人单飞代表作！原本是为福特汽车广告创作的曲子，结果因为旋律太燃太好听，直接冲上英国单曲榜前十。布莱恩标志性的华丽红吉他音色一响起便极具辨识度。",
+                None,
+                {
+                    "summary": "表面像一首驰骋公路的驾驶之歌，实则唱的是内心那份推动自己不断向前的爱与信念：“我所做的一切，都是因你而驱动。”",
+                    "quotes": [
+                        ("Everything I do is driven by you!", "我所做的一切，都因你而充满动力！")
+                    ]
+                }
+            ),
+            (
+                "10",
+                "独自生活（弗雷迪个人冠军单曲）",
+                "Living On My Own [Freddie Mercury]",
+                "03:37",
+                "弗雷迪 1985 年首张个人专辑《Mr. Bad Guy》里的经典曲目，1993 年经混音重新发行后一举夺得英国单曲榜冠军！轻快的钢琴舞曲节拍搭配弗雷迪标志性的即兴“Dee-do-de-de”拟声哼唱，复古又欢乐。",
+                None,
+                {
+                    "summary": "用欢快热闹的舞曲节奏，反衬出一个人独自生活时的孤单与渴望陪伴：“有时候觉得自己要孤零零过一辈子，但我没有时间沉溺悲伤，先跳起来再说！”",
+                    "quotes": [
+                        ("Sometimes I feel I'm gonna break down and cry, nowhere to go, nothing to do with my time.", "有时也会觉得孤单想哭，不知该去往何方。"),
+                        ("I get lonely, lonely, lonely, yeah, living on my own.", "独自生活着，偶尔也会感到孤单。")
+                    ]
+                }
+            ),
+            (
+                "11",
+                "让我活下去",
+                "Let Me Live",
+                "04:46",
+                "皇后乐队极其罕见的一首“三人接力主唱”作品！弗雷迪先唱第一段，鼓手罗杰·泰勒接唱第二段，吉他手布莱恩·梅唱第三段，再配上澎湃的福音女声合唱团，温暖大气、充满重生的力量。",
+                None,
+                {
+                    "summary": "像一首走出阴霾后的自由颂歌：告别过去消耗自己的关系与痛苦，大声宣告“放开我，让我重新自由呼吸、重新好好活一次！”",
+                    "quotes": [
+                        ("Take another little piece of my heart, now baby, oh, and let me live!", "放手吧，让我重新自由地活下去！")
+                    ]
+                }
+            ),
+            (
+                "12",
+                "伟大的伪装者（弗雷迪个人名曲）",
+                "The Great Pretender [Freddie Mercury]",
+                "03:26",
+                "弗雷迪 1987 年翻唱自 1955 年黑人合唱团 The Platters 的经典老歌！他在 MV 里幽默回顾了自己过往所有经典舞台造型，这首歌几乎成了他一生舞台人生的写照——把最华丽的笑容留给观众。",
+                None,
+                {
+                    "summary": "唱尽台上光鲜亮丽、台下默默咽下孤独的心声：“是的，我就是个伟大的伪装者，假装一切都很好，用微笑藏起心底所有的思念与泪水。”",
+                    "quotes": [
+                        ("Oh yes, I'm the great pretender, pretending that I'm doing well.", "是的，我就是那个伟大的伪装者，假装自己一切都好。"),
+                        ("Too real when I feel what my heart can't conceal.", "可心底藏不住的情感，却是如此真实。")
+                    ]
+                }
+            ),
+            (
+                "13",
+                "宇宙王子",
+                "Princes Of The Universe",
+                "03:32",
+                "电影《挑战者》的另一首高燃主打歌！弗雷迪一人包办词曲，硬派炫酷的吉他与多变激烈的节拍充满王者霸气，MV 里他甚至在片场拿着话筒架和电影主角挥剑对决，酷劲十足。",
+                None,
+                {
+                    "summary": "豪迈霸气地宣告无所畏惧的王者气概：“我们生来就是国王，是宇宙的王子，没有任何对手能阻挡我们的传奇！”",
+                    "quotes": [
+                        ("Here we are, born to be kings, we're the princes of the universe!", "我们站在这里，生来为王，我们是宇宙的王子！")
+                    ]
+                }
+            ),
+            (
+                "14",
+                "又一个倒下了（嘻哈混音版）",
+                "Another One Bites The Dust [Queen with Wyclef Jean]",
+                "04:21",
+                "1998 年为电影《晶兵总动员》全新打造的跨界混音版！美国嘻哈音乐人怀克里夫·让（Wyclef Jean）在皇后经典贝斯律动之上加入说唱与节奏编排，赋予老金曲全新的街头动感。",
+                None,
+                {
+                    "summary": "延续原版所向披靡的自信气场，用新世代说唱向皇后乐队的传奇节奏致敬。",
+                    "quotes": [
+                        ("Another one bites the dust!", "又一个对手倒下了！")
+                    ]
+                }
+            ),
+            (
+                "15",
+                "唯独没有你（天妒英才）",
+                "No-One But You (Only The Good Die Young)",
+                "04:11",
+                "皇后乐队在弗雷迪离世六年后的 1997 年，由剩余三位成员（布莱恩·梅、罗杰·泰勒、约翰·迪肯）共同录制并献给弗雷迪的深情悼念之作，也是三人最后一次以皇后名义进棚录新歌，感人至深。",
+                None,
+                {
+                    "summary": "布莱恩与罗杰轮流用质朴真挚的嗓音追忆早逝的挚友：“手握着依然温热的回忆，仿佛你从未走远；世上或许真有天妒英才，而这杯酒，只敬唯独缺席的你。”",
+                    "quotes": [
+                        ("And another good situation, only the good die young.", "美好总是太匆匆，似乎只有善良耀眼的灵魂才会早早离去。"),
+                        ("All the best memories are yours and mine.", "最珍贵的回忆，永远属于你和我。")
+                    ]
+                }
+            ),
+            (
+                "16",
+                "这就是我们生命中的时光",
+                "These Are The Days Of Our Lives",
+                "04:22",
+                "弗雷迪生前拍摄的最后一支黑白 MV，也是乐迷公认最催泪的皇后金曲！在 MV 的最后两秒，已经瘦弱不堪的弗雷迪直视镜头，露出温柔的微笑，轻声说出那句“I still love you（我依然爱你们）”，成为人类音乐史上最令人心碎又温暖的告别。",
+                None,
+                {
+                    "summary": "像一位老友翻开泛黄的相册，温柔回望青春年少时的欢笑与并肩同行：“那些日子早已远去，但有一件事永远不会改变——当我回首往事，我依然深深爱着你。”",
+                    "quotes": [
+                        ("Those were the days of our lives, the bad things in life were so few.", "那是我们生命中最美好的时光，烦恼少得可怜。"),
+                        ("When I look and I find, I still love you.", "当我回首望去，我发现自己依然深深爱着你。")
+                    ]
+                }
+            ),
+            (
+                "17",
+                "感谢上帝，圣诞节到了",
+                "Thank God It's Christmas",
+                "04:22",
+                "1984 年皇后乐队专门为节日录制的温暖圣诞金曲！清脆欢快的雪橇铃铛声与温馨复古的合成器瞬间点亮冬日客厅，让整套三张《白金精选》在温暖祥和的节日祝福中画上圆满句点。",
+                None,
+                {
+                    "summary": "唱给辛苦奔波了一整年的人们：“这一年或许漫长又疲惫，但今晚放下所有烦恼吧！感谢上帝，圣诞节到了，愿平安与欢笑陪伴你我左右。”",
+                    "quotes": [
+                        ("Oh my love, we've had our share of tears, oh my friend, we've had our hopes and fears.", "亲爱的朋友，这一年我们有过泪水，也有过期盼与担忧。"),
+                        ("Thank God it's Christmas, for one night!", "感谢上天，今夜是温暖美好的圣诞夜！")
+                    ]
+                }
+            ),
+        ],
     }
 ]
+
 

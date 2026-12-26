@@ -82,6 +82,13 @@ const CARDS = [
     sub: 'Greatest Hits II 日版 · 18 首',
     url: `${BASE_URL}/cd10.html`,
     hint: '微信扫码看曲目与歌词'
+  },
+  {
+    badge: 'CD 11',
+    title: '皇后乐队《白金精选 III》',
+    sub: 'Greatest Hits III 含弗雷迪独唱 · 17 首',
+    url: `${BASE_URL}/cd11.html`,
+    hint: '微信扫码看曲目与歌词'
   }
 ];
 
