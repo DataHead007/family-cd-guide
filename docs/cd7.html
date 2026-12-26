@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>CD 07 · 披头士乐队《1》（27 首冠军金曲全集）</title>
+<style>
+  :root {
+    --bg: #faf8f5;
+    --card: #ffffff;
+    --text: #1f1f1f;
+    --sub: #5c5c60;
+    --muted: #8a8a8e;
+    --border: rgba(0, 0, 0, 0.08);
+    --base-size: 17px;
+  }
+  body.fs-lg { --base-size: 20px; }
+  body.fs-xl { --base-size: 23px; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    font-size: var(--base-size);
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    padding-bottom: 48px;
+  }
+  .topbar {
+    position: sticky; top: 0; z-index: 20;
+    background: rgba(250, 248, 245, 0.92);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border);
+    padding: 10px 16px;
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  }
+  .nav-back {
+    text-decoration: none; color: var(--text); font-size: 15px; font-weight: 600;
+    display: inline-flex; align-items: center; gap: 4px;
+  }
+  .font-switcher {
+    display: inline-flex; background: rgba(0,0,0,0.06); padding: 3px; border-radius: 99px; gap: 2px;
+  }
+  .font-switcher button {
+    border: none; background: transparent; padding: 5px 11px; border-radius: 99px;
+    font-size: 13px; color: var(--sub); cursor: pointer; font-weight: 500;
+  }
+  .font-switcher button.active {
+    background: #fff; color: var(--text); font-weight: 700;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.1);
+  }
+  .container { max-width: 680px; margin: 0 auto; padding: 18px 16px; }
+  .hero {
+    border-radius: 20px; padding: 22px 20px; color: #fff;
+    box-shadow: 0 10px 28px rgba(0,0,0,0.12);
+    margin-bottom: 18px;
+  }
+  .hero-badge {
+    display: inline-block; background: rgba(255,255,255,0.22);
+    padding: 3px 11px; border-radius: 99px; font-size: 13px; font-weight: 700;
+    letter-spacing: 0.05em; margin-bottom: 10px;
+  }
+  .hero h1 { margin: 0 0 6px; font-size: 1.38em; line-height: 1.35; }
+  .hero-en { font-size: 0.78em; opacity: 0.88; margin-bottom: 10px; }
+  .hero-meta { font-size: 0.82em; opacity: 0.94; font-weight: 500; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+  .tag {
+    background: rgba(255,255,255,0.2); padding: 3px 10px;
+    border-radius: 99px; font-size: 13px; font-weight: 500;
+  }
+  .intro-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 16px; padding: 16px 18px; margin-bottom: 20px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.03);
+  }
+  .intro-label {
+    font-size: 13px; font-weight: 700; color: var(--muted);
+    letter-spacing: 0.06em; margin-bottom: 6px;
+  }
+  .intro-text { margin: 0; color: var(--text); }
+  .sec-title {
+    font-size: 1.05em; font-weight: 700; margin: 0 0 12px 4px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .sec-hint { font-size: 13px; font-weight: 400; color: var(--muted); }
+  .track-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 16px; padding: 14px 16px; margin-bottom: 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.025);
+  }
+  .track-head {
+    display: flex; align-items: baseline; gap: 10px;
+  }
+  .track-num {
+    font-size: 1.05em; font-weight: 800; font-variant-numeric: tabular-nums;
+    min-width: 28px; flex-shrink: 0;
+  }
+  .track-cn { font-weight: 700; font-size: 1.05em; flex: 1; line-height: 1.35; }
+  .track-dur {
+    font-size: 0.78em; color: var(--muted); font-variant-numeric: tabular-nums; flex-shrink: 0;
+  }
+  .track-en {
+    font-size: 0.76em; color: var(--muted); margin: 3px 0 8px 38px; line-height: 1.35;
+  }
+  .track-desc {
+    margin: 0 0 0 38px; color: var(--sub); font-size: 0.92em; line-height: 1.6;
+  }
+  .footer-nav {
+    margin-top: 28px; text-align: center; font-size: 14px; color: var(--muted);
+  }
+  .footer-nav a {
+    display: inline-block; margin-top: 8px; padding: 10px 22px;
+    background: #fff; border: 1px solid var(--border); border-radius: 99px;
+    color: var(--text); text-decoration: none; font-weight: 600;
+  }
+  /* Index grid */
+  .idx-card {
+    display: block; text-decoration: none; color: inherit;
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 16px; padding: 16px 18px; margin-bottom: 12px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.03);
+    border-left: 6px solid var(--accent-c, #333);
+  }
+  .idx-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
+  .idx-num { font-size: 13px; font-weight: 800; color: var(--accent-c, #333); }
+  .idx-meta { font-size: 13px; color: var(--muted); }
+  .idx-title { font-size: 1.08em; font-weight: 700; margin-bottom: 4px; }
+  .idx-artist { font-size: 0.85em; color: var(--sub); }
+</style>
+</head>
+<body>
+<div class="topbar">
+  <a class="nav-back" href="./index.html">‹ 全部 CD 目录</a>
+  <div class="font-switcher" aria-label="字体大小">
+    <button data-sz="md">标准</button>
+    <button data-sz="lg">大字</button>
+    <button data-sz="xl">特大</button>
+  </div>
+</div>
+<div class="container">
+  <div class="hero" style="background:linear-gradient(135deg, #b8292f, #1f242d);">
+    <div class="hero-badge">CD 07</div>
+    <h1>披头士乐队《1》（27 首冠军金曲全集）</h1>
+    <div class="hero-en">The Beatles - 1 (2000)</div>
+    <div class="hero-meta">The Beatles（披头士 / 甲壳虫乐队）<br/>27 首 · 79 分钟 · 20 年珍藏原盘 1:1 复刻</div>
+    <div class="tags"><span class="tag">时代传奇</span><span class="tag">27首冠军单曲</span><span class="tag">1:1原盘复刻</span></div>
+  </div>
+  <div class="intro-card">
+    <div class="intro-label">专辑导读</div>
+    <p class="intro-text">由你家珍藏了 20 年的原版老盘 1:1 完整无损抢救复刻！这张《1》完整收录了披头士 1962 至 1970 年间在英美排行榜夺得冠军的全部 27 首传奇单曲，从青涩欢快的早期摇滚，一路听到《Yesterday》《Yellow Submarine》《Hey Jude》《Let It Be》等不朽经典。</p>
+  </div>
+  <div class="sec-title">
+    <span>曲目与讲解</span>
+    <span class="sec-hint">曲号与 CD 机屏幕一致</span>
+  </div>
+  
+        <div class="track-card">
+          <div class="track-head">
+            <span class="track-num" style="color:#b8292f">01</span>
+            <span class="track-cn">爱我吧</span>
+            <span class="track-dur">02:21</span>
+          </div>
+          <div class="track-en">Love Me Do</div>
+          <p class="track-desc">1962 年披头士首支单曲，质朴欢快的口琴声拉开了传奇序幕。</p>
+        </div>
+        <div class="track-card">
+          <div class="track-head">
+            <span class="track-num" style="color:#b8292f">02</span>
+            <span class="track-cn">从我到你</span>
+            <span class="track-dur">01:56</span>
+          </div>
+          <div class="track-en">From Me to You</div>
+          <p class="track-desc">青春洋溢的早期英伦流行摇滚，轻快好听。</p>
+        </div>
+        <div class="track-card">
+          <div class="track-head">
+            <span class="track-num" style="color:#b8292f">03</span>
+            <span class="track-cn">她爱你</span>
+            <span class="track-dur">02:21</span>
+          </div>
+          <div class="track-en">She Loves You</div>
+          <p class="track-desc">经典的“Yeah, Yeah, Yeah!”，当年引爆全英国的热潮金曲。</p>
+        </div>
+        <div class="track-card">
+          <div class="track-head">
+            <span class="track-num" style="color:#b8292f">04</span>
+            <span class="track-cn">我想牵你的手</span>
+            <span class="track-dur">02:25</span>
+          </div>
+          <div class="track-en">I Want to Hold Your Hand</div>
+          <p class="track-desc">敲开美国大门的成名神曲，旋律朗朗上口、活力满满。</p>
+        </div>
+        <div class="track-card">
+          <div class="track-head">
+            <span class="track-num" style="color:#b8292f">05</span>
+            <span class="track-cn">金钱买不到爱</span>
+            <span class="track-dur">02:12</span>
+          </div>
+          <div class="track-en">Can&#x27;t Buy Me Love</div>
+          <p class="track-desc">轻快俏皮的吉他节奏，充满快乐气息。</p>
+        </div>
+        <div class="track-card">
+          <div class="track-head">
+            <span class="track-num" style="color:#b8292f">06</span>
+            <span class="track-cn">一夜狂欢</span>
+            <span class="track-dur">02:34</span>
+          </div>
+          <div class="track-en">A Hard Day&#x27;s Night</div>
+          <p class="track-desc">同名电影主题曲，开篇那声标志性和弦写进了摇滚史。</p>
+        </div>
+        <div class="track-card">
+          <div class="track-head">
+            <span class="track-num" style="color:#b8292f">07</span>
+            <span class="track-cn">我感觉很好</span>
+            <span class="track-dur">02:18</span>
+          </div>
+          <div class="track-en">I Feel Fine</div>
+          <p class="track-desc">吉他律动十足的阳光金曲。</p>
+        </div>
+        <div class="track-card">
+          <div class="track-head">
+            <span class="track-num" style="color:#b8292f">08</span>
+            <span class="track-cn">一周八天</span>
+            <span class="track-dur">02:44</span>
+          </div>
+          <div class="track-en">Eight Days a Week</div>
+          <p class="track-desc">甜蜜轻快的副歌，一周七天都不够表达喜欢。</p>
+        </div>
+        <div class="track-card">
+          <div class="track-head">
+            <span class="track-num" style="color:#b8292f">09</span>
+            <span class="track-cn">车票</span>
+            <span class="track-dur">03:10</span>
+          </div>
+          <div class="track-en">Ticket to Ride</div>
+          <p class="track-desc">编曲开始变得厚重有层次，鼓点非常有特色。</p>
+        </div>
+        <div class="track-card">
+          <div class="track-head">
+            <span class="track-num" style="color:#b8292f">10</span>
+            <span class="track-cn">救命！</span>
+            <span class="track-dur">02:19</span>
+          </div>
+          <div class="track-en">Help!</div>
+          <p class="track-desc">节奏飞快、朗朗上口的同名电影主题曲。</p>
+        </div>
+        <div class="track-card">
+          <div class="track-head">
+            <span class="track-num" style="color:#b8292f">11</span>
+            <span class="track-cn">昨日</span>
+            <span class="track-dur">02:05</span>
+          </div>
+          <div class="track-en">Yesterday</div>
+          <p class="track-desc">流行音乐史上被翻唱次数最多的经典！保罗·麦卡特尼吉他配弦乐四重奏，极度温柔动人。</p>
+        </div>
+        <div class="track-card">
+          <div class="track-head">
+            <span class="track-num" style="color:#b8292f">12</span>
+            <span class="track-cn">白日旅行者</span>
+            <span class="track-dur">02:48</span>
+          </div>
+          <div class="track-en">Day Tripper</div>
+          <p class="track-desc">电吉他前奏极其帅气洗脑。</p>
+        </div>
+        <div class="track-card">
+          <div class="track-head">
+            <span class="track-num" style="color:#b8292f">13</span>
+            <span class="track-cn">我们能解决</span>
+            <span class="track-dur">02:15</span>
+          </div>
+          <div class="track-en">We Can Work It Out</div>
+          <p class="track-desc">乐观温暖的和声，穿插一段巧妙的华尔兹节奏。</p>
+        </div>
+        <div class="track-card">
+          <div class="track-head">
+            <span class="track-num" style="color:#b8292f">14</span>
+            <span class="track-cn">平装书作家</span>
+            <span class="track-dur">02:18</span>
+          </div>
+          <div class="track-en">Paperback Writer</div>
+          <p class="track-desc">和声饱满、贝斯浑厚有力的经典单曲。</p>
+        </div>
+        <div class="track-card">
+          <div class="track-head">
+            <span class="track-num" style="color:#b8292f">15</span>
+            <span class="track-cn">黄色潜水艇</span>
+            <span class="track-dur">02:38</span>
+          </div>
+          <div class="track-en">Yellow Submarine</div>
+          <p class="track-desc">全宇宙最可爱的童谣摇滚！大人小孩一起跟着大合唱，小宝宝听了准喜欢。</p>
+        </div>
+        <div class="track-card">
+          <div class="track-head">
+            <span class="track-num" style="color:#b8292f">16</span>
+            <span class="track-cn">埃莉诺·里格比</span>
+            <span class="track-dur">02:07</span>
+          </div>
+          <div class="track-en">Eleanor Rigby</div>
+          <p class="track-desc">完全不用摇滚乐器，仅用弦乐八重奏讲述故事的艺术神作。</p>
+        </div>
+        <div class="track-card">
+          <div class="track-head">
+            <span class="track-num" style="color:#b8292f">17</span>
+            <span class="track-cn">便士巷</span>
+            <span class="track-dur">03:00</span>
+          </div>
+          <div class="track-en">Penny Lane</div>
+          <p class="track-desc">小号清亮、画面感极强，像阳光明媚的利物浦街头明信片。</p>
+        </div>
+        <div class="track-card">
+          <div class="track-head">
+            <span class="track-num" style="color:#b8292f">18</span>
+            <span class="track-cn">爱是你所需的一切</span>
+            <span class="track-dur">03:48</span>
+          </div>
+          <div class="track-en">All You Need Is Love</div>
+          <p class="track-desc">1967 年全球卫星直播首唱的和平与爱之歌，温暖又振奋。</p>
+        </div>
+        <div class="track-card">
+          <div class="track-head">
+            <span class="track-num" style="color:#b8292f">19</span>
+            <span class="track-cn">你好，再见</span>
+            <span class="track-dur">03:27</span>
+          </div>
+          <div class="track-en">Hello, Goodbye</div>
+          <p class="track-desc">轻快幽默的对答歌词，旋律极其洗脑开心。</p>
+        </div>
+        <div class="track-card">
+          <div class="track-head">
+            <span class="track-num" style="color:#b8292f">20</span>
+            <span class="track-cn">麦当娜女士</span>
+            <span class="track-dur">02:17</span>
+          </div>
+          <div class="track-en">Lady Madonna</div>
+          <p class="track-desc">欢快的复古布吉乌吉钢琴伴奏，节奏感极佳。</p>
+        </div>
+        <div class="track-card">
+          <div class="track-head">
+            <span class="track-num" style="color:#b8292f">21</span>
+            <span class="track-cn">嘿，朱迪</span>
+            <span class="track-dur">07:04</span>
+          </div>
+          <div class="track-en">Hey Jude</div>
+          <p class="track-desc">披头士最伟大的传世金曲！前半段温柔安慰，后半段“Na na na”万人大合唱令人热泪盈眶。</p>
+        </div>
+        <div class="track-card">
+          <div class="track-head">
+            <span class="track-num" style="color:#b8292f">22</span>
+            <span class="track-cn">回来吧</span>
+            <span class="track-dur">03:12</span>
+          </div>
+          <div class="track-en">Get Back</div>
+          <p class="track-desc">著名的伦敦苹果公司屋顶演唱会代表作，洒脱自在。</p>
+        </div>
+        <div class="track-card">
+          <div class="track-head">
+            <span class="track-num" style="color:#b8292f">23</span>
+            <span class="track-cn">约翰与洋子之歌</span>
+            <span class="track-dur">02:59</span>
+          </div>
+          <div class="track-en">The Ballad of John and Yoko</div>
+          <p class="track-desc">轻快叙事风的摇滚民谣。</p>
+        </div>
+        <div class="track-card">
+          <div class="track-head">
+            <span class="track-num" style="color:#b8292f">24</span>
+            <span class="track-cn">某种东西</span>
+            <span class="track-dur">03:01</span>
+          </div>
+          <div class="track-en">Something</div>
+          <p class="track-desc">乔治·哈里森创作的绝美情歌，温柔优雅，吉他独奏如泣如诉。</p>
+        </div>
+        <div class="track-card">
+          <div class="track-head">
+            <span class="track-num" style="color:#b8292f">25</span>
+            <span class="track-cn">一起来</span>
+            <span class="track-dur">04:19</span>
+          </div>
+          <div class="track-en">Come Together</div>
+          <p class="track-desc">贝斯线极具律动感，酷劲十足的摇滚经典。</p>
+        </div>
+        <div class="track-card">
+          <div class="track-head">
+            <span class="track-num" style="color:#b8292f">26</span>
+            <span class="track-cn">顺其自然</span>
+            <span class="track-dur">03:51</span>
+          </div>
+          <div class="track-en">Let It Be</div>
+          <p class="track-desc">如圣歌般温暖宽慰人心的不朽名曲，钢琴响起瞬间抚平所有焦虑。</p>
+        </div>
+        <div class="track-card">
+          <div class="track-head">
+            <span class="track-num" style="color:#b8292f">27</span>
+            <span class="track-cn">漫长曲折的路</span>
+            <span class="track-dur">03:38</span>
+          </div>
+          <div class="track-en">The Long and Winding Road</div>
+          <p class="track-desc">宏大深情的管弦乐收尾，为披头士的黄金时代深情告别。</p>
+        </div>
+  <div class="footer-nav">
+    <div>家里收藏 CD 导览 · 扫码即看</div>
+    <a href="./index.html">查看全部 8 张 CD 目录</a>
+  </div>
+</div>
+
+<script>
+(function(){
+  const saved = localStorage.getItem('cd_guide_fs') || 'lg';
+  function apply(sz) {
+    document.body.classList.remove('fs-lg', 'fs-xl');
+    if (sz === 'lg') document.body.classList.add('fs-lg');
+    if (sz === 'xl') document.body.classList.add('fs-xl');
+    localStorage.setItem('cd_guide_fs', sz);
+    document.querySelectorAll('.font-switcher button').forEach(b => {
+      b.classList.toggle('active', b.dataset.sz === sz);
+    });
+  }
+  document.querySelectorAll('.font-switcher button').forEach(b => {
+    b.addEventListener('click', () => apply(b.dataset.sz));
+  });
+  apply(saved);
+})();
+</script>
+
+</body>
+</html>

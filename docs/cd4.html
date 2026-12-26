@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>CD 04 · 世界最舒缓古典名曲精选 · 上集</title>
+<style>
+  :root {
+    --bg: #faf8f5;
+    --card: #ffffff;
+    --text: #1f1f1f;
+    --sub: #5c5c60;
+    --muted: #8a8a8e;
+    --border: rgba(0, 0, 0, 0.08);
+    --base-size: 17px;
+  }
+  body.fs-lg { --base-size: 20px; }
+  body.fs-xl { --base-size: 23px; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    font-size: var(--base-size);
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    padding-bottom: 48px;
+  }
+  .topbar {
+    position: sticky; top: 0; z-index: 20;
+    background: rgba(250, 248, 245, 0.92);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border);
+    padding: 10px 16px;
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  }
+  .nav-back {
+    text-decoration: none; color: var(--text); font-size: 15px; font-weight: 600;
+    display: inline-flex; align-items: center; gap: 4px;
+  }
+  .font-switcher {
+    display: inline-flex; background: rgba(0,0,0,0.06); padding: 3px; border-radius: 99px; gap: 2px;
+  }
+  .font-switcher button {
+    border: none; background: transparent; padding: 5px 11px; border-radius: 99px;
+    font-size: 13px; color: var(--sub); cursor: pointer; font-weight: 500;
+  }
+  .font-switcher button.active {
+    background: #fff; color: var(--text); font-weight: 700;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.1);
+  }
+  .container { max-width: 680px; margin: 0 auto; padding: 18px 16px; }
+  .hero {
+    border-radius: 20px; padding: 22px 20px; color: #fff;
+    box-shadow: 0 10px 28px rgba(0,0,0,0.12);
+    margin-bottom: 18px;
+  }
+  .hero-badge {
+    display: inline-block; background: rgba(255,255,255,0.22);
+    padding: 3px 11px; border-radius: 99px; font-size: 13px; font-weight: 700;
+    letter-spacing: 0.05em; margin-bottom: 10px;
+  }
+  .hero h1 { margin: 0 0 6px; font-size: 1.38em; line-height: 1.35; }
+  .hero-en { font-size: 0.78em; opacity: 0.88; margin-bottom: 10px; }
+  .hero-meta { font-size: 0.82em; opacity: 0.94; font-weight: 500; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+  .tag {
+    background: rgba(255,255,255,0.2); padding: 3px 10px;
+    border-radius: 99px; font-size: 13px; font-weight: 500;
+  }
+  .intro-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 16px; padding: 16px 18px; margin-bottom: 20px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.03);
+  }
+  .intro-label {
+    font-size: 13px; font-weight: 700; color: var(--muted);
+    letter-spacing: 0.06em; margin-bottom: 6px;
+  }
+  .intro-text { margin: 0; color: var(--text); }
+  .sec-title {
+    font-size: 1.05em; font-weight: 700; margin: 0 0 12px 4px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .sec-hint { font-size: 13px; font-weight: 400; color: var(--muted); }
+  .track-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 16px; padding: 14px 16px; margin-bottom: 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.025);
+  }
+  .track-head {
+    display: flex; align-items: baseline; gap: 10px;
+  }
+  .track-num {
+    font-size: 1.05em; font-weight: 800; font-variant-numeric: tabular-nums;
+    min-width: 28px; flex-shrink: 0;
+  }
+  .track-cn { font-weight: 700; font-size: 1.05em; flex: 1; line-height: 1.35; }
+  .track-dur {
+    font-size: 0.78em; color: var(--muted); font-variant-numeric: tabular-nums; flex-shrink: 0;
+  }
+  .track-en {
+    font-size: 0.76em; color: var(--muted); margin: 3px 0 8px 38px; line-height: 1.35;
+  }
+  .track-desc {
+    margin: 0 0 0 38px; color: var(--sub); font-size: 0.92em; line-height: 1.6;
+  }
+  .footer-nav {
+    margin-top: 28px; text-align: center; font-size: 14px; color: var(--muted);
+  }
+  .footer-nav a {
+    display: inline-block; margin-top: 8px; padding: 10px 22px;
+    background: #fff; border: 1px solid var(--border); border-radius: 99px;
+    color: var(--text); text-decoration: none; font-weight: 600;
+  }
+  /* Index grid */
+  .idx-card {
+    display: block; text-decoration: none; color: inherit;
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 16px; padding: 16px 18px; margin-bottom: 12px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.03);
+    border-left: 6px solid var(--accent-c, #333);
+  }
+  .idx-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
+  .idx-num { font-size: 13px; font-weight: 800; color: var(--accent-c, #333); }
+  .idx-meta { font-size: 13px; color: var(--muted); }
+  .idx-title { font-size: 1.08em; font-weight: 700; margin-bottom: 4px; }
+  .idx-artist { font-size: 0.85em; color: var(--sub); }
+</style>
+</head>
+<body>
+<div class="topbar">
+  <a class="nav-back" href="./index.html">‹ 全部 CD 目录</a>
+  <div class="font-switcher" aria-label="字体大小">
+    <button data-sz="md">标准</button>
+    <button data-sz="lg">大字</button>
+    <button data-sz="xl">特大</button>
+  </div>
+</div>
+<div class="container">
+  <div class="hero" style="background:linear-gradient(135deg, #2f6690, #1f242d);">
+    <div class="hero-badge">CD 04</div>
+    <h1>世界最舒缓古典名曲精选 · 上集</h1>
+    <div class="hero-en">The Most Relaxing Classical Album In The World...Ever! (Disc 1)</div>
+    <div class="hero-meta">EMI 经典大师与名团精选<br/>18 首 · 73 分钟 · 1997 年 EMI 经典合集</div>
+    <div class="tags"><span class="tag">哄睡首选</span><span class="tag">全程零惊吓</span><span class="tag">经典名段</span></div>
+  </div>
+  <div class="intro-card">
+    <div class="intro-label">专辑导读</div>
+    <p class="intro-text">古典唱片史上最畅销的舒缓精选系列！整张精选了巴赫、莫扎特、德彪西、萨蒂、维瓦尔第等大师最温柔的慢乐章，全部由柏林爱乐、伦敦交响、圣马丁室内乐团等世界顶级名团演奏。全程轻柔连贯、绝无突然巨响，无论父母午休还是哄小宝宝睡觉，闭眼按播放就行。</p>
+  </div>
+  <div class="sec-title">
+    <span>曲目与讲解</span>
+    <span class="sec-hint">曲号与 CD 机屏幕一致</span>
+  </div>
+  
+        <div class="track-card">
+          <div class="track-head">
+            <span class="track-num" style="color:#2f6690">01</span>
+            <span class="track-cn">巴赫 · G 弦上的咏叹调</span>
+            <span class="track-dur">03:35</span>
+          </div>
+          <div class="track-en">Bach: Air on the G String</div>
+          <p class="track-desc">圣马丁室内乐团经典版，端庄典雅、温润如水，最完美的开场。</p>
+        </div>
+        <div class="track-card">
+          <div class="track-head">
+            <span class="track-num" style="color:#2f6690">02</span>
+            <span class="track-cn">格里格 · 培尔·金特《晨景》</span>
+            <span class="track-dur">04:18</span>
+          </div>
+          <div class="track-en">Grieg: Morning (Peer Gynt)</div>
+          <p class="track-desc">长笛与弦乐勾勒出清晨第一缕阳光照进山谷的画面，清新极了。</p>
+        </div>
+        <div class="track-card">
+          <div class="track-head">
+            <span class="track-num" style="color:#2f6690">03</span>
+            <span class="track-cn">帕赫贝尔 · 卡农</span>
+            <span class="track-dur">05:04</span>
+          </div>
+          <div class="track-en">Pachelbel: Canon</div>
+          <p class="track-desc">无人不知的治愈神曲，层层叠叠的弦乐温柔安稳，大人小孩都爱听。</p>
+        </div>
+        <div class="track-card">
+          <div class="track-head">
+            <span class="track-num" style="color:#2f6690">04</span>
+            <span class="track-cn">巴赫 · 耶稣，世人仰望的喜悦</span>
+            <span class="track-dur">03:33</span>
+          </div>
+          <div class="track-en">Bach: Jesu, Joy of Man&#x27;s Desiring</div>
+          <p class="track-desc">剑桥国王学院合唱团天籁童声，纯净平和，仿佛置身宁静教堂。</p>
+        </div>
+        <div class="track-card">
+          <div class="track-head">
+            <span class="track-num" style="color:#2f6690">05</span>
+            <span class="track-cn">萨蒂 · 裸体歌舞 第 1 号</span>
+            <span class="track-dur">02:52</span>
+          </div>
+          <div class="track-en">Satie: Gymnopédie No.1</div>
+          <p class="track-desc">极简梦幻的法式慢板，轻柔得像云朵飘过，公认的解压助眠名曲。</p>
+        </div>
+        <div class="track-card">
+          <div class="track-head">
+            <span class="track-num" style="color:#2f6690">06</span>
+            <span class="track-cn">莫扎特 · 第 21 号钢琴协奏曲 慢板</span>
+            <span class="track-dur">05:23</span>
+          </div>
+          <div class="track-en">Mozart: Piano Concerto No.21 &#x27;Elvira Madigan&#x27;</div>
+          <p class="track-desc">莫扎特最温柔浪漫的钢琴慢板之一，如梦似幻，温柔抚慰情绪。</p>
+        </div>
+        <div class="track-card">
+          <div class="track-head">
+            <span class="track-num" style="color:#2f6690">07</span>
+            <span class="track-cn">德利布 · 《拉克美》花之二重唱</span>
+            <span class="track-dur">04:21</span>
+          </div>
+          <div class="track-en">Delibes: Flower Duet (Lakmé)</div>
+          <p class="track-desc">两位女声如清泉般交织，极其优美梦幻，常出现在经典影视配乐中。</p>
+        </div>
+        <div class="track-card">
+          <div class="track-head">
+            <span class="track-num" style="color:#2f6690">08</span>
+            <span class="track-cn">福雷 · 安魂曲《在天堂》</span>
+            <span class="track-dur">03:49</span>
+          </div>
+          <div class="track-en">Fauré: In Paradisum</div>
+          <p class="track-desc">一点也不悲伤，反而像金色阳光洒满云端，轻盈、安详、治愈。</p>
+        </div>
+        <div class="track-card">
+          <div class="track-head">
+            <span class="track-num" style="color:#2f6690">09</span>
+            <span class="track-cn">德彪西 · 月光</span>
+            <span class="track-dur">04:59</span>
+          </div>
+          <div class="track-en">Debussy: Clair de Lune</div>
+          <p class="track-desc">钢琴独奏名曲，如月光洒在平静湖面上，是晚间哄睡的绝佳选择。</p>
+        </div>
+        <div class="track-card">
+          <div class="track-head">
+            <span class="track-num" style="color:#2f6690">10</span>
+            <span class="track-cn">门德尔松 · e 小调小提琴协奏曲 慢板</span>
+            <span class="track-dur">04:32</span>
+          </div>
+          <div class="track-en">Mendelssohn: Violin Concerto - Andante</div>
+          <p class="track-desc">如歌般优美的小提琴旋律，深情细腻而不伤感。</p>
+        </div>
+        <div class="track-card">
+          <div class="track-head">
+            <span class="track-num" style="color:#2f6690">11</span>
+            <span class="track-cn">圣桑 · 天鹅</span>
+            <span class="track-dur">02:55</span>
+          </div>
+          <div class="track-en">Saint-Saëns: The Swan</div>
+          <p class="track-desc">传奇大提琴家杜普蕾与竖琴合作，描绘白天鹅优雅滑过湖面的经典画面。</p>
+        </div>
+        <div class="track-card">
+          <div class="track-head">
+            <span class="track-num" style="color:#2f6690">12</span>
+            <span class="track-cn">戈雷茨基 · 第 3 号交响曲 柔板</span>
+            <span class="track-dur">04:34</span>
+          </div>
+          <div class="track-en">Górecki: Symphony No.3 - Lento</div>
+          <p class="track-desc">空灵深远的弦乐与人声，极度沉静舒缓。</p>
+        </div>
+        <div class="track-card">
+          <div class="track-head">
+            <span class="track-num" style="color:#2f6690">13</span>
+            <span class="track-cn">莫扎特 · 长笛与竖琴协奏曲 慢板</span>
+            <span class="track-dur">04:02</span>
+          </div>
+          <div class="track-en">Mozart: Flute and Harp Concerto</div>
+          <p class="track-desc">柏林爱乐演奏！长笛配竖琴仙气飘飘，最适合小宝宝的温柔音色之一。</p>
+        </div>
+        <div class="track-card">
+          <div class="track-head">
+            <span class="track-num" style="color:#2f6690">14</span>
+            <span class="track-cn">维瓦尔第 · 四季《冬》广板</span>
+            <span class="track-dur">02:10</span>
+          </div>
+          <div class="track-en">Vivaldi: Winter - Largo</div>
+          <p class="track-desc">窗外落雪、屋内烤火的温馨画面，拨弦像细雨滴落，小提琴温暖歌唱。</p>
+        </div>
+        <div class="track-card">
+          <div class="track-head">
+            <span class="track-num" style="color:#2f6690">15</span>
+            <span class="track-cn">埃尔加 · 谜语变奏曲《猎人》</span>
+            <span class="track-dur">03:59</span>
+          </div>
+          <div class="track-en">Elgar: Nimrod</div>
+          <p class="track-desc">宽广深情、充满力量与温度的英伦弦乐名段。</p>
+        </div>
+        <div class="track-card">
+          <div class="track-head">
+            <span class="track-num" style="color:#2f6690">16</span>
+            <span class="track-cn">乔斯林·普克 · 慈悲耶稣</span>
+            <span class="track-dur">03:00</span>
+          </div>
+          <div class="track-en">Jocelyn Pook: Pie Jesu</div>
+          <p class="track-desc">清澈空灵的现代古典声乐小品，轻柔安神。</p>
+        </div>
+        <div class="track-card">
+          <div class="track-head">
+            <span class="track-num" style="color:#2f6690">17</span>
+            <span class="track-cn">拉赫玛尼诺夫 · 帕格尼尼狂想曲 第 18 变奏</span>
+            <span class="track-dur">03:02</span>
+          </div>
+          <div class="track-en">Rachmaninoff: 18th Variation</div>
+          <p class="track-desc">电影《似曾相识》经典主题，浪漫深情到令人心化。</p>
+        </div>
+        <div class="track-card">
+          <div class="track-head">
+            <span class="track-num" style="color:#2f6690">18</span>
+            <span class="track-cn">福雷 · 帕凡舞曲</span>
+            <span class="track-dur">06:47</span>
+          </div>
+          <div class="track-en">Fauré: Pavane</div>
+          <p class="track-desc">长笛领衔的典雅法式舞曲，优雅克制，温柔结束上集。</p>
+        </div>
+  <div class="footer-nav">
+    <div>家里收藏 CD 导览 · 扫码即看</div>
+    <a href="./index.html">查看全部 8 张 CD 目录</a>
+  </div>
+</div>
+
+<script>
+(function(){
+  const saved = localStorage.getItem('cd_guide_fs') || 'lg';
+  function apply(sz) {
+    document.body.classList.remove('fs-lg', 'fs-xl');
+    if (sz === 'lg') document.body.classList.add('fs-lg');
+    if (sz === 'xl') document.body.classList.add('fs-xl');
+    localStorage.setItem('cd_guide_fs', sz);
+    document.querySelectorAll('.font-switcher button').forEach(b => {
+      b.classList.toggle('active', b.dataset.sz === sz);
+    });
+  }
+  document.querySelectorAll('.font-switcher button').forEach(b => {
+    b.addEventListener('click', () => apply(b.dataset.sz));
+  });
+  apply(saved);
+})();
+</script>
+
+</body>
+</html>

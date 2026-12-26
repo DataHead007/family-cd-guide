@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>CD 06 · 世界名曲温柔精选 · 家庭定制无惊吓版</title>
+<style>
+  :root {
+    --bg: #faf8f5;
+    --card: #ffffff;
+    --text: #1f1f1f;
+    --sub: #5c5c60;
+    --muted: #8a8a8e;
+    --border: rgba(0, 0, 0, 0.08);
+    --base-size: 17px;
+  }
+  body.fs-lg { --base-size: 20px; }
+  body.fs-xl { --base-size: 23px; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    font-size: var(--base-size);
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    padding-bottom: 48px;
+  }
+  .topbar {
+    position: sticky; top: 0; z-index: 20;
+    background: rgba(250, 248, 245, 0.92);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border);
+    padding: 10px 16px;
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  }
+  .nav-back {
+    text-decoration: none; color: var(--text); font-size: 15px; font-weight: 600;
+    display: inline-flex; align-items: center; gap: 4px;
+  }
+  .font-switcher {
+    display: inline-flex; background: rgba(0,0,0,0.06); padding: 3px; border-radius: 99px; gap: 2px;
+  }
+  .font-switcher button {
+    border: none; background: transparent; padding: 5px 11px; border-radius: 99px;
+    font-size: 13px; color: var(--sub); cursor: pointer; font-weight: 500;
+  }
+  .font-switcher button.active {
+    background: #fff; color: var(--text); font-weight: 700;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.1);
+  }
+  .container { max-width: 680px; margin: 0 auto; padding: 18px 16px; }
+  .hero {
+    border-radius: 20px; padding: 22px 20px; color: #fff;
+    box-shadow: 0 10px 28px rgba(0,0,0,0.12);
+    margin-bottom: 18px;
+  }
+  .hero-badge {
+    display: inline-block; background: rgba(255,255,255,0.22);
+    padding: 3px 11px; border-radius: 99px; font-size: 13px; font-weight: 700;
+    letter-spacing: 0.05em; margin-bottom: 10px;
+  }
+  .hero h1 { margin: 0 0 6px; font-size: 1.38em; line-height: 1.35; }
+  .hero-en { font-size: 0.78em; opacity: 0.88; margin-bottom: 10px; }
+  .hero-meta { font-size: 0.82em; opacity: 0.94; font-weight: 500; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+  .tag {
+    background: rgba(255,255,255,0.2); padding: 3px 10px;
+    border-radius: 99px; font-size: 13px; font-weight: 500;
+  }
+  .intro-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 16px; padding: 16px 18px; margin-bottom: 20px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.03);
+  }
+  .intro-label {
+    font-size: 13px; font-weight: 700; color: var(--muted);
+    letter-spacing: 0.06em; margin-bottom: 6px;
+  }
+  .intro-text { margin: 0; color: var(--text); }
+  .sec-title {
+    font-size: 1.05em; font-weight: 700; margin: 0 0 12px 4px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .sec-hint { font-size: 13px; font-weight: 400; color: var(--muted); }
+  .track-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 16px; padding: 14px 16px; margin-bottom: 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.025);
+  }
+  .track-head {
+    display: flex; align-items: baseline; gap: 10px;
+  }
+  .track-num {
+    font-size: 1.05em; font-weight: 800; font-variant-numeric: tabular-nums;
+    min-width: 28px; flex-shrink: 0;
+  }
+  .track-cn { font-weight: 700; font-size: 1.05em; flex: 1; line-height: 1.35; }
+  .track-dur {
+    font-size: 0.78em; color: var(--muted); font-variant-numeric: tabular-nums; flex-shrink: 0;
+  }
+  .track-en {
+    font-size: 0.76em; color: var(--muted); margin: 3px 0 8px 38px; line-height: 1.35;
+  }
+  .track-desc {
+    margin: 0 0 0 38px; color: var(--sub); font-size: 0.92em; line-height: 1.6;
+  }
+  .footer-nav {
+    margin-top: 28px; text-align: center; font-size: 14px; color: var(--muted);
+  }
+  .footer-nav a {
+    display: inline-block; margin-top: 8px; padding: 10px 22px;
+    background: #fff; border: 1px solid var(--border); border-radius: 99px;
+    color: var(--text); text-decoration: none; font-weight: 600;
+  }
+  /* Index grid */
+  .idx-card {
+    display: block; text-decoration: none; color: inherit;
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 16px; padding: 16px 18px; margin-bottom: 12px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.03);
+    border-left: 6px solid var(--accent-c, #333);
+  }
+  .idx-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
+  .idx-num { font-size: 13px; font-weight: 800; color: var(--accent-c, #333); }
+  .idx-meta { font-size: 13px; color: var(--muted); }
+  .idx-title { font-size: 1.08em; font-weight: 700; margin-bottom: 4px; }
+  .idx-artist { font-size: 0.85em; color: var(--sub); }
+</style>
+</head>
+<body>
+<div class="topbar">
+  <a class="nav-back" href="./index.html">‹ 全部 CD 目录</a>
+  <div class="font-switcher" aria-label="字体大小">
+    <button data-sz="md">标准</button>
+    <button data-sz="lg">大字</button>
+    <button data-sz="xl">特大</button>
+  </div>
+</div>
+<div class="container">
+  <div class="hero" style="background:linear-gradient(135deg, #2a7b6f, #1f242d);">
+    <div class="hero-badge">CD 06</div>
+    <h1>世界名曲温柔精选 · 家庭定制无惊吓版</h1>
+    <div class="hero-en">Gentle Classical Essentials (Custom Family Edition)</div>
+    <div class="hero-meta">Decca &amp; DG 大师录音精选（专属定制）<br/>14 首 · 74 分钟 · 与 CD4/CD5 零重复</div>
+    <div class="tags"><span class="tag">专属定制</span><span class="tag">零重复</span><span class="tag">前半明快·后半温柔</span></div>
+  </div>
+  <div class="intro-card">
+    <div class="intro-label">专辑导读</div>
+    <p class="intro-text">这张是从环球 Decca/DG 50 首古典名曲合集中专门为你家手工精挑细选的定制盘！彻底剔除了《1812 序曲》大炮、《女武神》等容易吓到宝宝的爆棚曲目，且与 CD 4、CD 5 零重复。前半张阳光明快适合白天玩耍，后半张逐渐过渡到温柔钢琴与怀旧《念故乡》，一气呵成。</p>
+  </div>
+  <div class="sec-title">
+    <span>曲目与讲解</span>
+    <span class="sec-hint">曲号与 CD 机屏幕一致</span>
+  </div>
+  
+        <div class="track-card">
+          <div class="track-head">
+            <span class="track-num" style="color:#2a7b6f">01</span>
+            <span class="track-cn">维瓦尔第 · 四季《春》第一乐章</span>
+            <span class="track-dur">03:22</span>
+          </div>
+          <div class="track-en">Vivaldi: Spring - Allegro</div>
+          <p class="track-desc">鸟语花香、阳光明媚的春天序曲，白天一按播放全家心情都会亮起来！</p>
+        </div>
+        <div class="track-card">
+          <div class="track-head">
+            <span class="track-num" style="color:#2a7b6f">02</span>
+            <span class="track-cn">莫扎特 · 弦乐小夜曲 第一乐章</span>
+            <span class="track-dur">06:15</span>
+          </div>
+          <div class="track-en">Mozart: Eine kleine Nachtmusik</div>
+          <p class="track-desc">指挥大师伯姆版，优雅欢快、人人耳熟能详的莫扎特头号名曲。</p>
+        </div>
+        <div class="track-card">
+          <div class="track-head">
+            <span class="track-num" style="color:#2a7b6f">03</span>
+            <span class="track-cn">巴赫 · 勃兰登堡协奏曲 第 3 号</span>
+            <span class="track-dur">06:14</span>
+          </div>
+          <div class="track-en">Bach: Brandenburg Concerto No.3</div>
+          <p class="track-desc">充满活力又井然有序的巴洛克弦乐，轻盈欢畅。</p>
+        </div>
+        <div class="track-card">
+          <div class="track-head">
+            <span class="track-num" style="color:#2a7b6f">04</span>
+            <span class="track-cn">柴可夫斯基 · 胡桃夹子《糖梅仙子之舞》</span>
+            <span class="track-dur">01:47</span>
+          </div>
+          <div class="track-en">Tchaikovsky: Dance of the Sugar-Plum Fairy</div>
+          <p class="track-desc">钢片琴叮叮咚咚像精致的童话八音盒，小宝宝听着会格外入迷。</p>
+        </div>
+        <div class="track-card">
+          <div class="track-head">
+            <span class="track-num" style="color:#2a7b6f">05</span>
+            <span class="track-cn">柴可夫斯基 · 《天鹅湖》场景</span>
+            <span class="track-dur">02:25</span>
+          </div>
+          <div class="track-en">Tchaikovsky: Swan Lake - Scene</div>
+          <p class="track-desc">双簧管吹出经典的天鹅主题，唯美优雅。</p>
+        </div>
+        <div class="track-card">
+          <div class="track-head">
+            <span class="track-num" style="color:#2a7b6f">06</span>
+            <span class="track-cn">小约翰·施特劳斯 · 蓝色多瑙河</span>
+            <span class="track-dur">09:40</span>
+          </div>
+          <div class="track-en">J. Strauss II: The Blue Danube</div>
+          <p class="track-desc">维也纳新年音乐会保留曲目！华丽轻快的圆舞曲，长辈们听着最亲切开心。</p>
+        </div>
+        <div class="track-card">
+          <div class="track-head">
+            <span class="track-num" style="color:#2a7b6f">07</span>
+            <span class="track-cn">贝多芬 · 致爱丽丝</span>
+            <span class="track-dur">03:01</span>
+          </div>
+          <div class="track-en">Beethoven: Für Elise</div>
+          <p class="track-desc">阿什肯纳齐钢琴独奏，从这里平稳过渡到温柔安静的后半张。</p>
+        </div>
+        <div class="track-card">
+          <div class="track-head">
+            <span class="track-num" style="color:#2a7b6f">08</span>
+            <span class="track-cn">肖邦 · 降 E 大调夜曲 Op.9 No.2</span>
+            <span class="track-dur">04:02</span>
+          </div>
+          <div class="track-en">Chopin: Nocturne Op.9 No.2</div>
+          <p class="track-desc">肖邦最广为流传的钢琴夜曲，甜美温柔如春夜月光。</p>
+        </div>
+        <div class="track-card">
+          <div class="track-head">
+            <span class="track-num" style="color:#2a7b6f">09</span>
+            <span class="track-cn">李斯特 · 爱之梦 第 3 号</span>
+            <span class="track-dur">04:57</span>
+          </div>
+          <div class="track-en">Liszt: Liebestraum No.3</div>
+          <p class="track-desc">浪漫深情的钢琴小品，音色晶莹柔和。</p>
+        </div>
+        <div class="track-card">
+          <div class="track-head">
+            <span class="track-num" style="color:#2a7b6f">10</span>
+            <span class="track-cn">巴赫 · 哥德堡变奏曲 咏叹调</span>
+            <span class="track-dur">03:54</span>
+          </div>
+          <div class="track-en">Bach: Goldberg Variations - Aria</div>
+          <p class="track-desc">极度安宁平稳的钢琴咏叹调，公认的“镇定安神”名曲。</p>
+        </div>
+        <div class="track-card">
+          <div class="track-head">
+            <span class="track-num" style="color:#2a7b6f">11</span>
+            <span class="track-cn">艾奥迪 · 那些日子</span>
+            <span class="track-dur">03:23</span>
+          </div>
+          <div class="track-en">Einaudi: I giorni</div>
+          <p class="track-desc">意大利当代新古典钢琴名作，旋律清澈治愈，非常好听。</p>
+        </div>
+        <div class="track-card">
+          <div class="track-head">
+            <span class="track-num" style="color:#2a7b6f">12</span>
+            <span class="track-cn">舒伯特 · 圣母颂</span>
+            <span class="track-dur">04:20</span>
+          </div>
+          <div class="track-en">Schubert: Ave Maria</div>
+          <p class="track-desc">舒伯特版的经典圣母颂，温暖舒展、抚慰人心。</p>
+        </div>
+        <div class="track-card">
+          <div class="track-head">
+            <span class="track-num" style="color:#2a7b6f">13</span>
+            <span class="track-cn">康特卢布 · 牧羊人之歌</span>
+            <span class="track-dur">07:06</span>
+          </div>
+          <div class="track-en">Canteloube: Bailero</div>
+          <p class="track-desc">法国奥弗涅山歌中最空灵动人的一首，悠扬宁静，非常适合午睡。</p>
+        </div>
+        <div class="track-card">
+          <div class="track-head">
+            <span class="track-num" style="color:#2a7b6f">14</span>
+            <span class="track-cn">德沃夏克 · 《自新大陆》第二乐章（念故乡）</span>
+            <span class="track-dur">13:24</span>
+          </div>
+          <div class="track-en">Dvořák: New World Symphony - Largo</div>
+          <p class="track-desc">中文名曲《念故乡》的原曲！英国管温暖深情，父母听了会超级有共鸣。</p>
+        </div>
+  <div class="footer-nav">
+    <div>家里收藏 CD 导览 · 扫码即看</div>
+    <a href="./index.html">查看全部 8 张 CD 目录</a>
+  </div>
+</div>
+
+<script>
+(function(){
+  const saved = localStorage.getItem('cd_guide_fs') || 'lg';
+  function apply(sz) {
+    document.body.classList.remove('fs-lg', 'fs-xl');
+    if (sz === 'lg') document.body.classList.add('fs-lg');
+    if (sz === 'xl') document.body.classList.add('fs-xl');
+    localStorage.setItem('cd_guide_fs', sz);
+    document.querySelectorAll('.font-switcher button').forEach(b => {
+      b.classList.toggle('active', b.dataset.sz === sz);
+    });
+  }
+  document.querySelectorAll('.font-switcher button').forEach(b => {
+    b.addEventListener('click', () => apply(b.dataset.sz));
+  });
+  apply(saved);
+})();
+</script>
+
+</body>
+</html>

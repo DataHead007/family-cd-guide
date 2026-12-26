@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>家庭 CD 收藏导览</title>
+<style>
+  :root {
+    --bg: #faf8f5;
+    --card: #ffffff;
+    --text: #1f1f1f;
+    --sub: #5c5c60;
+    --muted: #8a8a8e;
+    --border: rgba(0, 0, 0, 0.08);
+    --base-size: 17px;
+  }
+  body.fs-lg { --base-size: 20px; }
+  body.fs-xl { --base-size: 23px; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    font-size: var(--base-size);
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    padding-bottom: 48px;
+  }
+  .topbar {
+    position: sticky; top: 0; z-index: 20;
+    background: rgba(250, 248, 245, 0.92);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border);
+    padding: 10px 16px;
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  }
+  .nav-back {
+    text-decoration: none; color: var(--text); font-size: 15px; font-weight: 600;
+    display: inline-flex; align-items: center; gap: 4px;
+  }
+  .font-switcher {
+    display: inline-flex; background: rgba(0,0,0,0.06); padding: 3px; border-radius: 99px; gap: 2px;
+  }
+  .font-switcher button {
+    border: none; background: transparent; padding: 5px 11px; border-radius: 99px;
+    font-size: 13px; color: var(--sub); cursor: pointer; font-weight: 500;
+  }
+  .font-switcher button.active {
+    background: #fff; color: var(--text); font-weight: 700;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.1);
+  }
+  .container { max-width: 680px; margin: 0 auto; padding: 18px 16px; }
+  .hero {
+    border-radius: 20px; padding: 22px 20px; color: #fff;
+    box-shadow: 0 10px 28px rgba(0,0,0,0.12);
+    margin-bottom: 18px;
+  }
+  .hero-badge {
+    display: inline-block; background: rgba(255,255,255,0.22);
+    padding: 3px 11px; border-radius: 99px; font-size: 13px; font-weight: 700;
+    letter-spacing: 0.05em; margin-bottom: 10px;
+  }
+  .hero h1 { margin: 0 0 6px; font-size: 1.38em; line-height: 1.35; }
+  .hero-en { font-size: 0.78em; opacity: 0.88; margin-bottom: 10px; }
+  .hero-meta { font-size: 0.82em; opacity: 0.94; font-weight: 500; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+  .tag {
+    background: rgba(255,255,255,0.2); padding: 3px 10px;
+    border-radius: 99px; font-size: 13px; font-weight: 500;
+  }
+  .intro-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 16px; padding: 16px 18px; margin-bottom: 20px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.03);
+  }
+  .intro-label {
+    font-size: 13px; font-weight: 700; color: var(--muted);
+    letter-spacing: 0.06em; margin-bottom: 6px;
+  }
+  .intro-text { margin: 0; color: var(--text); }
+  .sec-title {
+    font-size: 1.05em; font-weight: 700; margin: 0 0 12px 4px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .sec-hint { font-size: 13px; font-weight: 400; color: var(--muted); }
+  .track-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 16px; padding: 14px 16px; margin-bottom: 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.025);
+  }
+  .track-head {
+    display: flex; align-items: baseline; gap: 10px;
+  }
+  .track-num {
+    font-size: 1.05em; font-weight: 800; font-variant-numeric: tabular-nums;
+    min-width: 28px; flex-shrink: 0;
+  }
+  .track-cn { font-weight: 700; font-size: 1.05em; flex: 1; line-height: 1.35; }
+  .track-dur {
+    font-size: 0.78em; color: var(--muted); font-variant-numeric: tabular-nums; flex-shrink: 0;
+  }
+  .track-en {
+    font-size: 0.76em; color: var(--muted); margin: 3px 0 8px 38px; line-height: 1.35;
+  }
+  .track-desc {
+    margin: 0 0 0 38px; color: var(--sub); font-size: 0.92em; line-height: 1.6;
+  }
+  .footer-nav {
+    margin-top: 28px; text-align: center; font-size: 14px; color: var(--muted);
+  }
+  .footer-nav a {
+    display: inline-block; margin-top: 8px; padding: 10px 22px;
+    background: #fff; border: 1px solid var(--border); border-radius: 99px;
+    color: var(--text); text-decoration: none; font-weight: 600;
+  }
+  /* Index grid */
+  .idx-card {
+    display: block; text-decoration: none; color: inherit;
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 16px; padding: 16px 18px; margin-bottom: 12px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.03);
+    border-left: 6px solid var(--accent-c, #333);
+  }
+  .idx-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
+  .idx-num { font-size: 13px; font-weight: 800; color: var(--accent-c, #333); }
+  .idx-meta { font-size: 13px; color: var(--muted); }
+  .idx-title { font-size: 1.08em; font-weight: 700; margin-bottom: 4px; }
+  .idx-artist { font-size: 0.85em; color: var(--sub); }
+</style>
+</head>
+<body>
+<div class="topbar">
+  <span class="nav-back">家庭 CD 收藏导览</span>
+  <div class="font-switcher" aria-label="字体大小">
+    <button data-sz="md">标准</button>
+    <button data-sz="lg">大字</button>
+    <button data-sz="xl">特大</button>
+  </div>
+</div>
+<div class="container">
+  <div class="intro-card" style="margin-bottom:18px;">
+    <div class="intro-label">使用说明</div>
+    <p class="intro-text">点击下方任意一张 CD，即可查看专辑介绍和每一首曲目的中文讲解；曲目编号与客厅 CD 机屏幕显示完全一致。右上角可随时切换大字号。</p>
+  </div>
+  
+        <a class="idx-card" href="./cd1.html" style="--accent-c:#c85a32">
+          <div class="idx-top">
+            <span class="idx-num">CD 01</span>
+            <span class="idx-meta">13 首</span>
+          </div>
+          <div class="idx-title">马友友与鲍比·麦克费林《Hush》</div>
+          <div class="idx-artist">马友友（大提琴）× Bobby McFerrin（纯人声） · 宝宝最爱 / 温暖俏皮 / 全天百搭</div>
+        </a>
+        <a class="idx-card" href="./cd2.html" style="--accent-c:#7b4b2a">
+          <div class="idx-top">
+            <span class="idx-num">CD 02</span>
+            <span class="idx-meta">18 首</span>
+          </div>
+          <div class="idx-title">马友友《巴赫无伴奏大提琴组曲》上集</div>
+          <div class="idx-artist">马友友（大提琴独奏） · 午后静心 / 温暖厚实 / 纯大提琴</div>
+        </a>
+        <a class="idx-card" href="./cd3.html" style="--accent-c:#5d432c">
+          <div class="idx-top">
+            <span class="idx-num">CD 03</span>
+            <span class="idx-meta">18 首</span>
+          </div>
+          <div class="idx-title">马友友《巴赫无伴奏大提琴组曲》下集</div>
+          <div class="idx-artist">马友友（大提琴独奏） · 晚间静心 / 深度治愈 / 纯大提琴</div>
+        </a>
+        <a class="idx-card" href="./cd4.html" style="--accent-c:#2f6690">
+          <div class="idx-top">
+            <span class="idx-num">CD 04</span>
+            <span class="idx-meta">18 首</span>
+          </div>
+          <div class="idx-title">世界最舒缓古典名曲精选 · 上集</div>
+          <div class="idx-artist">EMI 经典大师与名团精选 · 哄睡首选 / 全程零惊吓 / 经典名段</div>
+        </a>
+        <a class="idx-card" href="./cd5.html" style="--accent-c:#3d5a80">
+          <div class="idx-top">
+            <span class="idx-num">CD 05</span>
+            <span class="idx-meta">18 首</span>
+          </div>
+          <div class="idx-title">世界最舒缓古典名曲精选 · 下集</div>
+          <div class="idx-artist">EMI 经典大师与名团精选 · 哄睡首选 / 温润弦乐 / 零惊吓</div>
+        </a>
+        <a class="idx-card" href="./cd6.html" style="--accent-c:#2a7b6f">
+          <div class="idx-top">
+            <span class="idx-num">CD 06</span>
+            <span class="idx-meta">14 首</span>
+          </div>
+          <div class="idx-title">世界名曲温柔精选 · 家庭定制无惊吓版</div>
+          <div class="idx-artist">Decca &amp; DG 大师录音精选（专属定制） · 专属定制 / 零重复 / 前半明快·后半温柔</div>
+        </a>
+        <a class="idx-card" href="./cd7.html" style="--accent-c:#b8292f">
+          <div class="idx-top">
+            <span class="idx-num">CD 07</span>
+            <span class="idx-meta">27 首</span>
+          </div>
+          <div class="idx-title">披头士乐队《1》（27 首冠军金曲全集）</div>
+          <div class="idx-artist">The Beatles（披头士 / 甲壳虫乐队） · 时代传奇 / 27首冠军单曲 / 1:1原盘复刻</div>
+        </a>
+        <a class="idx-card" href="./cd8.html" style="--accent-c:#c97b1e">
+          <div class="idx-top">
+            <span class="idx-num">CD 08</span>
+            <span class="idx-meta">22 首</span>
+          </div>
+          <div class="idx-title">Time-Life 70 年代流行金曲精选 I</div>
+          <div class="idx-artist">Time-Life 时代生活原版母带合集 · 70年代复古 / 怀旧英文金曲 / 白天轻快</div>
+        </a>
+</div>
+
+<script>
+(function(){
+  const saved = localStorage.getItem('cd_guide_fs') || 'lg';
+  function apply(sz) {
+    document.body.classList.remove('fs-lg', 'fs-xl');
+    if (sz === 'lg') document.body.classList.add('fs-lg');
+    if (sz === 'xl') document.body.classList.add('fs-xl');
+    localStorage.setItem('cd_guide_fs', sz);
+    document.querySelectorAll('.font-switcher button').forEach(b => {
+      b.classList.toggle('active', b.dataset.sz === sz);
+    });
+  }
+  document.querySelectorAll('.font-switcher button').forEach(b => {
+    b.addEventListener('click', () => apply(b.dataset.sz));
+  });
+  apply(saved);
+})();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>CD 03 · 马友友《巴赫无伴奏大提琴组曲》下集</title>
+<style>
+  :root {
+    --bg: #faf8f5;
+    --card: #ffffff;
+    --text: #1f1f1f;
+    --sub: #5c5c60;
+    --muted: #8a8a8e;
+    --border: rgba(0, 0, 0, 0.08);
+    --base-size: 17px;
+  }
+  body.fs-lg { --base-size: 20px; }
+  body.fs-xl { --base-size: 23px; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    font-size: var(--base-size);
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    padding-bottom: 48px;
+  }
+  .topbar {
+    position: sticky; top: 0; z-index: 20;
+    background: rgba(250, 248, 245, 0.92);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border);
+    padding: 10px 16px;
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  }
+  .nav-back {
+    text-decoration: none; color: var(--text); font-size: 15px; font-weight: 600;
+    display: inline-flex; align-items: center; gap: 4px;
+  }
+  .font-switcher {
+    display: inline-flex; background: rgba(0,0,0,0.06); padding: 3px; border-radius: 99px; gap: 2px;
+  }
+  .font-switcher button {
+    border: none; background: transparent; padding: 5px 11px; border-radius: 99px;
+    font-size: 13px; color: var(--sub); cursor: pointer; font-weight: 500;
+  }
+  .font-switcher button.active {
+    background: #fff; color: var(--text); font-weight: 700;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.1);
+  }
+  .container { max-width: 680px; margin: 0 auto; padding: 18px 16px; }
+  .hero {
+    border-radius: 20px; padding: 22px 20px; color: #fff;
+    box-shadow: 0 10px 28px rgba(0,0,0,0.12);
+    margin-bottom: 18px;
+  }
+  .hero-badge {
+    display: inline-block; background: rgba(255,255,255,0.22);
+    padding: 3px 11px; border-radius: 99px; font-size: 13px; font-weight: 700;
+    letter-spacing: 0.05em; margin-bottom: 10px;
+  }
+  .hero h1 { margin: 0 0 6px; font-size: 1.38em; line-height: 1.35; }
+  .hero-en { font-size: 0.78em; opacity: 0.88; margin-bottom: 10px; }
+  .hero-meta { font-size: 0.82em; opacity: 0.94; font-weight: 500; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+  .tag {
+    background: rgba(255,255,255,0.2); padding: 3px 10px;
+    border-radius: 99px; font-size: 13px; font-weight: 500;
+  }
+  .intro-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 16px; padding: 16px 18px; margin-bottom: 20px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.03);
+  }
+  .intro-label {
+    font-size: 13px; font-weight: 700; color: var(--muted);
+    letter-spacing: 0.06em; margin-bottom: 6px;
+  }
+  .intro-text { margin: 0; color: var(--text); }
+  .sec-title {
+    font-size: 1.05em; font-weight: 700; margin: 0 0 12px 4px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .sec-hint { font-size: 13px; font-weight: 400; color: var(--muted); }
+  .track-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 16px; padding: 14px 16px; margin-bottom: 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.025);
+  }
+  .track-head {
+    display: flex; align-items: baseline; gap: 10px;
+  }
+  .track-num {
+    font-size: 1.05em; font-weight: 800; font-variant-numeric: tabular-nums;
+    min-width: 28px; flex-shrink: 0;
+  }
+  .track-cn { font-weight: 700; font-size: 1.05em; flex: 1; line-height: 1.35; }
+  .track-dur {
+    font-size: 0.78em; color: var(--muted); font-variant-numeric: tabular-nums; flex-shrink: 0;
+  }
+  .track-en {
+    font-size: 0.76em; color: var(--muted); margin: 3px 0 8px 38px; line-height: 1.35;
+  }
+  .track-desc {
+    margin: 0 0 0 38px; color: var(--sub); font-size: 0.92em; line-height: 1.6;
+  }
+  .footer-nav {
+    margin-top: 28px; text-align: center; font-size: 14px; color: var(--muted);
+  }
+  .footer-nav a {
+    display: inline-block; margin-top: 8px; padding: 10px 22px;
+    background: #fff; border: 1px solid var(--border); border-radius: 99px;
+    color: var(--text); text-decoration: none; font-weight: 600;
+  }
+  /* Index grid */
+  .idx-card {
+    display: block; text-decoration: none; color: inherit;
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 16px; padding: 16px 18px; margin-bottom: 12px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.03);
+    border-left: 6px solid var(--accent-c, #333);
+  }
+  .idx-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
+  .idx-num { font-size: 13px; font-weight: 800; color: var(--accent-c, #333); }
+  .idx-meta { font-size: 13px; color: var(--muted); }
+  .idx-title { font-size: 1.08em; font-weight: 700; margin-bottom: 4px; }
+  .idx-artist { font-size: 0.85em; color: var(--sub); }
+</style>
+</head>
+<body>
+<div class="topbar">
+  <a class="nav-back" href="./index.html">‹ 全部 CD 目录</a>
+  <div class="font-switcher" aria-label="字体大小">
+    <button data-sz="md">标准</button>
+    <button data-sz="lg">大字</button>
+    <button data-sz="xl">特大</button>
+  </div>
+</div>
+<div class="container">
+  <div class="hero" style="background:linear-gradient(135deg, #5d432c, #1f242d);">
+    <div class="hero-badge">CD 03</div>
+    <h1>马友友《巴赫无伴奏大提琴组曲》下集</h1>
+    <div class="hero-en">Yo-Yo Ma - Six Evolutions: Bach Cello Suites (CD2, 2018)</div>
+    <div class="hero-meta">马友友（大提琴独奏）<br/>18 首 · 77 分钟 · 第 4、5、6 组曲 · 2018 新版</div>
+    <div class="tags"><span class="tag">晚间静心</span><span class="tag">深度治愈</span><span class="tag">纯大提琴</span></div>
+  </div>
+  <div class="intro-card">
+    <div class="intro-label">专辑导读</div>
+    <p class="intro-text">下集收录巴赫《无伴奏大提琴组曲》最宏大、最深邃的第 4、5、6 组曲，整张满满 77 分钟。相比上集的轻快，下集情感更加宽广温暖：第 4 组曲典雅大气，第 5 组曲沉静如夜，第 6 组曲则如破晓晨光般光明喜悦，非常适合晚间放松或安抚入睡。</p>
+  </div>
+  <div class="sec-title">
+    <span>曲目与讲解</span>
+    <span class="sec-hint">曲号与 CD 机屏幕一致</span>
+  </div>
+  
+        <div class="track-card">
+          <div class="track-head">
+            <span class="track-num" style="color:#5d432c">01</span>
+            <span class="track-cn">第四组曲 · 前奏曲</span>
+            <span class="track-dur">04:53</span>
+          </div>
+          <div class="track-en">Suite No.4 in E-flat Major: I. Prélude</div>
+          <p class="track-desc">开阔壮丽的降 E 大调，分解和弦像海浪般层层推进，很有画面感。</p>
+        </div>
+        <div class="track-card">
+          <div class="track-head">
+            <span class="track-num" style="color:#5d432c">02</span>
+            <span class="track-cn">第四组曲 · 阿勒曼德舞曲</span>
+            <span class="track-dur">04:24</span>
+          </div>
+          <div class="track-en">Suite No.4: II. Allemande</div>
+          <p class="track-desc">雍容优雅的舞曲，节奏不疾不徐，如丝般连绵。</p>
+        </div>
+        <div class="track-card">
+          <div class="track-head">
+            <span class="track-num" style="color:#5d432c">03</span>
+            <span class="track-cn">第四组曲 · 库朗特舞曲</span>
+            <span class="track-dur">03:52</span>
+          </div>
+          <div class="track-en">Suite No.4: III. Courante</div>
+          <p class="track-desc">轻盈流畅，充满阳光律动。</p>
+        </div>
+        <div class="track-card">
+          <div class="track-head">
+            <span class="track-num" style="color:#5d432c">04</span>
+            <span class="track-cn">第四组曲 · 萨拉班德舞曲</span>
+            <span class="track-dur">04:08</span>
+          </div>
+          <div class="track-en">Suite No.4: IV. Sarabande</div>
+          <p class="track-desc">宁静高贵的慢乐章，每次停顿都留出舒服的呼吸感。</p>
+        </div>
+        <div class="track-card">
+          <div class="track-head">
+            <span class="track-num" style="color:#5d432c">05</span>
+            <span class="track-cn">第四组曲 · 布雷舞曲 I &amp; II</span>
+            <span class="track-dur">04:57</span>
+          </div>
+          <div class="track-en">Suite No.4: V. Bourrées I &amp; II</div>
+          <p class="track-desc">欢快活泼的双布雷舞曲，轻松明朗。</p>
+        </div>
+        <div class="track-card">
+          <div class="track-head">
+            <span class="track-num" style="color:#5d432c">06</span>
+            <span class="track-cn">第四组曲 · 吉格舞曲</span>
+            <span class="track-dur">03:03</span>
+          </div>
+          <div class="track-en">Suite No.4: VI. Gigue</div>
+          <p class="track-desc">灵动飞扬的收尾，轻快利落。</p>
+        </div>
+        <div class="track-card">
+          <div class="track-head">
+            <span class="track-num" style="color:#5d432c">07</span>
+            <span class="track-cn">第五组曲 · 前奏曲</span>
+            <span class="track-dur">06:38</span>
+          </div>
+          <div class="track-en">Suite No.5 in C minor: I. Prélude</div>
+          <p class="track-desc">六首组曲中最具史诗感的深沉序曲，从庄严慢板过渡到流畅赋格，极其耐听。</p>
+        </div>
+        <div class="track-card">
+          <div class="track-head">
+            <span class="track-num" style="color:#5d432c">08</span>
+            <span class="track-cn">第五组曲 · 阿勒曼德舞曲</span>
+            <span class="track-dur">05:47</span>
+          </div>
+          <div class="track-en">Suite No.5: II. Allemande</div>
+          <p class="track-desc">沉静内省，仿佛深夜灯下静坐品茶。</p>
+        </div>
+        <div class="track-card">
+          <div class="track-head">
+            <span class="track-num" style="color:#5d432c">09</span>
+            <span class="track-cn">第五组曲 · 库朗特舞曲</span>
+            <span class="track-dur">02:08</span>
+          </div>
+          <div class="track-en">Suite No.5: III. Courante</div>
+          <p class="track-desc">简洁干练的法国风格舞曲。</p>
+        </div>
+        <div class="track-card">
+          <div class="track-head">
+            <span class="track-num" style="color:#5d432c">10</span>
+            <span class="track-cn">第五组曲 · 萨拉班德舞曲</span>
+            <span class="track-dur">03:10</span>
+          </div>
+          <div class="track-en">Suite No.5: IV. Sarabande</div>
+          <p class="track-desc">全套最著名的“极简奇迹”——没有任何和弦，仅靠单音勾勒出极致的宁静与安详。</p>
+        </div>
+        <div class="track-card">
+          <div class="track-head">
+            <span class="track-num" style="color:#5d432c">11</span>
+            <span class="track-cn">第五组曲 · 加沃特舞曲 I &amp; II</span>
+            <span class="track-dur">04:28</span>
+          </div>
+          <div class="track-en">Suite No.5: V. Gavottes I &amp; II</div>
+          <p class="track-desc">端庄又带着微微暖意的经典舞曲。</p>
+        </div>
+        <div class="track-card">
+          <div class="track-head">
+            <span class="track-num" style="color:#5d432c">12</span>
+            <span class="track-cn">第五组曲 · 吉格舞曲</span>
+            <span class="track-dur">02:47</span>
+          </div>
+          <div class="track-en">Suite No.5: VI. Gigue</div>
+          <p class="track-desc">轻盈摇曳的三拍子，像温柔的小船。</p>
+        </div>
+        <div class="track-card">
+          <div class="track-head">
+            <span class="track-num" style="color:#5d432c">13</span>
+            <span class="track-cn">第六组曲 · 前奏曲</span>
+            <span class="track-dur">04:45</span>
+          </div>
+          <div class="track-en">Suite No.6 in D Major: I. Prélude</div>
+          <p class="track-desc">明朗辉煌的 D 大调！如拨云见日，瞬间充满光明与喜悦。</p>
+        </div>
+        <div class="track-card">
+          <div class="track-head">
+            <span class="track-num" style="color:#5d432c">14</span>
+            <span class="track-cn">第六组曲 · 阿勒曼德舞曲</span>
+            <span class="track-dur">06:39</span>
+          </div>
+          <div class="track-en">Suite No.6: II. Allemande</div>
+          <p class="track-desc">华丽舒展的慢速抒情乐章，音色像金色夕阳般温暖。</p>
+        </div>
+        <div class="track-card">
+          <div class="track-head">
+            <span class="track-num" style="color:#5d432c">15</span>
+            <span class="track-cn">第六组曲 · 库朗特舞曲</span>
+            <span class="track-dur">03:52</span>
+          </div>
+          <div class="track-en">Suite No.6: III. Courante</div>
+          <p class="track-desc">欢腾轻快，洋溢着生命力。</p>
+        </div>
+        <div class="track-card">
+          <div class="track-head">
+            <span class="track-num" style="color:#5d432c">16</span>
+            <span class="track-cn">第六组曲 · 萨拉班德舞曲</span>
+            <span class="track-dur">04:01</span>
+          </div>
+          <div class="track-en">Suite No.6: IV. Sarabande</div>
+          <p class="track-desc">如赞美诗般圣洁安宁，治愈感极强。</p>
+        </div>
+        <div class="track-card">
+          <div class="track-head">
+            <span class="track-num" style="color:#5d432c">17</span>
+            <span class="track-cn">第六组曲 · 加沃特舞曲 I &amp; II</span>
+            <span class="track-dur">03:38</span>
+          </div>
+          <div class="track-en">Suite No.6: V. Gavottes I &amp; II</div>
+          <p class="track-desc">温暖欢快、带着田园风情的经典旋律，让人忍不住微笑。</p>
+        </div>
+        <div class="track-card">
+          <div class="track-head">
+            <span class="track-num" style="color:#5d432c">18</span>
+            <span class="track-cn">第六组曲 · 吉格舞曲</span>
+            <span class="track-dur">03:45</span>
+          </div>
+          <div class="track-en">Suite No.6: VI. Gigue</div>
+          <p class="track-desc">明亮欢畅的终曲，为整套六首巴赫大提琴组曲画上灿烂句号。</p>
+        </div>
+  <div class="footer-nav">
+    <div>家里收藏 CD 导览 · 扫码即看</div>
+    <a href="./index.html">查看全部 8 张 CD 目录</a>
+  </div>
+</div>
+
+<script>
+(function(){
+  const saved = localStorage.getItem('cd_guide_fs') || 'lg';
+  function apply(sz) {
+    document.body.classList.remove('fs-lg', 'fs-xl');
+    if (sz === 'lg') document.body.classList.add('fs-lg');
+    if (sz === 'xl') document.body.classList.add('fs-xl');
+    localStorage.setItem('cd_guide_fs', sz);
+    document.querySelectorAll('.font-switcher button').forEach(b => {
+      b.classList.toggle('active', b.dataset.sz === sz);
+    });
+  }
+  document.querySelectorAll('.font-switcher button').forEach(b => {
+    b.addEventListener('click', () => apply(b.dataset.sz));
+  });
+  apply(saved);
+})();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>CD 01 · 马友友与鲍比·麦克费林《Hush》</title>
+<style>
+  :root {
+    --bg: #faf8f5;
+    --card: #ffffff;
+    --text: #1f1f1f;
+    --sub: #5c5c60;
+    --muted: #8a8a8e;
+    --border: rgba(0, 0, 0, 0.08);
+    --base-size: 17px;
+  }
+  body.fs-lg { --base-size: 20px; }
+  body.fs-xl { --base-size: 23px; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    font-size: var(--base-size);
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    padding-bottom: 48px;
+  }
+  .topbar {
+    position: sticky; top: 0; z-index: 20;
+    background: rgba(250, 248, 245, 0.92);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border);
+    padding: 10px 16px;
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  }
+  .nav-back {
+    text-decoration: none; color: var(--text); font-size: 15px; font-weight: 600;
+    display: inline-flex; align-items: center; gap: 4px;
+  }
+  .font-switcher {
+    display: inline-flex; background: rgba(0,0,0,0.06); padding: 3px; border-radius: 99px; gap: 2px;
+  }
+  .font-switcher button {
+    border: none; background: transparent; padding: 5px 11px; border-radius: 99px;
+    font-size: 13px; color: var(--sub); cursor: pointer; font-weight: 500;
+  }
+  .font-switcher button.active {
+    background: #fff; color: var(--text); font-weight: 700;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.1);
+  }
+  .container { max-width: 680px; margin: 0 auto; padding: 18px 16px; }
+  .hero {
+    border-radius: 20px; padding: 22px 20px; color: #fff;
+    box-shadow: 0 10px 28px rgba(0,0,0,0.12);
+    margin-bottom: 18px;
+  }
+  .hero-badge {
+    display: inline-block; background: rgba(255,255,255,0.22);
+    padding: 3px 11px; border-radius: 99px; font-size: 13px; font-weight: 700;
+    letter-spacing: 0.05em; margin-bottom: 10px;
+  }
+  .hero h1 { margin: 0 0 6px; font-size: 1.38em; line-height: 1.35; }
+  .hero-en { font-size: 0.78em; opacity: 0.88; margin-bottom: 10px; }
+  .hero-meta { font-size: 0.82em; opacity: 0.94; font-weight: 500; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+  .tag {
+    background: rgba(255,255,255,0.2); padding: 3px 10px;
+    border-radius: 99px; font-size: 13px; font-weight: 500;
+  }
+  .intro-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 16px; padding: 16px 18px; margin-bottom: 20px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.03);
+  }
+  .intro-label {
+    font-size: 13px; font-weight: 700; color: var(--muted);
+    letter-spacing: 0.06em; margin-bottom: 6px;
+  }
+  .intro-text { margin: 0; color: var(--text); }
+  .sec-title {
+    font-size: 1.05em; font-weight: 700; margin: 0 0 12px 4px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .sec-hint { font-size: 13px; font-weight: 400; color: var(--muted); }
+  .track-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 16px; padding: 14px 16px; margin-bottom: 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.025);
+  }
+  .track-head {
+    display: flex; align-items: baseline; gap: 10px;
+  }
+  .track-num {
+    font-size: 1.05em; font-weight: 800; font-variant-numeric: tabular-nums;
+    min-width: 28px; flex-shrink: 0;
+  }
+  .track-cn { font-weight: 700; font-size: 1.05em; flex: 1; line-height: 1.35; }
+  .track-dur {
+    font-size: 0.78em; color: var(--muted); font-variant-numeric: tabular-nums; flex-shrink: 0;
+  }
+  .track-en {
+    font-size: 0.76em; color: var(--muted); margin: 3px 0 8px 38px; line-height: 1.35;
+  }
+  .track-desc {
+    margin: 0 0 0 38px; color: var(--sub); font-size: 0.92em; line-height: 1.6;
+  }
+  .footer-nav {
+    margin-top: 28px; text-align: center; font-size: 14px; color: var(--muted);
+  }
+  .footer-nav a {
+    display: inline-block; margin-top: 8px; padding: 10px 22px;
+    background: #fff; border: 1px solid var(--border); border-radius: 99px;
+    color: var(--text); text-decoration: none; font-weight: 600;
+  }
+  /* Index grid */
+  .idx-card {
+    display: block; text-decoration: none; color: inherit;
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 16px; padding: 16px 18px; margin-bottom: 12px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.03);
+    border-left: 6px solid var(--accent-c, #333);
+  }
+  .idx-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
+  .idx-num { font-size: 13px; font-weight: 800; color: var(--accent-c, #333); }
+  .idx-meta { font-size: 13px; color: var(--muted); }
+  .idx-title { font-size: 1.08em; font-weight: 700; margin-bottom: 4px; }
+  .idx-artist { font-size: 0.85em; color: var(--sub); }
+</style>
+</head>
+<body>
+<div class="topbar">
+  <a class="nav-back" href="./index.html">‹ 全部 CD 目录</a>
+  <div class="font-switcher" aria-label="字体大小">
+    <button data-sz="md">标准</button>
+    <button data-sz="lg">大字</button>
+    <button data-sz="xl">特大</button>
+  </div>
+</div>
+<div class="container">
+  <div class="hero" style="background:linear-gradient(135deg, #c85a32, #1f242d);">
+    <div class="hero-badge">CD 01</div>
+    <h1>马友友与鲍比·麦克费林《Hush》</h1>
+    <div class="hero-en">Yo-Yo Ma &amp; Bobby McFerrin - Hush (1992)</div>
+    <div class="hero-meta">马友友（大提琴）× Bobby McFerrin（纯人声）<br/>13 首 · 46 分钟 · 1992 年索尼经典录音</div>
+    <div class="tags"><span class="tag">宝宝最爱</span><span class="tag">温暖俏皮</span><span class="tag">全天百搭</span></div>
+  </div>
+  <div class="intro-card">
+    <div class="intro-label">专辑导读</div>
+    <p class="intro-text">这是一张神奇又温暖的跨界名盘：华人传奇大提琴家马友友，搭档以无伴奏人声闻名的格莱美大师 Bobby McFerrin。整张专辑只有一把温润的大提琴和一个人声哼唱，既有巴赫、维瓦尔第的优雅古典，又有轻快可爱的摇篮曲和即兴哼鸣，完全没有刺耳的巨响，大人听了会心一笑，小宝宝听着更是格外欢喜。</p>
+  </div>
+  <div class="sec-title">
+    <span>曲目与讲解</span>
+    <span class="sec-hint">曲号与 CD 机屏幕一致</span>
+  </div>
+  
+        <div class="track-card">
+          <div class="track-head">
+            <span class="track-num" style="color:#c85a32">01</span>
+            <span class="track-cn">恩典</span>
+            <span class="track-dur">03:54</span>
+          </div>
+          <div class="track-en">Grace</div>
+          <p class="track-desc">轻柔舒缓的开场，人声哼唱像微风一样托起大提琴，瞬间让客厅安静温暖下来。</p>
+        </div>
+        <div class="track-card">
+          <div class="track-head">
+            <span class="track-num" style="color:#c85a32">02</span>
+            <span class="track-cn">行板（双曼陀林协奏曲）</span>
+            <span class="track-dur">04:03</span>
+          </div>
+          <div class="track-en">Vivaldi: Andante</div>
+          <p class="track-desc">维瓦尔第的巴洛克名段，原本由曼陀林演奏，这里改由人声与大提琴一问一答，清澈灵动。</p>
+        </div>
+        <div class="track-card">
+          <div class="track-head">
+            <span class="track-num" style="color:#c85a32">03</span>
+            <span class="track-cn">野蜂飞舞</span>
+            <span class="track-dur">01:09</span>
+          </div>
+          <div class="track-en">Flight of the Bumblebee</div>
+          <p class="track-desc">只有一分钟出头的趣味炫技小品，人声和大提琴像两只调皮的小蜜蜂在客厅里追逐。</p>
+        </div>
+        <div class="track-card">
+          <div class="track-head">
+            <span class="track-num" style="color:#c85a32">04</span>
+            <span class="track-cn">星光</span>
+            <span class="track-dur">04:04</span>
+          </div>
+          <div class="track-en">Stars</div>
+          <p class="track-desc">静谧梦幻的夜色旋律，大提琴沉稳的低音像晚安的拥抱，很适合傍晚放给宝宝听。</p>
+        </div>
+        <div class="track-card">
+          <div class="track-head">
+            <span class="track-num" style="color:#c85a32">05</span>
+            <span class="track-cn">嘘，小宝贝（摇篮曲）</span>
+            <span class="track-dur">02:36</span>
+          </div>
+          <div class="track-en">Hush Little Baby</div>
+          <p class="track-desc">专辑同名经典英文摇篮曲！温柔又带点俏皮的节奏，是哄小宝宝的王牌曲目。</p>
+        </div>
+        <div class="track-card">
+          <div class="track-head">
+            <span class="track-num" style="color:#c85a32">06</span>
+            <span class="track-cn">练声曲</span>
+            <span class="track-dur">06:27</span>
+          </div>
+          <div class="track-en">Rachmaninoff: Vocalise</div>
+          <p class="track-desc">拉赫玛尼诺夫最动人的无词歌，悠长深情的大提琴旋律与空灵人声交织，听着非常治愈。</p>
+        </div>
+        <div class="track-card">
+          <div class="track-head">
+            <span class="track-num" style="color:#c85a32">07</span>
+            <span class="track-cn">风笛舞曲</span>
+            <span class="track-dur">04:13</span>
+          </div>
+          <div class="track-en">Bach: Musette</div>
+          <p class="track-desc">改编自巴赫写给妻子的音乐笔记本，欢快轻盈，带着浓浓的田园舞曲气息。</p>
+        </div>
+        <div class="track-card">
+          <div class="track-head">
+            <span class="track-num" style="color:#c85a32">08</span>
+            <span class="track-cn">草原小狼</span>
+            <span class="track-dur">02:52</span>
+          </div>
+          <div class="track-en">Coyote</div>
+          <p class="track-desc">充满童趣的即兴小品，人声模仿各种俏皮的节奏与声响，白天陪宝宝玩耍时气氛极好。</p>
+        </div>
+        <div class="track-card">
+          <div class="track-head">
+            <span class="track-num" style="color:#c85a32">09</span>
+            <span class="track-cn">极快板（双大提琴奏鸣曲）</span>
+            <span class="track-dur">02:37</span>
+          </div>
+          <div class="track-en">Barrière: Allegro Prestissimo</div>
+          <p class="track-desc">活泼明快的古典二重奏，人声灵巧地扮演第二把大提琴，配合天衣无缝。</p>
+        </div>
+        <div class="track-card">
+          <div class="track-head">
+            <span class="track-num" style="color:#c85a32">10</span>
+            <span class="track-cn">圣母颂</span>
+            <span class="track-dur">02:38</span>
+          </div>
+          <div class="track-en">Gounod &amp; Bach: Ave Maria</div>
+          <p class="track-desc">家喻户晓的经典圣母颂，巴赫的钢琴伴奏化作人声轻唱，马友友拉出主旋律，圣洁温柔。</p>
+        </div>
+        <div class="track-card">
+          <div class="track-head">
+            <span class="track-num" style="color:#c85a32">11</span>
+            <span class="track-cn">乡村欢舞</span>
+            <span class="track-dur">05:39</span>
+          </div>
+          <div class="track-en">Hoedown!</div>
+          <p class="track-desc">热情欢快的美国乡村舞曲风格，节奏感十足，白天听着特别提神开心。</p>
+        </div>
+        <div class="track-card">
+          <div class="track-head">
+            <span class="track-num" style="color:#c85a32">12</span>
+            <span class="track-cn">G 弦上的咏叹调</span>
+            <span class="track-dur">05:12</span>
+          </div>
+          <div class="track-en">Bach: Air</div>
+          <p class="track-desc">巴赫最著名的舒缓名曲之一，大提琴拉出如丝绸般顺滑的旋律，百听不厌。</p>
+        </div>
+        <div class="track-card">
+          <div class="track-head">
+            <span class="track-num" style="color:#c85a32">13</span>
+            <span class="track-cn">晚安再见</span>
+            <span class="track-dur">01:11</span>
+          </div>
+          <div class="track-en">Good-Bye</div>
+          <p class="track-desc">短短一分钟的温柔尾声，轻轻为整张专辑画上安静的句号。</p>
+        </div>
+  <div class="footer-nav">
+    <div>家里收藏 CD 导览 · 扫码即看</div>
+    <a href="./index.html">查看全部 8 张 CD 目录</a>
+  </div>
+</div>
+
+<script>
+(function(){
+  const saved = localStorage.getItem('cd_guide_fs') || 'lg';
+  function apply(sz) {
+    document.body.classList.remove('fs-lg', 'fs-xl');
+    if (sz === 'lg') document.body.classList.add('fs-lg');
+    if (sz === 'xl') document.body.classList.add('fs-xl');
+    localStorage.setItem('cd_guide_fs', sz);
+    document.querySelectorAll('.font-switcher button').forEach(b => {
+      b.classList.toggle('active', b.dataset.sz === sz);
+    });
+  }
+  document.querySelectorAll('.font-switcher button').forEach(b => {
+    b.addEventListener('click', () => apply(b.dataset.sz));
+  });
+  apply(saved);
+})();
+</script>
+
+</body>
+</html>
