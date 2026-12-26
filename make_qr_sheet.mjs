@@ -75,6 +75,13 @@ const CARDS = [
     sub: 'Greatest Hits 日版 · 18 首',
     url: `${BASE_URL}/cd9.html`,
     hint: '微信扫码看曲目与歌词'
+  },
+  {
+    badge: 'CD 10',
+    title: '皇后乐队《白金精选 II》',
+    sub: 'Greatest Hits II 日版 · 18 首',
+    url: `${BASE_URL}/cd10.html`,
+    hint: '微信扫码看曲目与歌词'
   }
 ];
 

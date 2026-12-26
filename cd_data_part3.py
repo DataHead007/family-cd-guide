@@ -279,5 +279,286 @@ CDS_PART3 = [
                 }
             ),
         ],
+    },
+    {
+        "slug": "cd10",
+        "num": "CD 10",
+        "short_label": "10 · Queen 白金精选 II",
+        "title_cn": "皇后乐队《白金精选》第二张（Greatest Hits II）",
+        "title_en": "Queen - Greatest Hits II (2011 Japanese SHM-CD Remaster, UICX-75012)",
+        "artist": "Queen（皇后乐队 / 主唱 Freddie Mercury）",
+        "meta": "18 首 · 79 分 53 秒 · 2011 重制日版（含独占加曲）",
+        "tags": ["史诗巅峰", "含日版加曲", "含歌词含义"],
+        "color": "#1e3a5f",
+        "intro_story": "《Greatest Hits II》原版发行于 1991 年 10 月——就在主唱弗雷迪·墨丘利辞世前仅仅一个月，因此也成为皇后乐队中后期（1981–1991）最珍贵、最催人泪下的黄金纪念碑。你刻的这张 2011 年日本 SHM-CD 重制版（UICX-75012）足足装满 79 分 53 秒，除了收录《Radio Ga Ga》《Under Pressure》《I Want To Break Free》《The Show Must Go On》等 17 首不朽经典外，压轴第 18 首还附赠了木村拓哉经典日剧《冰上恋人》主题曲《I Was Born To Love You》！",
+        "intro_highlights": "如果说第一张是才华横溢的青春狂想，这第二张则是格局宏大、情感浓烈到极致的大师之作：从 1985 年拯救生命（Live Aid）演唱会上十万人齐声拍手的《Radio Ga Ga》，到大卫·鲍伊强强联手的《Under Pressure》，再到弗雷迪在生命最后时刻用尽全部力气一气呵成唱完的《The Show Must Go On》，每一首都极具生命震撼力。",
+        "intro_tips": "全碟音色饱满大气，在客厅音箱里非常有现场感！每首歌下方同样配有可折叠的「歌词含义与经典金句」，点开就能读懂弗雷迪与乐队在 80 年代至生命最后岁月的深情心声。",
+        "tracks": [
+            (
+                "01",
+                "一种魔力",
+                "A Kind Of Magic",
+                "04:23",
+                "1986 年经典奇幻电影《挑战者》（Highlander）同名主题曲！鼓手罗杰·泰勒创作、弗雷迪润色，轻快弹性十足的鼓点与闪烁合成器瞬间把人带入奇幻世界，也是全碟最提神的开场。",
+                None,
+                {
+                    "summary": "借奇幻电影里的“永生与魔法”意象，唱出对奇迹、梦想与灵魂自由的无限赞美——只要心怀热爱，人间自有神奇的魔力。",
+                    "quotes": [
+                        ("One dream, one soul, one prize, one goal, one golden glance of what should be.", "一个梦想，一个灵魂，一份荣耀，一束金色光芒照见未来。"),
+                        ("It's a kind of magic!", "这就是一种神奇的魔力！")
+                    ]
+                }
+            ),
+            (
+                "02",
+                "重压之下",
+                "Under Pressure",
+                "03:57",
+                "皇后乐队与摇滚变色龙大卫·鲍伊（David Bowie）在瑞士蒙特勒录音棚即兴碰撞出的世纪神作！开篇那段清脆洗脑的贝斯线后来被无数流行歌采样，两位世纪级主唱的飙歌对唱堪称天花板。",
+                None,
+                {
+                    "summary": "直面现代生活压得人喘不过气的重压、焦虑与人情冷漠，最终在撕裂般的呐喊后给出唯一解药：“为什么不能再给爱一次机会？爱敢于让我们去关心彼此、改变世界。”",
+                    "quotes": [
+                        ("Pressure pushing down on me, pressing down on you.", "重压向我袭来，也同样压在你肩头。"),
+                        ("Why can't we give love one more chance?", "为什么我们不能再给爱一次机会？")
+                    ]
+                }
+            ),
+            (
+                "03",
+                "收音机嘎嘎",
+                "Radio Ga Ga",
+                "05:43",
+                "1985 年 Live Aid 世纪慈善演唱会上，温布利球场七万多观众随着副歌整齐划一举手拍掌的传奇名场面就出自这首！甚至后来流行天后 Lady Gaga 的艺名也是直接致敬这首歌。",
+                None,
+                {
+                    "summary": "写给收音机黄金时代的深情情书：在电视和录像带逐渐取代电台的 80 年代，歌者怀念着曾经陪伴孤独少年度过漫漫长夜的收音机，坚信“你的巅峰时刻还没有到来，我们依然爱着你”。",
+                    "quotes": [
+                        ("All we hear is Radio ga ga, Radio goo goo.", "我们听见的依然是那亲切的电台之声。"),
+                        ("Radio, someone still loves you!", "收音机啊，依然有人深深爱着你！")
+                    ]
+                }
+            ),
+            (
+                "04",
+                "我要全部",
+                "I Want It All",
+                "04:02",
+                "吉他手布莱恩·梅写下的硬派励志战歌！劲爆利落的电吉他连复段与弗雷迪充满斗志的嗓音相得益彰，中段突然放慢再猛然加速的吉他 solo 听着极其痛快。",
+                None,
+                {
+                    "summary": "唱给所有心怀梦想、不愿甘于平庸的普通人：别再犹豫观望，想要的人生与自由，现在就勇敢去争取吧！",
+                    "quotes": [
+                        ("I want it all, and I want it now!", "我想要全部精彩，而且就是现在！")
+                    ]
+                }
+            ),
+            (
+                "05",
+                "我要挣脱束缚",
+                "I Want To Break Free",
+                "04:19",
+                "贝斯手约翰·迪肯创作的 80 年代超级金曲，因乐队四人在 MV 里幽默反串英国老牌家庭肥皂剧里的主妇拿吸尘器打扫卫生而名留青史！旋律轻快上口、充满解放感。",
+                None,
+                {
+                    "summary": "爽快唱出渴望挣脱虚伪与束缚、活出真实自我的心声；同时在后半段温柔坦白：“但奇怪的是，我竟然第一次真正坠入了爱河。”",
+                    "quotes": [
+                        ("I want to break free!", "我要挣脱一切束缚！"),
+                        ("God knows, I want to break free.", "天知道，我多渴望自由呼吸。")
+                    ]
+                }
+            ),
+            (
+                "06",
+                "暗讽",
+                "Innuendo",
+                "06:29",
+                "被乐迷誉为“90 年代的波西米亚狂想曲”！整首长达六分半钟，集军鼓进行曲、史诗摇滚、西班牙弗拉门戈木吉他独奏（特邀 Yes 乐队吉他大师 Steve Howe 客串）和歌剧和声于一体，气吞山河。",
+                None,
+                {
+                    "summary": "反思人类历史上因偏见、宗教与贪婪引发的纷争，呼吁大家放下隔阂、彼此包容：“只要我们依然活着、依然心怀希望，就坚持下去，直到时间的尽头。”",
+                    "quotes": [
+                        ("While the sun hangs in the sky and the desert has sand, you can be anything you want to be.", "只要太阳仍悬在天空、沙漠仍有细沙，你可以成为任何你想成为的人。"),
+                        ("Just keep on trying till the end of time.", "不断尝试吧，直到时间的尽头。")
+                    ]
+                }
+            ),
+            (
+                "07",
+                "生活不易",
+                "It's A Hard Life",
+                "04:09",
+                "开篇直接化用经典意大利歌剧《丑角》的悲剧咏叹调，紧接着切入温暖舒展的钢琴与摇滚抒情，弗雷迪把歌剧戏剧感与流行情歌融合得浑然天成。",
+                None,
+                {
+                    "summary": "坦诚唱出爱情与人生的真实模样：相爱从来不是童话，有时会跌倒心碎、满身伤痕，但即便如此，等待一份真心相守依然值得。",
+                    "quotes": [
+                        ("It's a hard life, to be true lovers together.", "要做一对真心相守的爱人，人生确实不易。"),
+                        ("When you're in love, it's the ugliest and the most beautiful thing.", "当你坠入爱河，既有痛楚也有极致的美丽。")
+                    ]
+                }
+            ),
+            (
+                "08",
+                "突破",
+                "Breakthru",
+                "04:09",
+                "开头是 30 秒空灵优雅的四声部和声慢板，随后突然像一列全速冲出隧道的蒸汽火车般轰鸣加速！MV 里乐队甚至真的包下了一整列高速行驶的复古蒸汽火车在车顶演出，畅快淋漓。",
+                None,
+                {
+                    "summary": "像一阵席卷阴霾的狂风，渴望冲破爱人心里筑起的高墙，让温暖和光明彻底照进彼此的生命里。",
+                    "quotes": [
+                        ("If I could only reach you, if I could make you smile.", "只要能走进你心里，只要能让你绽放笑容。"),
+                        ("I somehow have to make this final breakthru, now!", "无论如何，此刻我都要完成这最后一次突破！")
+                    ]
+                }
+            ),
+            (
+                "09",
+                "谁愿永生",
+                "Who Wants To Live Forever",
+                "04:56",
+                "电影《挑战者》中最催泪的史诗配乐！由伦敦国家爱乐乐团与交响弦乐磅礴伴奏，前半段由布莱恩·梅轻柔主唱，随后弗雷迪如天崩地裂般的深情高音接棒，悲壮凄美到令人起鸡皮疙瘩。",
+                None,
+                {
+                    "summary": "从电影里“不死之人目睹爱人老去”的孤独视角发出叩问：如果世间挚爱终将消逝，那么永生又有什么意义？不如珍惜眼前这一刻，让爱成为永恒。",
+                    "quotes": [
+                        ("Who wants to live forever, when love must die?", "当爱终会消逝，又有谁渴望永生？"),
+                        ("Touch my tears with your lips, touch my world with your fingertips.", "用你的双唇轻触我的泪水，用你的指尖抚慰我的世界。")
+                    ]
+                }
+            ),
+            (
+                "10",
+                "勇往直前",
+                "Headlong",
+                "04:32",
+                "1991 年专辑《Innuendo》里最具冲劲的痛快硬摇滚！吉他轰鸣、鼓点飞驰，听着完全想象不到当时弗雷迪的身体已经非常虚弱，他依然用最饱满炽热的嗓音点燃全场。",
+                None,
+                {
+                    "summary": "幽默又热烈地唱出人在面临疯狂冲动或心动瞬间时“管他那么多，一头扎进去冲就完了”的洒脱与豪情。",
+                    "quotes": [
+                        ("You're rushing headlong, out of control!", "你正一往无前地冲刺，酣畅淋漓！")
+                    ]
+                }
+            ),
+            (
+                "11",
+                "奇迹",
+                "The Miracle",
+                "04:54",
+                "弗雷迪和约翰·迪肯联手写下的宏大温暖之作！歌曲结构精巧如万花筒，从温柔明亮的钢琴一步步汇聚成欢欣鼓舞的大合唱，MV 里还找来四个小童星神还原了乐队四人的经典造型，非常可爱。",
+                None,
+                {
+                    "summary": "如数家珍地细数人世间大大小小的美好奇迹——泰姬陵、巴别塔、春雨后的彩虹、莫扎特的音乐，最后祈愿一个终极奇迹：“愿地球和平，愿世间再无战争。”",
+                    "quotes": [
+                        ("Every drop of rain that falls in Sahara Desert says it all: it's a miracle!", "落在撒哈拉沙漠里的每一滴雨都在诉说：这就是奇迹！"),
+                        ("The one thing we're all waiting for is peace on earth, an end to war.", "我们所有人共同期盼的奇迹，是地球和平、战争终结。")
+                    ]
+                }
+            ),
+            (
+                "12",
+                "我快有点疯了",
+                "I'm Going Slightly Mad",
+                "04:09",
+                "极具黑色幽默与超现实艺术气息的怪诞名曲！迷幻低沉的节奏配上诙谐自嘲的歌词，弗雷迪即便在重病缠身之际，依然用最优雅的英式幽默面对人生的无常，令人既心疼又敬佩。",
+                None,
+                {
+                    "summary": "用一连串俏皮荒诞的英式俚语（少了一张牌、织毛衣漏了一针、香蕉树在发芽），调侃自己“最近好像有点迷糊发疯啦”，把沉重化作轻盈的微笑。",
+                    "quotes": [
+                        ("I'm going slightly mad, it finally happened!", "我好像有点儿发疯啦，终于还是来了！")
+                    ]
+                }
+            ),
+            (
+                "13",
+                "隐形人",
+                "The Invisible Man",
+                "03:39",
+                "充满 80 年代复古电子舞曲与放克趣味的欢快之作！最有趣的小彩蛋是：在四位成员各自的乐器高光段落前，歌里还会大声喊出他们的名字（Freddie、John、Brian、Roger），听着特别好玩。",
+                None,
+                {
+                    "summary": "借科幻小说《隐形人》的设定，俏皮唱出“我能看穿一切、无处不在，你却抓不到我”的鬼马奇想。",
+                    "quotes": [
+                        ("I'm the invisible man, incredible how you can see right through me!", "我就是隐形人，真不可思议你能径直看穿我！")
+                    ]
+                }
+            ),
+            (
+                "14",
+                "铁锤落下",
+                "Hammer To Fall",
+                "03:39",
+                "1985 年 Live Aid 现场最燃的硬摇滚曲目之一！干脆有力的吉他扫弦配着整齐的鼓点，冷战背景下的时代隐喻被写成了一首极具力量感的痛快摇滚。",
+                None,
+                {
+                    "summary": "以“高悬头顶终会落下的铁锤”比喻命运与生死无常，劝慰世人既然终有一别，就更要趁着年轻热烈生长、坦然面对每一天。",
+                    "quotes": [
+                        ("Waiting for the hammer to fall!", "坦然迎接命运铁锤落下的那一刻！")
+                    ]
+                }
+            ),
+            (
+                "15",
+                "朋友永远是朋友",
+                "Friends Will Be Friends",
+                "04:08",
+                "全碟最暖心、最适合家人朋友聚会一起哼唱的温情摇滚！温暖的钢琴与层层叠叠的吉他合唱，像老友拍着你的肩膀递上一杯热茶，真诚又窝心。",
+                None,
+                {
+                    "summary": "写给生命中不离不弃的挚友：当你遭遇挫折、精疲力竭、快要撑不下去的时候，伸出手吧——真正的朋友永远都会站在你身旁，陪你走到最后。",
+                    "quotes": [
+                        ("Friends will be friends, when you're in need of love they give you care and attention.", "朋友永远是朋友，当你需要爱时，他们会给你最真挚的关怀。"),
+                        ("Right till the end!", "一直陪伴到最后！")
+                    ]
+                }
+            ),
+            (
+                "16",
+                "演出必须继续",
+                "The Show Must Go On",
+                "04:24",
+                "摇滚史上最震撼灵魂的绝唱！录制这首歌时弗雷迪已病重到几乎无法站立，布莱恩·梅担心他唱不上去，弗雷迪仰头喝下一小杯伏特加，说了一句“我一定唱下来”，随后奇迹般地**一遍过**录下了这首石破天惊的史诗！",
+                None,
+                {
+                    "summary": "舞台帷幕即将落下、内心早已千疮百孔，但脸上依然画好精致的妆容、挂起灿烂的微笑——“无论遭遇多少伤痛，生命这场演出必须继续，我的灵魂如蝴蝶般展翅高飞，绝不屈服！”",
+                    "quotes": [
+                        ("The show must go on! Inside my heart is breaking, my makeup may be flaking, but my smile still stays on.", "演出必须继续！纵使心已破碎、妆容斑驳，我的微笑依然不会褪去。"),
+                        ("My soul is painted like the wings of butterflies.", "我的灵魂如蝴蝶双翼般绚烂。")
+                    ]
+                }
+            ),
+            (
+                "17",
+                "共同的愿景",
+                "One Vision",
+                "04:01",
+                "灵感源自马丁·路德·金著名演讲《我有一个梦想》与 1985 年 Live Aid 慈善演唱会的空前团结！开篇迷离的合成器与吉他咆哮一路冲向热血沸腾的合唱，气势恢宏。",
+                None,
+                {
+                    "summary": "呼唤全世界消除仇恨与偏见，凝聚成同一个心愿、同一个灵魂、同一份希望——让所有人在阳光下携手同行。",
+                    "quotes": [
+                        ("One man, one goal, one mission! One heart, one soul, just one solution!", "同一个人心，同一个目标，同一个使命与愿景！")
+                    ]
+                }
+            ),
+            (
+                "18",
+                "我生来只为爱你（日版独占加曲）",
+                "I Was Born To Love You [Bonus Track]",
+                "04:23",
+                "你这张日本 SHM-CD 独有的超值彩蛋！原为弗雷迪 1985 年个人单飞专辑主打歌，在他离世后由皇后乐队三位队友重新编配吉他与鼓点制作成乐队版。因 2004 年木村拓哉主演的经典日剧《冰上恋人》（Pride）选作主题曲而在全亚洲红到家喻户晓！",
+                None,
+                {
+                    "summary": "全曲洋溢着毫无保留、热泪盈眶般的炽热告白：“我生来就是为了爱你，用我生命的每一次心跳！我想照顾你一辈子，为你拼尽全力。”旋律极度振奋人心，作为整张专辑的压轴再完美不过！",
+                    "quotes": [
+                        ("I was born to love you, with every single beat of my heart!", "我生来就是为了爱你，用我心底的每一次跳动！"),
+                        ("Yes, I was born to take care of you, every single day of my life.", "是的，我生来就是为了照顾你，在我生命的每一天。")
+                    ]
+                }
+            ),
+        ],
     }
 ]
+
