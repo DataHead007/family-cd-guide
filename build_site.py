@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 import html
+import json
 from pathlib import Path
 from cd_data_part1 import CDS_PART1
 from cd_data_part2 import CDS_PART2
@@ -120,6 +121,13 @@ COMMON_CSS = """
     background: var(--card); border: 1px solid var(--border);
     border-radius: 16px; padding: 16px 18px; margin-bottom: 13px;
     box-shadow: 0 2px 8px rgba(0,0,0,0.025);
+    scroll-margin-top: 74px;
+    transition: box-shadow 0.25s ease, border-color 0.25s ease;
+  }
+  .track-card:target {
+    border-color: #c85a32;
+    box-shadow: 0 0 0 3px rgba(200, 90, 50, 0.22);
+    background: #fffcf7;
   }
   .track-head {
     display: flex; align-items: baseline; gap: 10px;
@@ -227,6 +235,111 @@ COMMON_CSS = """
   .idx-meta { font-size: 13px; color: var(--muted); }
   .idx-title { font-size: 1.08em; font-weight: 700; margin-bottom: 4px; }
   .idx-artist { font-size: 0.85em; color: var(--sub); }
+  /* Search bar on front page */
+  .search-wrap {
+    position: relative;
+    margin-bottom: 16px;
+  }
+  .search-input {
+    width: 100%;
+    padding: 13px 44px 13px 42px;
+    border-radius: 14px;
+    border: 1.5px solid rgba(0, 0, 0, 0.14);
+    background: #ffffff;
+    font-size: 0.96em;
+    color: var(--text);
+    outline: none;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  }
+  .search-input:focus {
+    border-color: #8c3b2b;
+    box-shadow: 0 0 0 3px rgba(140, 59, 43, 0.14);
+  }
+  .search-icon {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 1em;
+    opacity: 0.55;
+    pointer-events: none;
+  }
+  .search-clear {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    border: none;
+    background: rgba(0, 0, 0, 0.08);
+    color: var(--sub);
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    font-size: 15px;
+    line-height: 1;
+    cursor: pointer;
+    display: none;
+    align-items: center;
+    justify-content: center;
+  }
+  .search-clear.show { display: inline-flex; }
+  .search-status {
+    font-size: 0.84em;
+    color: var(--muted);
+    margin: -6px 4px 12px;
+    display: none;
+  }
+  .search-status.show { display: block; }
+  .hit-section-title {
+    font-size: 0.88em;
+    font-weight: 700;
+    color: var(--sub);
+    margin: 16px 4px 8px;
+  }
+  .track-hit {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--accent-c, #8c3b2b);
+    border-radius: 13px;
+    padding: 12px 14px;
+    margin-bottom: 9px;
+    box-shadow: 0 1px 6px rgba(0,0,0,0.025);
+  }
+  .track-hit-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 0.78em;
+    color: var(--accent-c, #8c3b2b);
+    font-weight: 700;
+    margin-bottom: 3px;
+  }
+  .track-hit-title {
+    font-size: 0.98em;
+    font-weight: 700;
+    color: var(--text);
+  }
+  .track-hit-en {
+    font-size: 0.78em;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+  .empty-state {
+    text-align: center;
+    padding: 28px 16px;
+    color: var(--muted);
+    font-size: 0.92em;
+    background: var(--card);
+    border-radius: 16px;
+    border: 1px dashed rgba(0,0,0,0.12);
+    display: none;
+  }
+  .empty-state.show { display: block; }
 """
 
 FONT_JS = """
@@ -295,7 +408,7 @@ def render_disc_page(cd):
             tracks_html.append(f'<div class="group-banner" style="--accent-c:{cd["color"]}">{html.escape(group_banner)}</div>')
         lyric_block = render_lyric_html(lyrics, cd["color"])
         tracks_html.append(f"""
-        <div class="track-card">
+        <div class="track-card" id="track-{num}">
           <div class="track-head">
             <span class="track-num" style="color:{cd['color']}">{num}</span>
             <span class="track-cn">{html.escape(cn)}</span>
@@ -361,9 +474,14 @@ def render_disc_page(cd):
 
 def render_index():
     cards = []
+    search_index = []
     for cd in CDS:
+        cd_text = " ".join([
+            cd["num"], cd["title_cn"], cd["title_en"], cd["artist"],
+            " ".join(cd["tags"]), cd["intro_story"], cd["intro_tips"]
+        ]).lower()
         cards.append(f"""
-        <a class="idx-card" href="./{cd['slug']}.html" style="--accent-c:{cd['color']}">
+        <a class="idx-card" data-slug="{cd['slug']}" href="./{cd['slug']}.html" style="--accent-c:{cd['color']}">
           <div class="idx-top">
             <span class="idx-num">{html.escape(cd['num'])}</span>
             <span class="idx-meta">{len(cd['tracks'])} 首</span>
@@ -371,6 +489,110 @@ def render_index():
           <div class="idx-title">{html.escape(cd['title_cn'])}</div>
           <div class="idx-artist">{html.escape(cd['artist'])} · {html.escape(' / '.join(cd['tags']))}</div>
         </a>""")
+        tracks_data = []
+        for item in cd["tracks"]:
+            num, cn, en, dur, desc = item[:5]
+            tracks_data.append({
+                "num": num,
+                "cn": cn,
+                "en": en,
+                "dur": dur,
+                "hay": f"{num} {cn} {en} {desc}".lower()
+            })
+        search_index.append({
+            "slug": cd["slug"],
+            "num": cd["num"],
+            "title_cn": cd["title_cn"],
+            "color": cd["color"],
+            "hay": cd_text,
+            "tracks": tracks_data
+        })
+
+    index_json = json.dumps(search_index, ensure_ascii=False).replace("</", "<\\/")
+
+    search_js = f"""
+<script>
+(function(){{
+  const DATA = {index_json};
+  const input = document.getElementById('cd-search');
+  const clearBtn = document.getElementById('cd-search-clear');
+  const statusEl = document.getElementById('search-status');
+  const cdListEl = document.getElementById('cd-list');
+  const trackHitsWrap = document.getElementById('track-hits-wrap');
+  const trackHitsEl = document.getElementById('track-hits');
+  const emptyEl = document.getElementById('empty-state');
+  const cards = Array.from(cdListEl.querySelectorAll('.idx-card'));
+
+  function esc(s) {{
+    return s.replace(/[&<>"']/g, c => ({{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}}[c]));
+  }}
+
+  function runSearch() {{
+    const raw = input.value.trim();
+    clearBtn.classList.toggle('show', raw.length > 0);
+    if (!raw) {{
+      cards.forEach(c => c.style.display = '');
+      trackHitsWrap.style.display = 'none';
+      trackHitsEl.innerHTML = '';
+      statusEl.classList.remove('show');
+      emptyEl.classList.remove('show');
+      return;
+    }}
+    const terms = raw.toLowerCase().split(/\\s+/).filter(Boolean);
+    const matchAll = (hay) => terms.every(t => hay.includes(t));
+
+    let cdCount = 0;
+    const matchedTracks = [];
+
+    DATA.forEach((cd, idx) => {{
+      const cdMatch = matchAll(cd.hay);
+      cards[idx].style.display = cdMatch ? '' : 'none';
+      if (cdMatch) cdCount++;
+      cd.tracks.forEach(tr => {{
+        if (matchAll(tr.hay + ' ' + cd.num.toLowerCase() + ' ' + cd.title_cn.toLowerCase())) {{
+          matchedTracks.push({{ cd, tr }});
+        }}
+      }});
+    }});
+
+    if (matchedTracks.length > 0) {{
+      trackHitsWrap.style.display = 'block';
+      trackHitsEl.innerHTML = matchedTracks.slice(0, 40).map(({{ cd, tr }}) => `
+        <a class="track-hit" href="./${{cd.slug}}.html#track-${{tr.num}}" style="--accent-c:${{cd.color}}">
+          <div class="track-hit-top">
+            <span>${{esc(cd.num)}} · 第 ${{esc(tr.num)}} 首 · ${{esc(cd.title_cn)}}</span>
+            <span>${{esc(tr.dur)}}</span>
+          </div>
+          <div class="track-hit-title">${{esc(tr.cn)}}</div>
+          <div class="track-hit-en">${{esc(tr.en)}}</div>
+        </a>
+      `).join('');
+    }} else {{
+      trackHitsWrap.style.display = 'none';
+      trackHitsEl.innerHTML = '';
+    }}
+
+    const totalFound = cdCount + matchedTracks.length;
+    if (totalFound === 0) {{
+      statusEl.classList.remove('show');
+      emptyEl.classList.add('show');
+    }} else {{
+      emptyEl.classList.remove('show');
+      statusEl.textContent = `找到 ${{cdCount}} 张相关 CD、${{matchedTracks.length}} 首相关曲目`;
+      statusEl.classList.add('show');
+    }}
+  }}
+
+  input.addEventListener('input', runSearch);
+  clearBtn.addEventListener('click', () => {{
+    input.value = '';
+    runSearch();
+    input.focus();
+  }});
+}})();
+</script>
+"""
+
     return f"""<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
@@ -389,13 +611,27 @@ def render_index():
   </div>
 </div>
 <div class="container">
-  <div class="intro-card" style="margin-bottom:18px; --accent-c:#8c3b2b;">
+  <div class="intro-card" style="margin-bottom:16px; --accent-c:#8c3b2b;">
     <div class="intro-label">使用说明</div>
-    <p class="intro-text">点击下方任意一张 CD，即可查看详细的唱片背景故事、聆听小贴士以及每一首曲目的中文赏析（英文歌唱专辑还可点开折叠按钮查看歌词含义与经典金句）；曲目编号与客厅 CD 机屏幕显示完全一致。右上角可随时切换大字号。</p>
+    <p class="intro-text">点击下方任意一张 CD，即可查看详细的唱片背景故事、聆听小贴士以及每一首曲目的中文赏析；曲目编号与客厅 CD 机屏幕显示完全一致。也可以直接在下方搜索框里找某首歌在第几张盘。</p>
   </div>
-  {"".join(cards)}
+  <div class="search-wrap">
+    <span class="search-icon" aria-hidden="true">🔍</span>
+    <input id="cd-search" class="search-input" type="search" placeholder="搜专辑、歌手、歌名或场景（如：巴赫、哄睡、念故乡）" autocomplete="off" />
+    <button id="cd-search-clear" class="search-clear" type="button" aria-label="清空搜索">✕</button>
+  </div>
+  <div id="search-status" class="search-status"></div>
+  <div id="cd-list">
+    {"".join(cards)}
+  </div>
+  <div id="track-hits-wrap" style="display:none;">
+    <div class="hit-section-title">匹配的曲目（点击直达该曲）</div>
+    <div id="track-hits"></div>
+  </div>
+  <div id="empty-state" class="empty-state">没有找到匹配的 CD 或曲目，换个关键词试试吧（比如：马友友、卡农、皇后、披头士）</div>
 </div>
 {FONT_JS}
+{search_js}
 </body>
 </html>
 """

@@ -114,6 +114,13 @@
     background: var(--card); border: 1px solid var(--border);
     border-radius: 16px; padding: 16px 18px; margin-bottom: 13px;
     box-shadow: 0 2px 8px rgba(0,0,0,0.025);
+    scroll-margin-top: 74px;
+    transition: box-shadow 0.25s ease, border-color 0.25s ease;
+  }
+  .track-card:target {
+    border-color: #c85a32;
+    box-shadow: 0 0 0 3px rgba(200, 90, 50, 0.22);
+    background: #fffcf7;
   }
   .track-head {
     display: flex; align-items: baseline; gap: 10px;
@@ -221,6 +228,111 @@
   .idx-meta { font-size: 13px; color: var(--muted); }
   .idx-title { font-size: 1.08em; font-weight: 700; margin-bottom: 4px; }
   .idx-artist { font-size: 0.85em; color: var(--sub); }
+  /* Search bar on front page */
+  .search-wrap {
+    position: relative;
+    margin-bottom: 16px;
+  }
+  .search-input {
+    width: 100%;
+    padding: 13px 44px 13px 42px;
+    border-radius: 14px;
+    border: 1.5px solid rgba(0, 0, 0, 0.14);
+    background: #ffffff;
+    font-size: 0.96em;
+    color: var(--text);
+    outline: none;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  }
+  .search-input:focus {
+    border-color: #8c3b2b;
+    box-shadow: 0 0 0 3px rgba(140, 59, 43, 0.14);
+  }
+  .search-icon {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 1em;
+    opacity: 0.55;
+    pointer-events: none;
+  }
+  .search-clear {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    border: none;
+    background: rgba(0, 0, 0, 0.08);
+    color: var(--sub);
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    font-size: 15px;
+    line-height: 1;
+    cursor: pointer;
+    display: none;
+    align-items: center;
+    justify-content: center;
+  }
+  .search-clear.show { display: inline-flex; }
+  .search-status {
+    font-size: 0.84em;
+    color: var(--muted);
+    margin: -6px 4px 12px;
+    display: none;
+  }
+  .search-status.show { display: block; }
+  .hit-section-title {
+    font-size: 0.88em;
+    font-weight: 700;
+    color: var(--sub);
+    margin: 16px 4px 8px;
+  }
+  .track-hit {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--accent-c, #8c3b2b);
+    border-radius: 13px;
+    padding: 12px 14px;
+    margin-bottom: 9px;
+    box-shadow: 0 1px 6px rgba(0,0,0,0.025);
+  }
+  .track-hit-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 0.78em;
+    color: var(--accent-c, #8c3b2b);
+    font-weight: 700;
+    margin-bottom: 3px;
+  }
+  .track-hit-title {
+    font-size: 0.98em;
+    font-weight: 700;
+    color: var(--text);
+  }
+  .track-hit-en {
+    font-size: 0.78em;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+  .empty-state {
+    text-align: center;
+    padding: 28px 16px;
+    color: var(--muted);
+    font-size: 0.92em;
+    background: var(--card);
+    border-radius: 16px;
+    border: 1px dashed rgba(0,0,0,0.12);
+    display: none;
+  }
+  .empty-state.show { display: block; }
 </style>
 </head>
 <body>
@@ -259,7 +371,7 @@
     <span class="sec-hint">曲号与 CD 机屏幕一致</span>
   </div>
   
-        <div class="track-card">
+        <div class="track-card" id="track-01">
           <div class="track-head">
             <span class="track-num" style="color:#2a7b6f">01</span>
             <span class="track-cn">维瓦尔第 · 四季《春》第一乐章</span>
@@ -268,7 +380,7 @@
           <div class="track-en">Vivaldi: Spring - Allegro</div>
           <p class="track-desc">全球最具辨识度的古典开场！维瓦尔第用小提琴模拟出春天来临时的清脆鸟鸣、潺潺溪水与和煦微风，节奏明快欢欣。白天在客厅一按播放键，满屋子立刻充满阳光和朝气。</p>
         </div>
-        <div class="track-card">
+        <div class="track-card" id="track-02">
           <div class="track-head">
             <span class="track-num" style="color:#2a7b6f">02</span>
             <span class="track-cn">莫扎特 · 弦乐小夜曲 第一乐章</span>
@@ -277,7 +389,7 @@
           <div class="track-en">Mozart: Eine kleine Nachtmusik</div>
           <p class="track-desc">指挥大师卡尔·伯姆率领维也纳爱乐乐团的传奇录音！莫扎特这首《G 大调弦乐小夜曲》优雅明快、结构浑然天成，就像一场欢快体面的花园音乐会，大人听着神清气爽，也是公认的宝宝大脑发育启蒙名曲。</p>
         </div>
-        <div class="track-card">
+        <div class="track-card" id="track-03">
           <div class="track-head">
             <span class="track-num" style="color:#2a7b6f">03</span>
             <span class="track-cn">巴赫 · 勃兰登堡协奏曲 第 3 号</span>
@@ -286,7 +398,7 @@
           <div class="track-en">Bach: Brandenburg Concerto No.3</div>
           <p class="track-desc">巴赫六首《勃兰登堡协奏曲》中最具活力和精妙秩序感的一首。全由弦乐团演奏，小提琴、中提琴、大提琴像一群默契的舞者彼此呼应、你来我往，明朗畅快却丝毫不显嘈杂，听着特别提神。</p>
         </div>
-        <div class="track-card">
+        <div class="track-card" id="track-04">
           <div class="track-head">
             <span class="track-num" style="color:#2a7b6f">04</span>
             <span class="track-cn">柴可夫斯基 · 胡桃夹子《糖梅仙子之舞》</span>
@@ -295,7 +407,7 @@
           <div class="track-en">Tchaikovsky: Dance of the Sugar-Plum Fairy</div>
           <p class="track-desc">柴可夫斯基当年从巴黎秘密运回一件新奇乐器“钢片琴”，写出了这首宛如童话魔法般的小品。叮叮咚咚晶莹剔透的音色，就像一个精致绝伦的八音盒在客厅里转动，小宝宝听着往往会格外入迷！</p>
         </div>
-        <div class="track-card">
+        <div class="track-card" id="track-05">
           <div class="track-head">
             <span class="track-num" style="color:#2a7b6f">05</span>
             <span class="track-cn">柴可夫斯基 · 《天鹅湖》场景</span>
@@ -304,7 +416,7 @@
           <div class="track-en">Tchaikovsky: Swan Lake - Scene</div>
           <p class="track-desc">芭蕾舞剧《天鹅湖》最标志性的核心主题。竖琴轻轻拨出荡漾的湖水，双簧管吹出优美哀而不伤的天鹅旋律，随后弦乐柔和接棒，典雅梦幻，几乎每个人一听就能浮现出白天鹅起舞的画面。</p>
         </div>
-        <div class="track-card">
+        <div class="track-card" id="track-06">
           <div class="track-head">
             <span class="track-num" style="color:#2a7b6f">06</span>
             <span class="track-cn">小约翰·施特劳斯 · 蓝色多瑙河</span>
@@ -313,7 +425,7 @@
           <div class="track-en">J. Strauss II: The Blue Danube</div>
           <p class="track-desc">每年维也纳新年音乐会雷打不动的压轴欢庆名曲！从晨雾朦胧的弦乐颤音缓缓苏醒，引出五段华丽轻快、旋转飞扬的经典圆舞曲。旋律喜庆大方、充满节日的幸福感，长辈们听着最亲切开心。</p>
         </div>
-        <div class="track-card">
+        <div class="track-card" id="track-07">
           <div class="track-head">
             <span class="track-num" style="color:#2a7b6f">07</span>
             <span class="track-cn">贝多芬 · 致爱丽丝</span>
@@ -322,7 +434,7 @@
           <div class="track-en">Beethoven: Für Elise</div>
           <p class="track-desc">由钢琴大师阿什肯纳齐优雅演绎。从这一首开始，整张 CD 巧妙地从热闹的管弦乐过渡到安静温柔的钢琴时光。熟悉的旋律被大师弹得轻巧温润、毫无机械感，像在耳边讲一个温柔的小故事。</p>
         </div>
-        <div class="track-card">
+        <div class="track-card" id="track-08">
           <div class="track-head">
             <span class="track-num" style="color:#2a7b6f">08</span>
             <span class="track-cn">肖邦 · 降 E 大调夜曲 Op.9 No.2</span>
@@ -331,7 +443,7 @@
           <div class="track-en">Chopin: Nocturne Op.9 No.2</div>
           <p class="track-desc">“钢琴诗人”肖邦 20 岁出头写下的传世名篇，也是古典钢琴夜曲里最家喻户晓的一首。左手像轻柔摇晃的摇篮，右手歌唱出甜美细腻、充满诗意的旋律，仿佛微风轻拂的春夜月色，温柔安神。</p>
         </div>
-        <div class="track-card">
+        <div class="track-card" id="track-09">
           <div class="track-head">
             <span class="track-num" style="color:#2a7b6f">09</span>
             <span class="track-cn">李斯特 · 爱之梦 第 3 号</span>
@@ -340,7 +452,7 @@
           <div class="track-en">Liszt: Liebestraum No.3</div>
           <p class="track-desc">浪漫派钢琴大师李斯特最温柔深情的代表作，灵感源自一首劝人“趁还能爱时，尽情去爱”的德国抒情诗。中音区像大提琴般温暖歌唱，随后化作晶莹闪烁的琶音浪花，最后归于极其轻柔的静谧。</p>
         </div>
-        <div class="track-card">
+        <div class="track-card" id="track-10">
           <div class="track-head">
             <span class="track-num" style="color:#2a7b6f">10</span>
             <span class="track-cn">巴赫 · 哥德堡变奏曲 咏叹调</span>
@@ -349,7 +461,7 @@
           <div class="track-en">Bach: Goldberg Variations - Aria</div>
           <p class="track-desc">传说这是巴赫当年为一位饱受失眠困扰的伯爵专门谱写的“助眠神曲”！这首开篇咏叹调速度从容、气息绵长、典雅平和，每一个装饰音都恰到好处，被无数音乐爱好者奉为最能让人心静如水的钢琴小品。</p>
         </div>
-        <div class="track-card">
+        <div class="track-card" id="track-11">
           <div class="track-head">
             <span class="track-num" style="color:#2a7b6f">11</span>
             <span class="track-cn">艾奥迪 · 那些日子</span>
@@ -358,7 +470,7 @@
           <div class="track-en">Einaudi: I giorni</div>
           <p class="track-desc">意大利当代最具人气的钢琴作曲家鲁多维科·艾奥迪的代表作，名字意为“那些时光”。曲风融合了古典的清澈与现代电影配乐的治愈感，简单循环的旋律带着淡淡的怀念与暖意，非常抓耳好听。</p>
         </div>
-        <div class="track-card">
+        <div class="track-card" id="track-12">
           <div class="track-head">
             <span class="track-num" style="color:#2a7b6f">12</span>
             <span class="track-cn">舒伯特 · 圣母颂</span>
@@ -367,7 +479,7 @@
           <div class="track-en">Schubert: Ave Maria</div>
           <p class="track-desc">与 CD 01 的巴赫/古诺版不同，这是“歌曲之王”舒伯特 1825 年创作的另一首不朽《圣母颂》。旋律极其舒展宽广、满怀温柔祈愿，像一双温暖的手轻轻抚平心里的疲惫与忧虑。</p>
         </div>
-        <div class="track-card">
+        <div class="track-card" id="track-13">
           <div class="track-head">
             <span class="track-num" style="color:#2a7b6f">13</span>
             <span class="track-cn">康特卢布 · 牧羊人之歌</span>
@@ -376,7 +488,7 @@
           <div class="track-en">Canteloube: Bailero</div>
           <p class="track-desc">法国作曲家康特卢布采风整理的《奥弗涅山歌》中最美的一首，讲述山谷两岸的牧羊人隔着清澈溪水遥遥对歌。空灵悠扬的女高音与温柔起伏的管弦乐融为一体，宛如置身白云缭绕的宁静山谷，极其适合午睡。</p>
         </div>
-        <div class="track-card">
+        <div class="track-card" id="track-14">
           <div class="track-head">
             <span class="track-num" style="color:#2a7b6f">14</span>
             <span class="track-cn">德沃夏克 · 《自新大陆》第二乐章（念故乡）</span>

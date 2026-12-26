@@ -114,6 +114,13 @@
     background: var(--card); border: 1px solid var(--border);
     border-radius: 16px; padding: 16px 18px; margin-bottom: 13px;
     box-shadow: 0 2px 8px rgba(0,0,0,0.025);
+    scroll-margin-top: 74px;
+    transition: box-shadow 0.25s ease, border-color 0.25s ease;
+  }
+  .track-card:target {
+    border-color: #c85a32;
+    box-shadow: 0 0 0 3px rgba(200, 90, 50, 0.22);
+    background: #fffcf7;
   }
   .track-head {
     display: flex; align-items: baseline; gap: 10px;
@@ -221,6 +228,111 @@
   .idx-meta { font-size: 13px; color: var(--muted); }
   .idx-title { font-size: 1.08em; font-weight: 700; margin-bottom: 4px; }
   .idx-artist { font-size: 0.85em; color: var(--sub); }
+  /* Search bar on front page */
+  .search-wrap {
+    position: relative;
+    margin-bottom: 16px;
+  }
+  .search-input {
+    width: 100%;
+    padding: 13px 44px 13px 42px;
+    border-radius: 14px;
+    border: 1.5px solid rgba(0, 0, 0, 0.14);
+    background: #ffffff;
+    font-size: 0.96em;
+    color: var(--text);
+    outline: none;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  }
+  .search-input:focus {
+    border-color: #8c3b2b;
+    box-shadow: 0 0 0 3px rgba(140, 59, 43, 0.14);
+  }
+  .search-icon {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 1em;
+    opacity: 0.55;
+    pointer-events: none;
+  }
+  .search-clear {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    border: none;
+    background: rgba(0, 0, 0, 0.08);
+    color: var(--sub);
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    font-size: 15px;
+    line-height: 1;
+    cursor: pointer;
+    display: none;
+    align-items: center;
+    justify-content: center;
+  }
+  .search-clear.show { display: inline-flex; }
+  .search-status {
+    font-size: 0.84em;
+    color: var(--muted);
+    margin: -6px 4px 12px;
+    display: none;
+  }
+  .search-status.show { display: block; }
+  .hit-section-title {
+    font-size: 0.88em;
+    font-weight: 700;
+    color: var(--sub);
+    margin: 16px 4px 8px;
+  }
+  .track-hit {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--accent-c, #8c3b2b);
+    border-radius: 13px;
+    padding: 12px 14px;
+    margin-bottom: 9px;
+    box-shadow: 0 1px 6px rgba(0,0,0,0.025);
+  }
+  .track-hit-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 0.78em;
+    color: var(--accent-c, #8c3b2b);
+    font-weight: 700;
+    margin-bottom: 3px;
+  }
+  .track-hit-title {
+    font-size: 0.98em;
+    font-weight: 700;
+    color: var(--text);
+  }
+  .track-hit-en {
+    font-size: 0.78em;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+  .empty-state {
+    text-align: center;
+    padding: 28px 16px;
+    color: var(--muted);
+    font-size: 0.92em;
+    background: var(--card);
+    border-radius: 16px;
+    border: 1px dashed rgba(0,0,0,0.12);
+    display: none;
+  }
+  .empty-state.show { display: block; }
 </style>
 </head>
 <body>
@@ -259,7 +371,7 @@
     <span class="sec-hint">曲号与 CD 机屏幕一致</span>
   </div>
   
-        <div class="track-card">
+        <div class="track-card" id="track-01">
           <div class="track-head">
             <span class="track-num" style="color:#c85a32">01</span>
             <span class="track-cn">恩典</span>
@@ -268,7 +380,7 @@
           <div class="track-en">Grace</div>
           <p class="track-desc">鲍比·麦克费林专门为这张专辑谱写的开场曲。没有歌词，只有温暖澄澈的人声吟唱，像清晨拉开窗帘时扑面而来的微风。马友友的大提琴缓缓加入，两者的声线彼此缠绕、轻重相宜，不到一分钟就能让整个客厅的气氛安静下来，仿佛进入一片温柔的世外桃源。</p>
         </div>
-        <div class="track-card">
+        <div class="track-card" id="track-02">
           <div class="track-head">
             <span class="track-num" style="color:#c85a32">02</span>
             <span class="track-cn">行板（双曼陀林协奏曲）</span>
@@ -277,7 +389,7 @@
           <div class="track-en">Vivaldi: Andante</div>
           <p class="track-desc">改编自意大利巴洛克大师维瓦尔第的《G 大调双曼陀林协奏曲》第二乐章。原曲本由两把清脆的拨弦曼陀林演奏，这里巧妙改由人声轻唱高声部、大提琴用拨弦与拉弓交替回应。听的时候可以留意两人像一问一答般的默契对唱，既有古典音乐的精致端庄，又多了几分鲜活的呼吸感。</p>
         </div>
-        <div class="track-card">
+        <div class="track-card" id="track-03">
           <div class="track-head">
             <span class="track-num" style="color:#c85a32">03</span>
             <span class="track-cn">野蜂飞舞</span>
@@ -286,7 +398,7 @@
           <div class="track-en">Flight of the Bumblebee</div>
           <p class="track-desc">俄国作曲家林姆斯基-科萨科夫最家喻户晓的炫技小品，短短 1 分多钟却妙趣横生！马友友在飞快拉奏密集音符的同时，鲍比用人声精准模拟大黄蜂嗡嗡振翅和盘旋追逐的声音，甚至还能听出两人憋不住的笑意。两只调皮的小蜜蜂在客厅里兜了一圈又迅速飞走，每次放这首都能把大人和宝宝逗笑。</p>
         </div>
-        <div class="track-card">
+        <div class="track-card" id="track-04">
           <div class="track-head">
             <span class="track-num" style="color:#c85a32">04</span>
             <span class="track-cn">星光</span>
@@ -295,7 +407,7 @@
           <div class="track-en">Stars</div>
           <p class="track-desc">同样出自鲍比·麦克费林的原创曲目，描绘的是静谧深蓝的夏夜星空。开头人声像点点星光轻轻闪烁，随后马友友拉出深沉宽广的低音旋律，仿佛长辈温柔安稳的怀抱。整首曲子节奏缓慢均匀、几乎没有起伏突变，非常适合傍晚关掉大灯、留一盏暖黄小夜灯时放给全家听。</p>
         </div>
-        <div class="track-card">
+        <div class="track-card" id="track-05">
           <div class="track-head">
             <span class="track-num" style="color:#c85a32">05</span>
             <span class="track-cn">嘘，小宝贝（摇篮曲）</span>
@@ -304,7 +416,7 @@
           <div class="track-en">Hush Little Baby</div>
           <p class="track-desc">专辑同名主打曲，改编自欧美流传百年的经典英文童谣摇篮曲（歌词大意是“嘘，小宝贝别哭，爸爸会给你买一只知更鸟、一枚钻戒、一面小镜子……”）。鲍比用无比宠溺轻柔的嗓音娓娓唱来，马友友的大提琴在旁边轻轻摇晃着节奏，就像在推着摇篮一样，是哄小宝宝入睡的头号王牌曲目。</p>
         </div>
-        <div class="track-card">
+        <div class="track-card" id="track-06">
           <div class="track-head">
             <span class="track-num" style="color:#c85a32">06</span>
             <span class="track-cn">练声曲</span>
@@ -313,7 +425,7 @@
           <div class="track-en">Rachmaninoff: Vocalise</div>
           <p class="track-desc">俄国浪漫派大师拉赫玛尼诺夫最动人的传世“无词歌”。原曲是为女高音和钢琴而写，没有一句歌词，全靠绵长深情的旋律直击人心。在这版演绎中，马友友用如泣如诉的大提琴声线唱出主旋律，鲍比则用空灵的高音人声做背景和声，6 分多钟一气呵成，听完心里像被温水熨帖过一样舒坦。</p>
         </div>
-        <div class="track-card">
+        <div class="track-card" id="track-07">
           <div class="track-head">
             <span class="track-num" style="color:#c85a32">07</span>
             <span class="track-cn">风笛舞曲</span>
@@ -322,7 +434,7 @@
           <div class="track-en">Bach: Musette</div>
           <p class="track-desc">选自巴赫写给第二任妻子安娜·玛格达莱娜的《家庭音乐笔记本》，原是巴赫一家人在客厅里弹着玩的轻松小品。曲中低音持续嗡鸣，模仿苏格兰风笛的田园风味，节奏明快雀跃。两人在保留巴赫原汁原味的基础上加入了即兴的拍手与人声律动，听着让人忍不住跟着轻轻点头打拍子。</p>
         </div>
-        <div class="track-card">
+        <div class="track-card" id="track-08">
           <div class="track-head">
             <span class="track-num" style="color:#c85a32">08</span>
             <span class="track-cn">草原小狼</span>
@@ -331,7 +443,7 @@
           <div class="track-en">Coyote</div>
           <p class="track-desc">全碟最具童心和想象力的即兴小品！鲍比用嘴巴模拟出草原上的风声、脚步声、拍打胸口的鼓点，甚至还有几声顽皮的小狼叫，马友友则用大提琴的滑音、拨弦和敲击琴箱来配合讲故事。整首曲子就像一部没有台词的趣味动画片，白天陪宝宝玩耍时气氛极好。</p>
         </div>
-        <div class="track-card">
+        <div class="track-card" id="track-09">
           <div class="track-head">
             <span class="track-num" style="color:#c85a32">09</span>
             <span class="track-cn">极快板（双大提琴奏鸣曲）</span>
@@ -340,7 +452,7 @@
           <div class="track-en">Barrière: Allegro Prestissimo</div>
           <p class="track-desc">18 世纪法国大提琴家巴里埃尔创作的《G 大调双大提琴奏鸣曲》终乐章。令人拍案叫绝的是，原本需要两把大提琴高速对拉的复杂声部，在这里由鲍比单凭纯人声顶替了第二把大提琴！两人音准咬合得天衣无缝，你追我赶、痛快淋漓，展现了两大师惊人的默契与功力。</p>
         </div>
-        <div class="track-card">
+        <div class="track-card" id="track-10">
           <div class="track-head">
             <span class="track-num" style="color:#c85a32">10</span>
             <span class="track-cn">圣母颂</span>
@@ -349,7 +461,7 @@
           <div class="track-en">Gounod &amp; Bach: Ave Maria</div>
           <p class="track-desc">全世界最著名的《圣母颂》版本之一：19 世纪法国作曲家古诺，在巴赫《平均律钢琴曲集》第一首前奏曲的伴奏之上，添写了一条圣洁优美的旋律。这里鲍比用轻盈流动的人声化作巴赫的钢琴分解和弦，马友友拉出清澈深情的主旋律，纯净得像清晨教堂里洒下的一束光。</p>
         </div>
-        <div class="track-card">
+        <div class="track-card" id="track-11">
           <div class="track-head">
             <span class="track-num" style="color:#c85a32">11</span>
             <span class="track-cn">乡村欢舞</span>
@@ -358,7 +470,7 @@
           <div class="track-en">Hoedown!</div>
           <p class="track-desc">热情洋溢的美国乡村草坪舞曲风格。曲子中段两人各自“斗技”，人声模仿班卓琴和打击乐，大提琴则像小提琴手在乡村舞会上欢快拉奏，越拉越热闹，却又始终保持着温暖悦耳的尺度。白天在客厅干家务、晒太阳或逗宝宝开心时，放这首最能提振精气神。</p>
         </div>
-        <div class="track-card">
+        <div class="track-card" id="track-12">
           <div class="track-head">
             <span class="track-num" style="color:#c85a32">12</span>
             <span class="track-cn">G 弦上的咏叹调</span>
@@ -367,7 +479,7 @@
           <div class="track-en">Bach: Air</div>
           <p class="track-desc">巴赫《第三号管弦乐组曲》中最妇孺皆知的慢乐章，也是古典音乐史上最伟大的舒缓旋律之一。通常由整支弦乐队演奏，而马友友和鲍比用最精简的一琴一人声，反倒拉出了格外亲密、如丝绸般顺滑的温暖质感。节奏沉静稳健，无论听多少遍都不会觉得腻。</p>
         </div>
-        <div class="track-card">
+        <div class="track-card" id="track-13">
           <div class="track-head">
             <span class="track-num" style="color:#c85a32">13</span>
             <span class="track-cn">晚安再见</span>

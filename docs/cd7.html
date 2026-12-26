@@ -114,6 +114,13 @@
     background: var(--card); border: 1px solid var(--border);
     border-radius: 16px; padding: 16px 18px; margin-bottom: 13px;
     box-shadow: 0 2px 8px rgba(0,0,0,0.025);
+    scroll-margin-top: 74px;
+    transition: box-shadow 0.25s ease, border-color 0.25s ease;
+  }
+  .track-card:target {
+    border-color: #c85a32;
+    box-shadow: 0 0 0 3px rgba(200, 90, 50, 0.22);
+    background: #fffcf7;
   }
   .track-head {
     display: flex; align-items: baseline; gap: 10px;
@@ -221,6 +228,111 @@
   .idx-meta { font-size: 13px; color: var(--muted); }
   .idx-title { font-size: 1.08em; font-weight: 700; margin-bottom: 4px; }
   .idx-artist { font-size: 0.85em; color: var(--sub); }
+  /* Search bar on front page */
+  .search-wrap {
+    position: relative;
+    margin-bottom: 16px;
+  }
+  .search-input {
+    width: 100%;
+    padding: 13px 44px 13px 42px;
+    border-radius: 14px;
+    border: 1.5px solid rgba(0, 0, 0, 0.14);
+    background: #ffffff;
+    font-size: 0.96em;
+    color: var(--text);
+    outline: none;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  }
+  .search-input:focus {
+    border-color: #8c3b2b;
+    box-shadow: 0 0 0 3px rgba(140, 59, 43, 0.14);
+  }
+  .search-icon {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 1em;
+    opacity: 0.55;
+    pointer-events: none;
+  }
+  .search-clear {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    border: none;
+    background: rgba(0, 0, 0, 0.08);
+    color: var(--sub);
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    font-size: 15px;
+    line-height: 1;
+    cursor: pointer;
+    display: none;
+    align-items: center;
+    justify-content: center;
+  }
+  .search-clear.show { display: inline-flex; }
+  .search-status {
+    font-size: 0.84em;
+    color: var(--muted);
+    margin: -6px 4px 12px;
+    display: none;
+  }
+  .search-status.show { display: block; }
+  .hit-section-title {
+    font-size: 0.88em;
+    font-weight: 700;
+    color: var(--sub);
+    margin: 16px 4px 8px;
+  }
+  .track-hit {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--accent-c, #8c3b2b);
+    border-radius: 13px;
+    padding: 12px 14px;
+    margin-bottom: 9px;
+    box-shadow: 0 1px 6px rgba(0,0,0,0.025);
+  }
+  .track-hit-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 0.78em;
+    color: var(--accent-c, #8c3b2b);
+    font-weight: 700;
+    margin-bottom: 3px;
+  }
+  .track-hit-title {
+    font-size: 0.98em;
+    font-weight: 700;
+    color: var(--text);
+  }
+  .track-hit-en {
+    font-size: 0.78em;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+  .empty-state {
+    text-align: center;
+    padding: 28px 16px;
+    color: var(--muted);
+    font-size: 0.92em;
+    background: var(--card);
+    border-radius: 16px;
+    border: 1px dashed rgba(0,0,0,0.12);
+    display: none;
+  }
+  .empty-state.show { display: block; }
 </style>
 </head>
 <body>
@@ -259,7 +371,7 @@
     <span class="sec-hint">曲号与 CD 机屏幕一致</span>
   </div>
   
-        <div class="track-card">
+        <div class="track-card" id="track-01">
           <div class="track-head">
             <span class="track-num" style="color:#b8292f">01</span>
             <span class="track-cn">爱我吧</span>
@@ -268,7 +380,7 @@
           <div class="track-en">Love Me Do</div>
           <p class="track-desc">1962 年披头士发行的第一支正式单曲，传奇就从这里启程！质朴可爱的口琴前奏搭配青涩真诚的吉他伴奏，虽然简单，却洋溢着挡不住的青春朝气，像四位少年推开世界大门的第一声问候。</p>
         </div>
-        <div class="track-card">
+        <div class="track-card" id="track-02">
           <div class="track-head">
             <span class="track-num" style="color:#b8292f">02</span>
             <span class="track-cn">从我到你</span>
@@ -277,7 +389,7 @@
           <div class="track-en">From Me to You</div>
           <p class="track-desc">1963 年助力披头士首度登顶英国单曲榜的轻快金曲。据说是列侬和麦卡特尼在巡演大巴上随手写出来的，曲中清脆的口琴、清亮的假声和声与紧凑鼓点，充满了 60 年代初纯真欢快的英伦流行味。</p>
         </div>
-        <div class="track-card">
+        <div class="track-card" id="track-03">
           <div class="track-head">
             <span class="track-num" style="color:#b8292f">03</span>
             <span class="track-cn">她爱你</span>
@@ -286,7 +398,7 @@
           <div class="track-en">She Loves You</div>
           <p class="track-desc">那句载入音乐史册的“Yeah, Yeah, Yeah!”就出自这里！1963 年发行后瞬间在全英国引爆“披头士狂热”（Beatlemania），整首歌节奏明快、副歌极其洗脑，能量满满，听着心情一下子就飞扬起来。</p>
         </div>
-        <div class="track-card">
+        <div class="track-card" id="track-04">
           <div class="track-head">
             <span class="track-num" style="color:#b8292f">04</span>
             <span class="track-cn">我想牵你的手</span>
@@ -295,7 +407,7 @@
           <div class="track-en">I Want to Hold Your Hand</div>
           <p class="track-desc">1964 年正式帮披头士敲开美国大门、一举夺得公告牌冠军的破冰神曲！拍手节拍清脆欢快，歌词纯情又直白——“我想牵你的手”，把少年恋爱的雀跃写得淋漓尽致，百听不厌。</p>
         </div>
-        <div class="track-card">
+        <div class="track-card" id="track-05">
           <div class="track-head">
             <span class="track-num" style="color:#b8292f">05</span>
             <span class="track-cn">金钱买不到爱</span>
@@ -304,7 +416,7 @@
           <div class="track-en">Can&#x27;t Buy Me Love</div>
           <p class="track-desc">开篇直接由麦卡特尼清唱副歌切入，干脆利落！全曲带着轻快的摇摆布鲁斯吉他节奏，唱着“金钱买不到爱，我不在乎钱，只要你在身边”，洒脱快乐，是当年席卷全球排行榜的阳光金曲。</p>
         </div>
-        <div class="track-card">
+        <div class="track-card" id="track-06">
           <div class="track-head">
             <span class="track-num" style="color:#b8292f">06</span>
             <span class="track-cn">一夜狂欢</span>
@@ -313,7 +425,7 @@
           <div class="track-en">A Hard Day&#x27;s Night</div>
           <p class="track-desc">披头士首部同名电影的主题曲。开篇那一声神秘响亮的十二弦吉他和弦，成为摇滚史上被学者研究最多、最著名的开场音！曲名源自鼓手林戈忙了一整天后随口说出的搞笑语病，全曲节奏爽朗，听着特别解乏。</p>
         </div>
-        <div class="track-card">
+        <div class="track-card" id="track-07">
           <div class="track-head">
             <span class="track-num" style="color:#b8292f">07</span>
             <span class="track-cn">我感觉很好</span>
@@ -322,7 +434,7 @@
           <div class="track-en">I Feel Fine</div>
           <p class="track-desc">流行音乐史上第一首刻意把电吉他“啸叫回授声”录进开头并变成艺术亮点的名曲！随后轻快弹跳的吉他连复段响起，节奏感十足，听完真的会像歌名一样“感觉好极了”。</p>
         </div>
-        <div class="track-card">
+        <div class="track-card" id="track-08">
           <div class="track-head">
             <span class="track-num" style="color:#b8292f">08</span>
             <span class="track-cn">一周八天</span>
@@ -331,7 +443,7 @@
           <div class="track-en">Eight Days a Week</div>
           <p class="track-desc">开篇采用当时罕见的渐强淡入设计。歌名同样来自一句幽默口误——形容忙得“一周要干八天”，被乐队巧妙写成了甜蜜情歌：“一周七天都不够我爱你，我要一周八天都爱你！”</p>
         </div>
-        <div class="track-card">
+        <div class="track-card" id="track-09">
           <div class="track-head">
             <span class="track-num" style="color:#b8292f">09</span>
             <span class="track-cn">车票</span>
@@ -340,7 +452,7 @@
           <div class="track-en">Ticket to Ride</div>
           <p class="track-desc">披头士从早期青春偶像向成熟音乐人蜕变的标志之作！电吉他音色变得更加厚重铿锵，林戈独特的停顿鼓点极具辨识度，旋律大气耐听，展现出前所未有的艺术深度。</p>
         </div>
-        <div class="track-card">
+        <div class="track-card" id="track-10">
           <div class="track-head">
             <span class="track-num" style="color:#b8292f">10</span>
             <span class="track-cn">救命！</span>
@@ -349,7 +461,7 @@
           <div class="track-en">Help!</div>
           <p class="track-desc">同名喜剧电影主题曲。表面上是一首节奏飞快、和声精彩的欢快摇滚，其实是约翰·列侬在骤然爆红后感到迷茫、真诚呼唤帮助的内心独白——正因这份真实，让它成为经久不衰的经典。</p>
         </div>
-        <div class="track-card">
+        <div class="track-card" id="track-11">
           <div class="track-head">
             <span class="track-num" style="color:#b8292f">11</span>
             <span class="track-cn">昨日</span>
@@ -358,7 +470,7 @@
           <div class="track-en">Yesterday</div>
           <p class="track-desc">吉尼斯世界纪录认证的“史上被翻唱次数最多的歌曲”！保罗·麦卡特尼一早醒来脑海里突然浮现出这段旋律，最初还随手用“炒鸡蛋”当临时歌词。全曲只用一把木吉他配弦乐四重奏，短短两分钟却道尽淡淡的怀旧与温柔，美得不可方物。</p>
         </div>
-        <div class="track-card">
+        <div class="track-card" id="track-12">
           <div class="track-head">
             <span class="track-num" style="color:#b8292f">12</span>
             <span class="track-cn">白日旅行者</span>
@@ -367,7 +479,7 @@
           <div class="track-en">Day Tripper</div>
           <p class="track-desc">摇滚史上最帅气、最洗脑的电吉他前奏之一！节奏干净利落、律动感超强，几十年过去听起来依然时髦酷炫。</p>
         </div>
-        <div class="track-card">
+        <div class="track-card" id="track-13">
           <div class="track-head">
             <span class="track-num" style="color:#b8292f">13</span>
             <span class="track-cn">我们能解决</span>
@@ -376,7 +488,7 @@
           <div class="track-en">We Can Work It Out</div>
           <p class="track-desc">完美体现了麦卡特尼与列侬的互补才华：麦卡特尼唱出乐观温暖的主歌“只要我们好好聊聊，什么都能解决”，列侬则在中段插入一段优雅的三拍子华尔兹提醒“人生苦短，别为争吵浪费时间”，温暖又有智慧。</p>
         </div>
-        <div class="track-card">
+        <div class="track-card" id="track-14">
           <div class="track-head">
             <span class="track-num" style="color:#b8292f">14</span>
             <span class="track-cn">平装书作家</span>
@@ -385,7 +497,7 @@
           <div class="track-en">Paperback Writer</div>
           <p class="track-desc">歌词写成了一封毛遂自荐的求职信——一位梦想出书的年轻人写信给出版社“请看看我的小说吧”。歌曲开篇的无伴奏多声部和声极其惊艳，贝斯线条更是浑厚有力，听着非常过瘾。</p>
         </div>
-        <div class="track-card">
+        <div class="track-card" id="track-15">
           <div class="track-head">
             <span class="track-num" style="color:#b8292f">15</span>
             <span class="track-cn">黄色潜水艇</span>
@@ -394,7 +506,7 @@
           <div class="track-en">Yellow Submarine</div>
           <p class="track-desc">全宇宙最可爱、最具童心的摇滚童谣！由性格最逗趣的鼓手林戈主唱，讲述大家一起住在黄色潜水艇里遨游海底的奇幻故事。曲中穿插了海浪声、船长发号施令和欢快的铜管乐队，大人小孩一起大合唱，小宝宝听了肯定开心！</p>
         </div>
-        <div class="track-card">
+        <div class="track-card" id="track-16">
           <div class="track-head">
             <span class="track-num" style="color:#b8292f">16</span>
             <span class="track-cn">埃莉诺·里格比</span>
@@ -403,7 +515,7 @@
           <div class="track-en">Eleanor Rigby</div>
           <p class="track-desc">披头士打破摇滚边界的艺术神作——全曲没有吉他、没有鼓、没有贝斯，完全由紧张而深情的弦乐八重奏伴奏，像一部两分钟的黑白电影，细腻刻画了都市里孤独的小人物，音乐性与文学性都堪称一绝。</p>
         </div>
-        <div class="track-card">
+        <div class="track-card" id="track-17">
           <div class="track-head">
             <span class="track-num" style="color:#b8292f">17</span>
             <span class="track-cn">便士巷</span>
@@ -412,7 +524,7 @@
           <div class="track-en">Penny Lane</div>
           <p class="track-desc">献给故乡利物浦一条真实街道的怀旧明信片！歌词里活灵活现地画出了街角的理发师、爱擦消防车的消防员和微笑的护士。高音小号吹得明亮俏皮，整首歌像洒满阳光的童年记忆一样温暖生动。</p>
         </div>
-        <div class="track-card">
+        <div class="track-card" id="track-18">
           <div class="track-head">
             <span class="track-num" style="color:#b8292f">18</span>
             <span class="track-cn">爱是你所需的一切</span>
@@ -421,7 +533,7 @@
           <div class="track-en">All You Need Is Love</div>
           <p class="track-desc">1967 年人类首次全球卫星电视直播节目《我们的世界》中，披头士面向全世界数亿观众现场首唱了这首和平颂歌！开头巧妙引用了法国国歌《马赛曲》，副歌简单直白、温暖振奋，传递着跨越国界的爱与善意。</p>
         </div>
-        <div class="track-card">
+        <div class="track-card" id="track-19">
           <div class="track-head">
             <span class="track-num" style="color:#b8292f">19</span>
             <span class="track-cn">你好，再见</span>
@@ -430,7 +542,7 @@
           <div class="track-en">Hello, Goodbye</div>
           <p class="track-desc">一首充满机智与童趣的反义词对唱游戏：“你说高我说低，你说停我说走，你说再见我说你好！”旋律欢快洗脑，尾声更是越唱越热闹，白天放着特别能让家里气氛活跃起来。</p>
         </div>
-        <div class="track-card">
+        <div class="track-card" id="track-20">
           <div class="track-head">
             <span class="track-num" style="color:#b8292f">20</span>
             <span class="track-cn">麦当娜女士</span>
@@ -439,7 +551,7 @@
           <div class="track-en">Lady Madonna</div>
           <p class="track-desc">欢快摇摆的复古布吉乌吉钢琴一响起，脚尖就会忍不住跟着打拍子！歌词诙谐又带着敬意地描绘了普通妈妈周一到周日照顾孩子、操持家务的忙碌日常，听着既风趣又接地气。</p>
         </div>
-        <div class="track-card">
+        <div class="track-card" id="track-21">
           <div class="track-head">
             <span class="track-num" style="color:#b8292f">21</span>
             <span class="track-cn">嘿，朱迪</span>
@@ -448,7 +560,7 @@
           <div class="track-en">Hey Jude</div>
           <p class="track-desc">披头士最伟大、最深入人心的传世圣歌！这是保罗·麦卡特尼写给约翰·列侬年幼儿子朱利安的安慰之歌，鼓励他在面对家庭变故时勇敢去爱、把悲伤唱成更美好的歌。前半段钢琴温柔抚慰，后半段长达四分钟的“Na na na”大合唱温暖澎湃，每次听都让人热泪盈眶。</p>
         </div>
-        <div class="track-card">
+        <div class="track-card" id="track-22">
           <div class="track-head">
             <span class="track-num" style="color:#b8292f">22</span>
             <span class="track-cn">回来吧</span>
@@ -457,7 +569,7 @@
           <div class="track-en">Get Back</div>
           <p class="track-desc">1969 年披头士在伦敦苹果公司大楼屋顶举办传奇“最后一次现场演出”的代表作！电钢琴独奏灵动潇洒，吉他与鼓点干净爽朗，回归最纯粹、最松弛自在的摇滚本色。</p>
         </div>
-        <div class="track-card">
+        <div class="track-card" id="track-23">
           <div class="track-head">
             <span class="track-num" style="color:#b8292f">23</span>
             <span class="track-cn">约翰与洋子之歌</span>
@@ -466,7 +578,7 @@
           <div class="track-en">The Ballad of John and Yoko</div>
           <p class="track-desc">约翰·列侬用轻快幽默的民谣摇滚日记，一口气唱完了自己与小野洋子结婚度蜜月时的各种趣事和媒体围追堵截。当时另外两位成员不在，竟由列侬和麦卡特尼两人包办了所有乐器录制完成！</p>
         </div>
-        <div class="track-card">
+        <div class="track-card" id="track-24">
           <div class="track-head">
             <span class="track-num" style="color:#b8292f">24</span>
             <span class="track-cn">某种东西</span>
@@ -475,7 +587,7 @@
           <div class="track-en">Something</div>
           <p class="track-desc">吉他手乔治·哈里森创作的绝美情歌，曾被歌王弗兰克·辛纳屈盛赞为“过去五十年最伟大的情歌”。弦乐温柔托起如丝般顺滑的吉他独奏，把爱人举手投足间难以言喻的魅力唱得深情款款、优雅至极。</p>
         </div>
-        <div class="track-card">
+        <div class="track-card" id="track-25">
           <div class="track-head">
             <span class="track-num" style="color:#b8292f">25</span>
             <span class="track-cn">一起来</span>
@@ -484,7 +596,7 @@
           <div class="track-en">Come Together</div>
           <p class="track-desc">传奇专辑《Abbey Road（艾比路）》的开篇神曲！滑溜低沉的贝斯线配上极具个性的闷鼓节拍，酷劲十足、律动感一流，在客厅大音箱上播放时低频质感格外带感。</p>
         </div>
-        <div class="track-card">
+        <div class="track-card" id="track-26">
           <div class="track-head">
             <span class="track-num" style="color:#b8292f">26</span>
             <span class="track-cn">顺其自然</span>
@@ -493,7 +605,7 @@
           <div class="track-en">Let It Be</div>
           <p class="track-desc">保罗·麦卡特尼在乐队濒临解散、最焦虑低落的夜晚，梦见已故的母亲玛丽温柔地对他说“一切都会好起来的，顺其自然吧”，醒来后便写下了这首传世圣歌。温暖的钢琴与管风琴一响起，仿佛能瞬间抚平人生中的所有烦恼与不安。</p>
         </div>
-        <div class="track-card">
+        <div class="track-card" id="track-27">
           <div class="track-head">
             <span class="track-num" style="color:#b8292f">27</span>
             <span class="track-cn">漫长曲折的路</span>

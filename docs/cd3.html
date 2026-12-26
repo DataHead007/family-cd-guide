@@ -114,6 +114,13 @@
     background: var(--card); border: 1px solid var(--border);
     border-radius: 16px; padding: 16px 18px; margin-bottom: 13px;
     box-shadow: 0 2px 8px rgba(0,0,0,0.025);
+    scroll-margin-top: 74px;
+    transition: box-shadow 0.25s ease, border-color 0.25s ease;
+  }
+  .track-card:target {
+    border-color: #c85a32;
+    box-shadow: 0 0 0 3px rgba(200, 90, 50, 0.22);
+    background: #fffcf7;
   }
   .track-head {
     display: flex; align-items: baseline; gap: 10px;
@@ -221,6 +228,111 @@
   .idx-meta { font-size: 13px; color: var(--muted); }
   .idx-title { font-size: 1.08em; font-weight: 700; margin-bottom: 4px; }
   .idx-artist { font-size: 0.85em; color: var(--sub); }
+  /* Search bar on front page */
+  .search-wrap {
+    position: relative;
+    margin-bottom: 16px;
+  }
+  .search-input {
+    width: 100%;
+    padding: 13px 44px 13px 42px;
+    border-radius: 14px;
+    border: 1.5px solid rgba(0, 0, 0, 0.14);
+    background: #ffffff;
+    font-size: 0.96em;
+    color: var(--text);
+    outline: none;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  }
+  .search-input:focus {
+    border-color: #8c3b2b;
+    box-shadow: 0 0 0 3px rgba(140, 59, 43, 0.14);
+  }
+  .search-icon {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 1em;
+    opacity: 0.55;
+    pointer-events: none;
+  }
+  .search-clear {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    border: none;
+    background: rgba(0, 0, 0, 0.08);
+    color: var(--sub);
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    font-size: 15px;
+    line-height: 1;
+    cursor: pointer;
+    display: none;
+    align-items: center;
+    justify-content: center;
+  }
+  .search-clear.show { display: inline-flex; }
+  .search-status {
+    font-size: 0.84em;
+    color: var(--muted);
+    margin: -6px 4px 12px;
+    display: none;
+  }
+  .search-status.show { display: block; }
+  .hit-section-title {
+    font-size: 0.88em;
+    font-weight: 700;
+    color: var(--sub);
+    margin: 16px 4px 8px;
+  }
+  .track-hit {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--accent-c, #8c3b2b);
+    border-radius: 13px;
+    padding: 12px 14px;
+    margin-bottom: 9px;
+    box-shadow: 0 1px 6px rgba(0,0,0,0.025);
+  }
+  .track-hit-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 0.78em;
+    color: var(--accent-c, #8c3b2b);
+    font-weight: 700;
+    margin-bottom: 3px;
+  }
+  .track-hit-title {
+    font-size: 0.98em;
+    font-weight: 700;
+    color: var(--text);
+  }
+  .track-hit-en {
+    font-size: 0.78em;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+  .empty-state {
+    text-align: center;
+    padding: 28px 16px;
+    color: var(--muted);
+    font-size: 0.92em;
+    background: var(--card);
+    border-radius: 16px;
+    border: 1px dashed rgba(0,0,0,0.12);
+    display: none;
+  }
+  .empty-state.show { display: block; }
 </style>
 </head>
 <body>
@@ -263,7 +375,7 @@
     <span class="sec-hint">曲号与 CD 机屏幕一致</span>
   </div>
   <div class="group-banner" style="--accent-c:#5d432c">第四组曲 · 降 E 大调（BWV 1010）｜开阔典雅，气度从容</div>
-        <div class="track-card">
+        <div class="track-card" id="track-01">
           <div class="track-head">
             <span class="track-num" style="color:#5d432c">01</span>
             <span class="track-cn">第四组曲 · 前奏曲</span>
@@ -272,7 +384,7 @@
           <div class="track-en">Suite No.4 in E-flat Major, BWV 1010: I. Prélude</div>
           <p class="track-desc">开阔大气的降 E 大调序幕。巴赫用规律起伏的分解和弦营造出如海浪层层推进的画面感，沉稳而富有力量；中段突然转为自由即兴般的抒情独白，像海面上掠过的一束阳光，最后再回归稳健的浪潮收尾，听着非常舒展。</p>
         </div>
-        <div class="track-card">
+        <div class="track-card" id="track-02">
           <div class="track-head">
             <span class="track-num" style="color:#5d432c">02</span>
             <span class="track-cn">第四组曲 · 阿勒曼德舞曲</span>
@@ -281,7 +393,7 @@
           <div class="track-en">Suite No.4: II. Allemande</div>
           <p class="track-desc">雍容华贵的宫廷慢步舞曲。连绵不断的音符像丝绸般顺滑铺展，没有半点棱角。马友友在这里把节奏拉得极其宽松自在，仿佛傍晚漫步在宽阔的林荫道上，微风徐徐、心旷神怡。</p>
         </div>
-        <div class="track-card">
+        <div class="track-card" id="track-03">
           <div class="track-head">
             <span class="track-num" style="color:#5d432c">03</span>
             <span class="track-cn">第四组曲 · 库朗特舞曲</span>
@@ -290,7 +402,7 @@
           <div class="track-en">Suite No.4: III. Courante</div>
           <p class="track-desc">比上集更显流畅舒展的奔跑舞曲，三连音的波浪感贯穿始终。音色明亮润泽，在不知不觉间将音乐的呼吸拉长，既有向前推进的动感，又保持着温和优雅的风度。</p>
         </div>
-        <div class="track-card">
+        <div class="track-card" id="track-04">
           <div class="track-head">
             <span class="track-num" style="color:#5d432c">04</span>
             <span class="track-cn">第四组曲 · 萨拉班德舞曲</span>
@@ -299,7 +411,7 @@
           <div class="track-en">Suite No.4: IV. Sarabande</div>
           <p class="track-desc">高贵而克制的慢乐章。留意巴赫在句中设置的轻柔叹息与留白，每一次弓弦停顿都像在给耳朵留出舒服的喘息空间。音色醇厚温暖，极适合静静闭目聆听。</p>
         </div>
-        <div class="track-card">
+        <div class="track-card" id="track-05">
           <div class="track-head">
             <span class="track-num" style="color:#5d432c">05</span>
             <span class="track-cn">第四组曲 · 布雷舞曲 I &amp; II</span>
@@ -308,7 +420,7 @@
           <div class="track-en">Suite No.4: V. Bourrées I &amp; II</div>
           <p class="track-desc">欢快明朗的双布雷舞曲，是第四组曲里最轻松可爱的一段！第一段步伐轻快、充满阳光气息；第二段略带田园牧歌般的温柔抒情；最后再回到轻快的第一段，把前面慢板的深沉一扫而空。</p>
         </div>
-        <div class="track-card">
+        <div class="track-card" id="track-06">
           <div class="track-head">
             <span class="track-num" style="color:#5d432c">06</span>
             <span class="track-cn">第四组曲 · 吉格舞曲</span>
@@ -317,7 +429,7 @@
           <div class="track-en">Suite No.4: VI. Gigue</div>
           <p class="track-desc">灵动飞扬的收尾舞曲，旋律在琴弦上轻快翻飞，如同风筝乘着晚风扶摇直上，干脆利落地为第四组曲收官。</p>
         </div><div class="group-banner" style="--accent-c:#5d432c">第五组曲 · c 小调（BWV 1011）｜深邃如夜，极致静谧</div>
-        <div class="track-card">
+        <div class="track-card" id="track-07">
           <div class="track-head">
             <span class="track-num" style="color:#5d432c">07</span>
             <span class="track-cn">第五组曲 · 前奏曲</span>
@@ -326,7 +438,7 @@
           <div class="track-en">Suite No.5 in C minor, BWV 1011: I. Prélude</div>
           <p class="track-desc">全套六首组曲中最具史诗感与戏剧张力的序曲！它采用法国宫廷序曲结构：前半段庄严深沉、如夜幕降临时的宏大思考；后半段突然转入轻快而精密的赋格（多声部追逐），一把大提琴竟拉出了宛如合唱团交织的层次感，极其耐听。</p>
         </div>
-        <div class="track-card">
+        <div class="track-card" id="track-08">
           <div class="track-head">
             <span class="track-num" style="color:#5d432c">08</span>
             <span class="track-cn">第五组曲 · 阿勒曼德舞曲</span>
@@ -335,7 +447,7 @@
           <div class="track-en">Suite No.5: II. Allemande</div>
           <p class="track-desc">沉静内省的深夜独白，附点节奏赋予它一种高贵而克制的仪式感。听这首时很像在夜深人静的书房里，泡一壶热茶、听着窗外细雨，内心反而格外笃定安宁。</p>
         </div>
-        <div class="track-card">
+        <div class="track-card" id="track-09">
           <div class="track-head">
             <span class="track-num" style="color:#5d432c">09</span>
             <span class="track-cn">第五组曲 · 库朗特舞曲</span>
@@ -344,7 +456,7 @@
           <div class="track-en">Suite No.5: III. Courante</div>
           <p class="track-desc">短小精悍的法国风格舞曲，节奏略带稳健的顿挫感，干练而不失优雅，短短两分钟便承上启下，把情绪平稳引入全套最神奇的下一乐章。</p>
         </div>
-        <div class="track-card">
+        <div class="track-card" id="track-10">
           <div class="track-head">
             <span class="track-num" style="color:#5d432c">10</span>
             <span class="track-cn">第五组曲 · 萨拉班德舞曲</span>
@@ -353,7 +465,7 @@
           <div class="track-en">Suite No.5: IV. Sarabande</div>
           <p class="track-desc">整套《巴赫大提琴组曲》最著名的“极简奇迹”！全曲竟然一个和弦都没有，从头到尾只有孤零零的单音线条，却像水墨画里的留白，勾勒出难以言喻的宁静与安详。马友友曾说，每次拉这一段都觉得时间静止了，是晚间最能安抚心神的 3 分钟。</p>
         </div>
-        <div class="track-card">
+        <div class="track-card" id="track-11">
           <div class="track-head">
             <span class="track-num" style="color:#5d432c">11</span>
             <span class="track-cn">第五组曲 · 加沃特舞曲 I &amp; II</span>
@@ -362,7 +474,7 @@
           <div class="track-en">Suite No.5: V. Gavottes I &amp; II</div>
           <p class="track-desc">加沃特是优雅的法国古典双拍子舞曲。第一段端庄大气，从沉静中慢慢透出暖意；第二段转为轻柔连绵的三连音，像微风吹散夜雾，为沉思的第五组曲带来一抹温柔亮色。</p>
         </div>
-        <div class="track-card">
+        <div class="track-card" id="track-12">
           <div class="track-head">
             <span class="track-num" style="color:#5d432c">12</span>
             <span class="track-cn">第五组曲 · 吉格舞曲</span>
@@ -371,7 +483,7 @@
           <div class="track-en">Suite No.5: VI. Gigue</div>
           <p class="track-desc">不同寻常的一首吉格舞曲——它并不喧闹，而是用轻盈摇曳的三拍子缓缓摆动，像一叶在月光水面上轻轻漂荡的小船，安静从容地走出黑夜。</p>
         </div><div class="group-banner" style="--accent-c:#5d432c">第六组曲 · D 大调（BWV 1012）｜破晓晨光，光明喜悦</div>
-        <div class="track-card">
+        <div class="track-card" id="track-13">
           <div class="track-head">
             <span class="track-num" style="color:#5d432c">13</span>
             <span class="track-cn">第六组曲 · 前奏曲</span>
@@ -380,7 +492,7 @@
           <div class="track-en">Suite No.6 in D Major, BWV 1012: I. Prélude</div>
           <p class="track-desc">听完第五组曲的幽暗深夜，第六组曲第一个明亮的 D 大调音符响起时，就像清晨太阳跃出地平线！巴赫原为音域更高的五弦琴谱写此曲，马友友在高把位拉出清亮欢腾的回声效果，仿佛山谷间喜悦的呼应，瞬间让满屋生辉。</p>
         </div>
-        <div class="track-card">
+        <div class="track-card" id="track-14">
           <div class="track-head">
             <span class="track-num" style="color:#5d432c">14</span>
             <span class="track-cn">第六组曲 · 阿勒曼德舞曲</span>
@@ -389,7 +501,7 @@
           <div class="track-en">Suite No.6: II. Allemande</div>
           <p class="track-desc">整套组曲中最华丽、最深情舒展的慢速抒情乐章！速度极缓，巴赫用繁复柔美的装饰音织出一片金色晚霞般的音响。6 分半钟毫无冗长感，听着宛如沐浴在温暖的阳光里，治愈感极强。</p>
         </div>
-        <div class="track-card">
+        <div class="track-card" id="track-15">
           <div class="track-head">
             <span class="track-num" style="color:#5d432c">15</span>
             <span class="track-cn">第六组曲 · 库朗特舞曲</span>
@@ -398,7 +510,7 @@
           <div class="track-en">Suite No.6: III. Courante</div>
           <p class="track-desc">欢腾轻快的奔跑舞曲，洋溢着充沛的生命力与喜悦感。琴声灵巧地在高低音域之间大跨度飞跃，听着格外敞亮痛快。</p>
         </div>
-        <div class="track-card">
+        <div class="track-card" id="track-16">
           <div class="track-head">
             <span class="track-num" style="color:#5d432c">16</span>
             <span class="track-cn">第六组曲 · 萨拉班德舞曲</span>
@@ -407,7 +519,7 @@
           <div class="track-en">Suite No.6: IV. Sarabande</div>
           <p class="track-desc">如赞美诗般圣洁安宁的慢板。饱满温暖的和弦缓缓托起高音区的歌唱旋律，充满感恩与祥和的气息，像对美好生活最深情的致敬。</p>
         </div>
-        <div class="track-card">
+        <div class="track-card" id="track-17">
           <div class="track-head">
             <span class="track-num" style="color:#5d432c">17</span>
             <span class="track-cn">第六组曲 · 加沃特舞曲 I &amp; II</span>
@@ -416,7 +528,7 @@
           <div class="track-en">Suite No.6: V. Gavottes I &amp; II</div>
           <p class="track-desc">第六组曲中最朗朗上口、最受大众喜爱的经典旋律！第一段欢快明朗、带着温暖的微笑；第二段则模仿田园风笛的低音嗡鸣，洋溢着纯朴快乐的乡村气息，让人听着忍不住嘴角上扬。</p>
         </div>
-        <div class="track-card">
+        <div class="track-card" id="track-18">
           <div class="track-head">
             <span class="track-num" style="color:#5d432c">18</span>
             <span class="track-cn">第六组曲 · 吉格舞曲</span>
