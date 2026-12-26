@@ -9,8 +9,8 @@
     --bg: #faf8f5;
     --card: #ffffff;
     --text: #1f1f1f;
-    --sub: #5c5c60;
-    --muted: #8a8a8e;
+    --sub: #4d4d52;
+    --muted: #828287;
     --border: rgba(0, 0, 0, 0.08);
     --base-size: 17px;
   }
@@ -23,13 +23,13 @@
     color: var(--text);
     font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
     font-size: var(--base-size);
-    line-height: 1.65;
+    line-height: 1.7;
     -webkit-font-smoothing: antialiased;
-    padding-bottom: 48px;
+    padding-bottom: 52px;
   }
   .topbar {
     position: sticky; top: 0; z-index: 20;
-    background: rgba(250, 248, 245, 0.92);
+    background: rgba(250, 248, 245, 0.94);
     backdrop-filter: blur(14px);
     -webkit-backdrop-filter: blur(14px);
     border-bottom: 1px solid var(--border);
@@ -51,7 +51,7 @@
     background: #fff; color: var(--text); font-weight: 700;
     box-shadow: 0 1px 4px rgba(0,0,0,0.1);
   }
-  .container { max-width: 680px; margin: 0 auto; padding: 18px 16px; }
+  .container { max-width: 700px; margin: 0 auto; padding: 18px 16px; }
   .hero {
     border-radius: 20px; padding: 22px 20px; color: #fff;
     box-shadow: 0 10px 28px rgba(0,0,0,0.12);
@@ -72,22 +72,47 @@
   }
   .intro-card {
     background: var(--card); border: 1px solid var(--border);
-    border-radius: 16px; padding: 16px 18px; margin-bottom: 20px;
+    border-radius: 18px; padding: 18px 20px; margin-bottom: 18px;
     box-shadow: 0 2px 10px rgba(0,0,0,0.03);
   }
-  .intro-label {
-    font-size: 13px; font-weight: 700; color: var(--muted);
-    letter-spacing: 0.06em; margin-bottom: 6px;
+  .intro-block + .intro-block {
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px dashed rgba(0,0,0,0.09);
   }
-  .intro-text { margin: 0; color: var(--text); }
+  .intro-label {
+    font-size: 0.82em; font-weight: 700; color: var(--accent-c, #7b4b2a);
+    letter-spacing: 0.04em; margin-bottom: 5px;
+  }
+  .intro-text { margin: 0; color: var(--text); font-size: 0.95em; line-height: 1.75; }
+  .note-card {
+    background: #f6efe6; border: 1px solid rgba(123, 75, 42, 0.16);
+    border-radius: 16px; padding: 15px 18px; margin-bottom: 20px;
+  }
+  .note-title {
+    font-size: 0.86em; font-weight: 700; color: #7b4b2a; margin-bottom: 6px;
+  }
+  .note-text {
+    margin: 0; font-size: 0.9em; color: #4a3a2c; line-height: 1.7;
+  }
   .sec-title {
-    font-size: 1.05em; font-weight: 700; margin: 0 0 12px 4px;
+    font-size: 1.08em; font-weight: 700; margin: 4px 0 12px 4px;
     display: flex; align-items: center; justify-content: space-between;
   }
   .sec-hint { font-size: 13px; font-weight: 400; color: var(--muted); }
+  .group-banner {
+    margin: 20px 0 10px;
+    padding: 8px 14px;
+    border-radius: 12px;
+    background: rgba(0,0,0,0.045);
+    border-left: 4px solid var(--accent-c, #7b4b2a);
+    font-size: 0.88em;
+    font-weight: 700;
+    color: var(--text);
+  }
   .track-card {
     background: var(--card); border: 1px solid var(--border);
-    border-radius: 16px; padding: 14px 16px; margin-bottom: 12px;
+    border-radius: 16px; padding: 16px 18px; margin-bottom: 13px;
     box-shadow: 0 2px 8px rgba(0,0,0,0.025);
   }
   .track-head {
@@ -97,15 +122,15 @@
     font-size: 1.05em; font-weight: 800; font-variant-numeric: tabular-nums;
     min-width: 28px; flex-shrink: 0;
   }
-  .track-cn { font-weight: 700; font-size: 1.05em; flex: 1; line-height: 1.35; }
+  .track-cn { font-weight: 700; font-size: 1.05em; flex: 1; line-height: 1.38; }
   .track-dur {
     font-size: 0.78em; color: var(--muted); font-variant-numeric: tabular-nums; flex-shrink: 0;
   }
   .track-en {
-    font-size: 0.76em; color: var(--muted); margin: 3px 0 8px 38px; line-height: 1.35;
+    font-size: 0.75em; color: var(--muted); margin: 3px 0 9px 38px; line-height: 1.4;
   }
   .track-desc {
-    margin: 0 0 0 38px; color: var(--sub); font-size: 0.92em; line-height: 1.6;
+    margin: 0 0 0 38px; color: var(--sub); font-size: 0.93em; line-height: 1.72;
   }
   .footer-nav {
     margin-top: 28px; text-align: center; font-size: 14px; color: var(--muted);
@@ -115,7 +140,6 @@
     background: #fff; border: 1px solid var(--border); border-radius: 99px;
     color: var(--text); text-decoration: none; font-weight: 600;
   }
-  /* Index grid */
   .idx-card {
     display: block; text-decoration: none; color: inherit;
     background: var(--card); border: 1px solid var(--border);
@@ -147,12 +171,22 @@
     <div class="hero-meta">Time-Life 时代生活原版母带合集<br/>22 首 · 65 分钟 · 70 年代电台经典</div>
     <div class="tags"><span class="tag">70年代复古</span><span class="tag">怀旧英文金曲</span><span class="tag">白天轻快</span></div>
   </div>
-  <div class="intro-card">
-    <div class="intro-label">专辑导读</div>
-    <p class="intro-text">美国权威怀旧厂牌 Time-Life（时代生活）1993 年出品的 70 年代电台金曲原版合集，母带温暖自然、不吵耳朵。收录了 22 首 70 年代红遍欧美收音机的经典流行与乡村民谣，轻松明快，特别适合白天做家务或客厅晒太阳时当背景音乐。</p>
+  <div class="intro-card" style="--accent-c:#c97b1e">
+    <div class="intro-block">
+      <div class="intro-label">唱片背景与故事</div>
+      <p class="intro-text">由美国最负盛名的怀旧唱片厂牌 Time-Life（时代生活）在 1993 年权威出品的《70 年代之声》经典系列之一！标题里的“AM Pop Classics”指的是 1970 年代欧美汽车收音机调幅（AM）电台里循环热播、家喻户晓的大众流行金曲。当年无数家庭开着车在公路上晒着太阳，收音机里飘出来的就是这些温暖明快的歌声。</p>
+    </div>
+    <div class="intro-block">
+      <div class="intro-label">这张盘的听感亮点</div>
+      <p class="intro-text">Time-Life 的合集在发烧友圈里一向以“全部采用原版母带、后期调音温润自然、绝不刺耳爆音”著称。本张收录的 22 首作品风格极其多元，涵盖乡村民谣、阳光流行、复古放克与趣味纯音乐，其中既有可口可乐传奇广告曲、昆汀电影配乐，也有《狮子王》里人人会唱的经典童趣神曲。</p>
+    </div>
+    <div class="intro-block">
+      <div class="intro-label">居家聆听小贴士</div>
+      <p class="intro-text">全碟节奏轻松明快，充满 70 年代无忧无虑的黄金怀旧氛围，特别适合白天做家务、客厅晒太阳或家人聚会时当背景音乐。重点推荐先听第 2、3、7、8、20 首，几乎首首都有惊喜！</p>
+    </div>
   </div>
   <div class="sec-title">
-    <span>曲目与讲解</span>
+    <span>曲目详解</span>
     <span class="sec-hint">曲号与 CD 机屏幕一致</span>
   </div>
   
@@ -163,7 +197,7 @@
             <span class="track-dur">02:37</span>
           </div>
           <div class="track-en">Gallery - Nice To Be With You</div>
-          <p class="track-desc">轻快温暖的 70 年代民谣流行，副歌朗朗上口。</p>
+          <p class="track-desc">1972 年美国公告牌前五名金曲。温暖清脆的木吉他伴奏搭配真挚轻快的男声，唱的是与心爱之人相伴的简单幸福，曲风亲切爽朗，瞬间把人拉回阳光明媚的 70 年代清晨。</p>
         </div>
         <div class="track-card">
           <div class="track-head">
@@ -172,7 +206,7 @@
             <span class="track-dur">02:21</span>
           </div>
           <div class="track-en">The New Seekers - I&#x27;d Like To Teach The World To Sing</div>
-          <p class="track-desc">风靡全球的可口可乐经典广告歌原曲！充满爱与和平的欢快大合唱。</p>
+          <p class="track-desc">1971 年风靡全球的“可口可乐山顶大合唱”传奇广告歌完整原版！当年一群来自世界各地的年轻人站在山坡上手举可乐高歌和平与友谊，温暖明朗的大合唱让这首歌成为跨时代的快乐符号。</p>
         </div>
         <div class="track-card">
           <div class="track-head">
@@ -181,7 +215,7 @@
             <span class="track-dur">02:50</span>
           </div>
           <div class="track-en">Lobo - Me And You And A Dog Named Boo</div>
-          <p class="track-desc">极其著名的美国乡村民谣，讲述带着小狗驾车漫游的惬意生活，非常经典！</p>
+          <p class="track-desc">1971 年红遍全球的美国乡村民谣经典，也是无数中国乐迷最早爱上的怀旧英文老歌之一！歌手用娓娓道来的温柔嗓音，讲述一对恋人和一只叫“布”的小狗开着老爷车四处旅行的自由惬意，听着心里暖洋洋的。</p>
         </div>
         <div class="track-card">
           <div class="track-head">
@@ -190,7 +224,7 @@
             <span class="track-dur">03:13</span>
           </div>
           <div class="track-en">Michael Martin Murphey - Wildfire</div>
-          <p class="track-desc">优美的钢琴前奏搭配西部民谣叙事，70 年代电台长青金曲。</p>
+          <p class="track-desc">1975 年电台长青名曲。开头是一段宛如古典小品般优美飘逸的钢琴前奏，随后转为温柔苍茫的西部乡村民谣，讲述一个关于白马“野火”与草原风雪的动人传说，画面感极强。</p>
         </div>
         <div class="track-card">
           <div class="track-head">
@@ -199,7 +233,7 @@
             <span class="track-dur">02:47</span>
           </div>
           <div class="track-en">The Fortunes - Here Comes That Rainy Day Feeling Again</div>
-          <p class="track-desc">轻松怀旧的英伦流行，旋律顺耳。</p>
+          <p class="track-desc">1971 年英伦阳光流行代表作。虽然歌名写着“雨天”，曲调却一点都不低落，反而有着饱满圆润的多声部和声与轻盈跃动的节奏，像雨后放晴时的一杯温热红茶，非常顺耳耐听。</p>
         </div>
         <div class="track-card">
           <div class="track-head">
@@ -208,7 +242,7 @@
             <span class="track-dur">02:46</span>
           </div>
           <div class="track-en">Climax - Precious And Few</div>
-          <p class="track-desc">温柔动听的 70 年代慢板情歌，和声很美。</p>
+          <p class="track-desc">1972 年轰动全美的慢板情歌冠军亚军曲。温柔细腻的弦乐托起深情舒缓的嗓音，唱着“我们能共同度过的时光如此珍贵而稀少”，典雅克制，非常适合午后静静聆听。</p>
         </div>
         <div class="track-card">
           <div class="track-head">
@@ -217,7 +251,7 @@
             <span class="track-dur">03:16</span>
           </div>
           <div class="track-en">George Baker Selection - Little Green Bag</div>
-          <p class="track-desc">昆汀电影《落水狗》经典开场曲，复古贝斯线帅气十足。</p>
+          <p class="track-desc">荷兰乐队 1970 年的国际成名作，二十多年后因导演昆汀·塔伦蒂诺将它用作电影《落水狗》西装慢镜头开场曲而再度封神！复古弹跳的贝斯线与摇摆钢琴帅气十足，一听就觉得酷极了。</p>
         </div>
         <div class="track-card">
           <div class="track-head">
@@ -226,7 +260,7 @@
             <span class="track-dur">02:32</span>
           </div>
           <div class="track-en">Hot Butter - Popcorn</div>
-          <p class="track-desc">俏皮可爱的复古电子纯音乐，叮叮咚咚像爆米花跳动，宝宝听着会笑！</p>
+          <p class="track-desc">1972 年风靡全球的早期电子合成器纯音乐神曲！叮叮咚咚、清脆跳跃的音色活灵活现地模仿着锅里一颗颗蹦跳炸开的爆米花，俏皮可爱到犯规，小宝宝听着准会咯咯笑！</p>
         </div>
         <div class="track-card">
           <div class="track-head">
@@ -235,7 +269,7 @@
             <span class="track-dur">02:51</span>
           </div>
           <div class="track-en">The Blackbyrds - Walking In Rhythm</div>
-          <p class="track-desc">丝滑轻快的爵士放克律动，很有复古格调。</p>
+          <p class="track-desc">1975 年获得格莱美提名的爵士放克金曲。由爵士小号大师唐纳德·伯德指导的乐队演绎，铜管明亮、长笛丝滑、节奏松弛迷人，自带一种 70 年代都市漫步的复古摩登格调。</p>
         </div>
         <div class="track-card">
           <div class="track-head">
@@ -244,7 +278,7 @@
             <span class="track-dur">02:51</span>
           </div>
           <div class="track-en">The Brotherhood Of Man - United We Stand</div>
-          <p class="track-desc">温暖大气的男女对唱励志金曲。</p>
+          <p class="track-desc">1970 年广为传唱的励志对唱金曲。男女声交替倾诉“只要我们并肩携手，就没有跨不过的坎”，随后推向温暖大气的大合唱，旋律朗朗上口，充满鼓舞人心的正能量。</p>
         </div>
         <div class="track-card">
           <div class="track-head">
@@ -253,7 +287,7 @@
             <span class="track-dur">04:07</span>
           </div>
           <div class="track-en">Skylark - Wildflower</div>
-          <p class="track-desc">深情婉转的灵魂抒情经典，曾被无数歌手翻唱。</p>
+          <p class="track-desc">1973 年加拿大乐队留下的灵魂乐抒情经典，曾被无数黑人歌手与华语音乐人致敬翻唱。乐器编配温柔饱满，主唱把对女性温柔而坚韧的赞美唱得深情婉转、极具感染力。</p>
         </div>
         <div class="track-card">
           <div class="track-head">
@@ -262,7 +296,7 @@
             <span class="track-dur">03:32</span>
           </div>
           <div class="track-en">Reunion - Life Is A Rock (But The Radio Rolled Me)</div>
-          <p class="track-desc">语速飞快、致敬无数传奇歌手的趣味电台神曲。</p>
+          <p class="track-desc">1974 年极富创意的趣味电台神曲！主唱用连珠炮般飞快的节奏，一口气把五六十年代近百位摇滚巨星、乐队和歌名全串进了歌词里，热热闹闹，堪称一部 3 分钟的摇滚有声百科。</p>
         </div>
         <div class="track-card">
           <div class="track-head">
@@ -271,7 +305,7 @@
             <span class="track-dur">02:47</span>
           </div>
           <div class="track-en">Edison Lighthouse - Love Grows (Where My Rosemary Goes)</div>
-          <p class="track-desc">阳光甜美的 70 年代泡泡糖流行冠军曲，一听就开心。</p>
+          <p class="track-desc">1970 年连续五周霸占英国榜冠军的“泡泡糖流行”代表作！轻快的弦乐和阳光甜美的副歌像冒泡的橘子汽水，唱着“只要罗斯玛丽走过的地方，爱就会生根发芽”，一听就让人心情大好。</p>
         </div>
         <div class="track-card">
           <div class="track-head">
@@ -280,7 +314,7 @@
             <span class="track-dur">02:56</span>
           </div>
           <div class="track-en">Bobby Bloom - Montego Bay</div>
-          <p class="track-desc">带着加勒比海岛阳光和雷鬼微风的欢快歌曲。</p>
+          <p class="track-desc">1970 年充满牙买加海岛风情的阳光金曲。歌名是加勒比海著名的度假胜地蒙特哥湾，轻快摇曳的雷鬼节拍与欢呼合唱，仿佛把沙滩、椰风和海浪一下子搬进了客厅。</p>
         </div>
         <div class="track-card">
           <div class="track-head">
@@ -289,7 +323,7 @@
             <span class="track-dur">03:20</span>
           </div>
           <div class="track-en">Sugarloaf - Don&#x27;t Call Us, We&#x27;ll Call You</div>
-          <p class="track-desc">俏皮幽默的 70 年代流行摇滚，开头还藏着电话按键声。</p>
+          <p class="track-desc">1975 年俏皮幽默的流行摇滚热曲。乐队曾被大唱片公司用一句敷衍的“别打给我们，我们会打给你的”拒之门外，于是索性把这句话写成爆红单曲狠狠调侃了一把！留意开头和结尾还藏着逼真的拨号电话音效。</p>
         </div>
         <div class="track-card">
           <div class="track-head">
@@ -298,7 +332,7 @@
             <span class="track-dur">03:21</span>
           </div>
           <div class="track-en">The Jimmy Castor Bunch - Troglodyte (Cave Man)</div>
-          <p class="track-desc">风趣热闹的 70 年代迪斯科放克舞曲。</p>
+          <p class="track-desc">1972 年脑洞大开的复古放克舞曲！前面有一段风趣的“史前穴居人讲故事”独白，随后萨克斯与鼓点欢快炸场，幽默热闹，是 70 年代派对上最能调动笑声的趣味名曲。</p>
         </div>
         <div class="track-card">
           <div class="track-head">
@@ -307,7 +341,7 @@
             <span class="track-dur">02:24</span>
           </div>
           <div class="track-en">The Glass Bottle - I Ain&#x27;t Got Time Anymore</div>
-          <p class="track-desc">轻盈流畅的电台流行小品。</p>
+          <p class="track-desc">1971 年清新明快的电台流行小品。旋律流畅爽朗，节奏干净利落，带着 70 年代初特有的明媚暖意，短短两分多钟听着格外轻松解压。</p>
         </div>
         <div class="track-card">
           <div class="track-head">
@@ -316,7 +350,7 @@
             <span class="track-dur">02:50</span>
           </div>
           <div class="track-en">Bullet - White Lies, Blue Eyes</div>
-          <p class="track-desc">复古怀旧的 70 年代摇滚情歌。</p>
+          <p class="track-desc">1971 年充满复古胶片质感的流行摇滚情歌。电吉他与风琴温暖交织，副歌旋律抓耳又带点淡淡的怀旧微酸，很有老电影插曲的味道。</p>
         </div>
         <div class="track-card">
           <div class="track-head">
@@ -325,7 +359,7 @@
             <span class="track-dur">02:44</span>
           </div>
           <div class="track-en">Redbone - The Witch Queen Of New Orleans</div>
-          <p class="track-desc">节奏鲜明、充满南方风情的印第安摇滚乐队名曲。</p>
+          <p class="track-desc">由美国首支走红主流乐坛的原住民摇滚乐队 Redbone 演唱，充满神秘迷人的路易斯安那南方沼泽摇滚风情。节奏鲜明干脆、律动独特，听着别有一番异域趣味。</p>
         </div>
         <div class="track-card">
           <div class="track-head">
@@ -334,7 +368,7 @@
             <span class="track-dur">02:30</span>
           </div>
           <div class="track-en">Robert John - The Lion Sleeps Tonight</div>
-          <p class="track-desc">《狮子王》里人人会唱的“阿威马威”经典金曲！欢快可爱，宝宝一定会喜欢。</p>
+          <p class="track-desc">全世界无论大人小孩都能脱口哼出“阿威马威（A-wimoweh）”的不朽金曲！原曲源自南非祖鲁族民谣，后来因迪士尼动画《狮子王》再度红遍全球。这个 1972 年版假声清亮、和声欢快，小宝宝听着肯定手舞足蹈！</p>
         </div>
         <div class="track-card">
           <div class="track-head">
@@ -343,7 +377,7 @@
             <span class="track-dur">03:01</span>
           </div>
           <div class="track-en">Robin McNamara - Lay A Little Lovin&#x27; On Me</div>
-          <p class="track-desc">热情明快的 70 年代经典流行歌。</p>
+          <p class="track-desc">1970 年热情爽朗的经典电台流行歌，出自百老汇音乐剧《毛发》演员之口。节奏明快大方、充满阳光活力，洋溢着 70 年代乐观友爱的时代精神。</p>
         </div>
         <div class="track-card">
           <div class="track-head">
@@ -352,7 +386,7 @@
             <span class="track-dur">03:19</span>
           </div>
           <div class="track-en">William DeVaughn - Be Thankful For What You Got</div>
-          <p class="track-desc">温柔惬意的灵魂乐经典，娓娓道来知足常乐的生活态度。</p>
+          <p class="track-desc">1974 年红遍全美的灵魂乐传奇压轴曲！电钢琴与柔和的打击乐营造出极其松弛惬意的氛围，歌手像老友一样温柔劝慰：“也许你没有豪车钻石，但依然要挺直腰板，珍惜眼前拥有的一切。”知足常乐、暖心收尾！</p>
         </div>
   <div class="footer-nav">
     <div>家里收藏 CD 导览 · 扫码即看</div>

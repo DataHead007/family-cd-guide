@@ -9,8 +9,8 @@
     --bg: #faf8f5;
     --card: #ffffff;
     --text: #1f1f1f;
-    --sub: #5c5c60;
-    --muted: #8a8a8e;
+    --sub: #4d4d52;
+    --muted: #828287;
     --border: rgba(0, 0, 0, 0.08);
     --base-size: 17px;
   }
@@ -23,13 +23,13 @@
     color: var(--text);
     font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
     font-size: var(--base-size);
-    line-height: 1.65;
+    line-height: 1.7;
     -webkit-font-smoothing: antialiased;
-    padding-bottom: 48px;
+    padding-bottom: 52px;
   }
   .topbar {
     position: sticky; top: 0; z-index: 20;
-    background: rgba(250, 248, 245, 0.92);
+    background: rgba(250, 248, 245, 0.94);
     backdrop-filter: blur(14px);
     -webkit-backdrop-filter: blur(14px);
     border-bottom: 1px solid var(--border);
@@ -51,7 +51,7 @@
     background: #fff; color: var(--text); font-weight: 700;
     box-shadow: 0 1px 4px rgba(0,0,0,0.1);
   }
-  .container { max-width: 680px; margin: 0 auto; padding: 18px 16px; }
+  .container { max-width: 700px; margin: 0 auto; padding: 18px 16px; }
   .hero {
     border-radius: 20px; padding: 22px 20px; color: #fff;
     box-shadow: 0 10px 28px rgba(0,0,0,0.12);
@@ -72,22 +72,47 @@
   }
   .intro-card {
     background: var(--card); border: 1px solid var(--border);
-    border-radius: 16px; padding: 16px 18px; margin-bottom: 20px;
+    border-radius: 18px; padding: 18px 20px; margin-bottom: 18px;
     box-shadow: 0 2px 10px rgba(0,0,0,0.03);
   }
-  .intro-label {
-    font-size: 13px; font-weight: 700; color: var(--muted);
-    letter-spacing: 0.06em; margin-bottom: 6px;
+  .intro-block + .intro-block {
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px dashed rgba(0,0,0,0.09);
   }
-  .intro-text { margin: 0; color: var(--text); }
+  .intro-label {
+    font-size: 0.82em; font-weight: 700; color: var(--accent-c, #7b4b2a);
+    letter-spacing: 0.04em; margin-bottom: 5px;
+  }
+  .intro-text { margin: 0; color: var(--text); font-size: 0.95em; line-height: 1.75; }
+  .note-card {
+    background: #f6efe6; border: 1px solid rgba(123, 75, 42, 0.16);
+    border-radius: 16px; padding: 15px 18px; margin-bottom: 20px;
+  }
+  .note-title {
+    font-size: 0.86em; font-weight: 700; color: #7b4b2a; margin-bottom: 6px;
+  }
+  .note-text {
+    margin: 0; font-size: 0.9em; color: #4a3a2c; line-height: 1.7;
+  }
   .sec-title {
-    font-size: 1.05em; font-weight: 700; margin: 0 0 12px 4px;
+    font-size: 1.08em; font-weight: 700; margin: 4px 0 12px 4px;
     display: flex; align-items: center; justify-content: space-between;
   }
   .sec-hint { font-size: 13px; font-weight: 400; color: var(--muted); }
+  .group-banner {
+    margin: 20px 0 10px;
+    padding: 8px 14px;
+    border-radius: 12px;
+    background: rgba(0,0,0,0.045);
+    border-left: 4px solid var(--accent-c, #7b4b2a);
+    font-size: 0.88em;
+    font-weight: 700;
+    color: var(--text);
+  }
   .track-card {
     background: var(--card); border: 1px solid var(--border);
-    border-radius: 16px; padding: 14px 16px; margin-bottom: 12px;
+    border-radius: 16px; padding: 16px 18px; margin-bottom: 13px;
     box-shadow: 0 2px 8px rgba(0,0,0,0.025);
   }
   .track-head {
@@ -97,15 +122,15 @@
     font-size: 1.05em; font-weight: 800; font-variant-numeric: tabular-nums;
     min-width: 28px; flex-shrink: 0;
   }
-  .track-cn { font-weight: 700; font-size: 1.05em; flex: 1; line-height: 1.35; }
+  .track-cn { font-weight: 700; font-size: 1.05em; flex: 1; line-height: 1.38; }
   .track-dur {
     font-size: 0.78em; color: var(--muted); font-variant-numeric: tabular-nums; flex-shrink: 0;
   }
   .track-en {
-    font-size: 0.76em; color: var(--muted); margin: 3px 0 8px 38px; line-height: 1.35;
+    font-size: 0.75em; color: var(--muted); margin: 3px 0 9px 38px; line-height: 1.4;
   }
   .track-desc {
-    margin: 0 0 0 38px; color: var(--sub); font-size: 0.92em; line-height: 1.6;
+    margin: 0 0 0 38px; color: var(--sub); font-size: 0.93em; line-height: 1.72;
   }
   .footer-nav {
     margin-top: 28px; text-align: center; font-size: 14px; color: var(--muted);
@@ -115,7 +140,6 @@
     background: #fff; border: 1px solid var(--border); border-radius: 99px;
     color: var(--text); text-decoration: none; font-weight: 600;
   }
-  /* Index grid */
   .idx-card {
     display: block; text-decoration: none; color: inherit;
     background: var(--card); border: 1px solid var(--border);
@@ -140,9 +164,9 @@
   </div>
 </div>
 <div class="container">
-  <div class="intro-card" style="margin-bottom:18px;">
+  <div class="intro-card" style="margin-bottom:18px; --accent-c:#8c3b2b;">
     <div class="intro-label">使用说明</div>
-    <p class="intro-text">点击下方任意一张 CD，即可查看专辑介绍和每一首曲目的中文讲解；曲目编号与客厅 CD 机屏幕显示完全一致。右上角可随时切换大字号。</p>
+    <p class="intro-text">点击下方任意一张 CD，即可查看详细的唱片背景故事、聆听小贴士以及每一首曲目的中文赏析；曲目编号与客厅 CD 机屏幕显示完全一致。右上角可随时切换大字号。</p>
   </div>
   
         <a class="idx-card" href="./cd1.html" style="--accent-c:#c85a32">

@@ -9,8 +9,8 @@
     --bg: #faf8f5;
     --card: #ffffff;
     --text: #1f1f1f;
-    --sub: #5c5c60;
-    --muted: #8a8a8e;
+    --sub: #4d4d52;
+    --muted: #828287;
     --border: rgba(0, 0, 0, 0.08);
     --base-size: 17px;
   }
@@ -23,13 +23,13 @@
     color: var(--text);
     font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
     font-size: var(--base-size);
-    line-height: 1.65;
+    line-height: 1.7;
     -webkit-font-smoothing: antialiased;
-    padding-bottom: 48px;
+    padding-bottom: 52px;
   }
   .topbar {
     position: sticky; top: 0; z-index: 20;
-    background: rgba(250, 248, 245, 0.92);
+    background: rgba(250, 248, 245, 0.94);
     backdrop-filter: blur(14px);
     -webkit-backdrop-filter: blur(14px);
     border-bottom: 1px solid var(--border);
@@ -51,7 +51,7 @@
     background: #fff; color: var(--text); font-weight: 700;
     box-shadow: 0 1px 4px rgba(0,0,0,0.1);
   }
-  .container { max-width: 680px; margin: 0 auto; padding: 18px 16px; }
+  .container { max-width: 700px; margin: 0 auto; padding: 18px 16px; }
   .hero {
     border-radius: 20px; padding: 22px 20px; color: #fff;
     box-shadow: 0 10px 28px rgba(0,0,0,0.12);
@@ -72,22 +72,47 @@
   }
   .intro-card {
     background: var(--card); border: 1px solid var(--border);
-    border-radius: 16px; padding: 16px 18px; margin-bottom: 20px;
+    border-radius: 18px; padding: 18px 20px; margin-bottom: 18px;
     box-shadow: 0 2px 10px rgba(0,0,0,0.03);
   }
-  .intro-label {
-    font-size: 13px; font-weight: 700; color: var(--muted);
-    letter-spacing: 0.06em; margin-bottom: 6px;
+  .intro-block + .intro-block {
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px dashed rgba(0,0,0,0.09);
   }
-  .intro-text { margin: 0; color: var(--text); }
+  .intro-label {
+    font-size: 0.82em; font-weight: 700; color: var(--accent-c, #7b4b2a);
+    letter-spacing: 0.04em; margin-bottom: 5px;
+  }
+  .intro-text { margin: 0; color: var(--text); font-size: 0.95em; line-height: 1.75; }
+  .note-card {
+    background: #f6efe6; border: 1px solid rgba(123, 75, 42, 0.16);
+    border-radius: 16px; padding: 15px 18px; margin-bottom: 20px;
+  }
+  .note-title {
+    font-size: 0.86em; font-weight: 700; color: #7b4b2a; margin-bottom: 6px;
+  }
+  .note-text {
+    margin: 0; font-size: 0.9em; color: #4a3a2c; line-height: 1.7;
+  }
   .sec-title {
-    font-size: 1.05em; font-weight: 700; margin: 0 0 12px 4px;
+    font-size: 1.08em; font-weight: 700; margin: 4px 0 12px 4px;
     display: flex; align-items: center; justify-content: space-between;
   }
   .sec-hint { font-size: 13px; font-weight: 400; color: var(--muted); }
+  .group-banner {
+    margin: 20px 0 10px;
+    padding: 8px 14px;
+    border-radius: 12px;
+    background: rgba(0,0,0,0.045);
+    border-left: 4px solid var(--accent-c, #7b4b2a);
+    font-size: 0.88em;
+    font-weight: 700;
+    color: var(--text);
+  }
   .track-card {
     background: var(--card); border: 1px solid var(--border);
-    border-radius: 16px; padding: 14px 16px; margin-bottom: 12px;
+    border-radius: 16px; padding: 16px 18px; margin-bottom: 13px;
     box-shadow: 0 2px 8px rgba(0,0,0,0.025);
   }
   .track-head {
@@ -97,15 +122,15 @@
     font-size: 1.05em; font-weight: 800; font-variant-numeric: tabular-nums;
     min-width: 28px; flex-shrink: 0;
   }
-  .track-cn { font-weight: 700; font-size: 1.05em; flex: 1; line-height: 1.35; }
+  .track-cn { font-weight: 700; font-size: 1.05em; flex: 1; line-height: 1.38; }
   .track-dur {
     font-size: 0.78em; color: var(--muted); font-variant-numeric: tabular-nums; flex-shrink: 0;
   }
   .track-en {
-    font-size: 0.76em; color: var(--muted); margin: 3px 0 8px 38px; line-height: 1.35;
+    font-size: 0.75em; color: var(--muted); margin: 3px 0 9px 38px; line-height: 1.4;
   }
   .track-desc {
-    margin: 0 0 0 38px; color: var(--sub); font-size: 0.92em; line-height: 1.6;
+    margin: 0 0 0 38px; color: var(--sub); font-size: 0.93em; line-height: 1.72;
   }
   .footer-nav {
     margin-top: 28px; text-align: center; font-size: 14px; color: var(--muted);
@@ -115,7 +140,6 @@
     background: #fff; border: 1px solid var(--border); border-radius: 99px;
     color: var(--text); text-decoration: none; font-weight: 600;
   }
-  /* Index grid */
   .idx-card {
     display: block; text-decoration: none; color: inherit;
     background: var(--card); border: 1px solid var(--border);
@@ -147,23 +171,37 @@
     <div class="hero-meta">马友友（大提琴独奏）<br/>18 首 · 77 分钟 · 第 4、5、6 组曲 · 2018 新版</div>
     <div class="tags"><span class="tag">晚间静心</span><span class="tag">深度治愈</span><span class="tag">纯大提琴</span></div>
   </div>
-  <div class="intro-card">
-    <div class="intro-label">专辑导读</div>
-    <p class="intro-text">下集收录巴赫《无伴奏大提琴组曲》最宏大、最深邃的第 4、5、6 组曲，整张满满 77 分钟。相比上集的轻快，下集情感更加宽广温暖：第 4 组曲典雅大气，第 5 组曲沉静如夜，第 6 组曲则如破晓晨光般光明喜悦，非常适合晚间放松或安抚入睡。</p>
+  <div class="intro-card" style="--accent-c:#5d432c">
+    <div class="intro-block">
+      <div class="intro-label">唱片背景与故事</div>
+      <p class="intro-text">如果说上集（第 1–3 组曲）是亲切明朗的古典入门，那么下集（第 4–6 组曲）则是巴赫艺术想象力全面爆发的巅峰篇章，整张满满 77 分钟。巴赫在这三首组曲里不断突破大提琴的物理极限：第 4 组曲用罕见的降 E 大调营造出管风琴般的宏阔感；第 5 组曲特意把最高一根琴弦调低一音，制造出幽暗静谧的深夜意境；第 6 组曲更是原本为“五弦大提琴”而写，高音明朗如清晨阳光穿透云层。</p>
+    </div>
+    <div class="intro-block">
+      <div class="intro-label">这张盘的听感亮点</div>
+      <p class="intro-text">62 岁的马友友在这三首高难度组曲里完全化繁为简。你会特别留意到第 10 首（第五组曲萨拉班德）——全曲没有一个和弦，却被无数乐迷奉为人类音乐史上最纯净宁静的 3 分钟；而最后的第六组曲则如拨云见日，越听越温暖明亮。</p>
+    </div>
+    <div class="intro-block">
+      <div class="intro-label">居家聆听小贴士</div>
+      <p class="intro-text">相比上集，下集的情感格局更宽广沉静，非常适合傍晚降噪、晚间阅读，或者在宝宝准备入睡时把音量调轻当背景声，让温厚的大提琴声陪伴全家进入安稳梦乡。</p>
+    </div>
+  </div>
+  <div class="note-card">
+    <div class="note-title">下集三首组曲的独特听点</div>
+    <p class="note-text">第四组曲（降 E 大调）：开阔典雅，分解和弦像海浪轻拍；第五组曲（c 小调）：深夜沉思，琴弦特意调低以获得更温暖幽静的音色，第 10 首是全套最著名的极简慢板；第六组曲（D 大调）：破晓晨光，音域最高、色彩最辉煌，充满喜悦与感恩。</p>
   </div>
   <div class="sec-title">
-    <span>曲目与讲解</span>
+    <span>曲目详解</span>
     <span class="sec-hint">曲号与 CD 机屏幕一致</span>
   </div>
-  
+  <div class="group-banner" style="--accent-c:#5d432c">第四组曲 · 降 E 大调（BWV 1010）｜开阔典雅，气度从容</div>
         <div class="track-card">
           <div class="track-head">
             <span class="track-num" style="color:#5d432c">01</span>
             <span class="track-cn">第四组曲 · 前奏曲</span>
             <span class="track-dur">04:53</span>
           </div>
-          <div class="track-en">Suite No.4 in E-flat Major: I. Prélude</div>
-          <p class="track-desc">开阔壮丽的降 E 大调，分解和弦像海浪般层层推进，很有画面感。</p>
+          <div class="track-en">Suite No.4 in E-flat Major, BWV 1010: I. Prélude</div>
+          <p class="track-desc">开阔大气的降 E 大调序幕。巴赫用规律起伏的分解和弦营造出如海浪层层推进的画面感，沉稳而富有力量；中段突然转为自由即兴般的抒情独白，像海面上掠过的一束阳光，最后再回归稳健的浪潮收尾，听着非常舒展。</p>
         </div>
         <div class="track-card">
           <div class="track-head">
@@ -172,7 +210,7 @@
             <span class="track-dur">04:24</span>
           </div>
           <div class="track-en">Suite No.4: II. Allemande</div>
-          <p class="track-desc">雍容优雅的舞曲，节奏不疾不徐，如丝般连绵。</p>
+          <p class="track-desc">雍容华贵的宫廷慢步舞曲。连绵不断的音符像丝绸般顺滑铺展，没有半点棱角。马友友在这里把节奏拉得极其宽松自在，仿佛傍晚漫步在宽阔的林荫道上，微风徐徐、心旷神怡。</p>
         </div>
         <div class="track-card">
           <div class="track-head">
@@ -181,7 +219,7 @@
             <span class="track-dur">03:52</span>
           </div>
           <div class="track-en">Suite No.4: III. Courante</div>
-          <p class="track-desc">轻盈流畅，充满阳光律动。</p>
+          <p class="track-desc">比上集更显流畅舒展的奔跑舞曲，三连音的波浪感贯穿始终。音色明亮润泽，在不知不觉间将音乐的呼吸拉长，既有向前推进的动感，又保持着温和优雅的风度。</p>
         </div>
         <div class="track-card">
           <div class="track-head">
@@ -190,7 +228,7 @@
             <span class="track-dur">04:08</span>
           </div>
           <div class="track-en">Suite No.4: IV. Sarabande</div>
-          <p class="track-desc">宁静高贵的慢乐章，每次停顿都留出舒服的呼吸感。</p>
+          <p class="track-desc">高贵而克制的慢乐章。留意巴赫在句中设置的轻柔叹息与留白，每一次弓弦停顿都像在给耳朵留出舒服的喘息空间。音色醇厚温暖，极适合静静闭目聆听。</p>
         </div>
         <div class="track-card">
           <div class="track-head">
@@ -199,7 +237,7 @@
             <span class="track-dur">04:57</span>
           </div>
           <div class="track-en">Suite No.4: V. Bourrées I &amp; II</div>
-          <p class="track-desc">欢快活泼的双布雷舞曲，轻松明朗。</p>
+          <p class="track-desc">欢快明朗的双布雷舞曲，是第四组曲里最轻松可爱的一段！第一段步伐轻快、充满阳光气息；第二段略带田园牧歌般的温柔抒情；最后再回到轻快的第一段，把前面慢板的深沉一扫而空。</p>
         </div>
         <div class="track-card">
           <div class="track-head">
@@ -208,16 +246,16 @@
             <span class="track-dur">03:03</span>
           </div>
           <div class="track-en">Suite No.4: VI. Gigue</div>
-          <p class="track-desc">灵动飞扬的收尾，轻快利落。</p>
-        </div>
+          <p class="track-desc">灵动飞扬的收尾舞曲，旋律在琴弦上轻快翻飞，如同风筝乘着晚风扶摇直上，干脆利落地为第四组曲收官。</p>
+        </div><div class="group-banner" style="--accent-c:#5d432c">第五组曲 · c 小调（BWV 1011）｜深邃如夜，极致静谧</div>
         <div class="track-card">
           <div class="track-head">
             <span class="track-num" style="color:#5d432c">07</span>
             <span class="track-cn">第五组曲 · 前奏曲</span>
             <span class="track-dur">06:38</span>
           </div>
-          <div class="track-en">Suite No.5 in C minor: I. Prélude</div>
-          <p class="track-desc">六首组曲中最具史诗感的深沉序曲，从庄严慢板过渡到流畅赋格，极其耐听。</p>
+          <div class="track-en">Suite No.5 in C minor, BWV 1011: I. Prélude</div>
+          <p class="track-desc">全套六首组曲中最具史诗感与戏剧张力的序曲！它采用法国宫廷序曲结构：前半段庄严深沉、如夜幕降临时的宏大思考；后半段突然转入轻快而精密的赋格（多声部追逐），一把大提琴竟拉出了宛如合唱团交织的层次感，极其耐听。</p>
         </div>
         <div class="track-card">
           <div class="track-head">
@@ -226,7 +264,7 @@
             <span class="track-dur">05:47</span>
           </div>
           <div class="track-en">Suite No.5: II. Allemande</div>
-          <p class="track-desc">沉静内省，仿佛深夜灯下静坐品茶。</p>
+          <p class="track-desc">沉静内省的深夜独白，附点节奏赋予它一种高贵而克制的仪式感。听这首时很像在夜深人静的书房里，泡一壶热茶、听着窗外细雨，内心反而格外笃定安宁。</p>
         </div>
         <div class="track-card">
           <div class="track-head">
@@ -235,7 +273,7 @@
             <span class="track-dur">02:08</span>
           </div>
           <div class="track-en">Suite No.5: III. Courante</div>
-          <p class="track-desc">简洁干练的法国风格舞曲。</p>
+          <p class="track-desc">短小精悍的法国风格舞曲，节奏略带稳健的顿挫感，干练而不失优雅，短短两分钟便承上启下，把情绪平稳引入全套最神奇的下一乐章。</p>
         </div>
         <div class="track-card">
           <div class="track-head">
@@ -244,7 +282,7 @@
             <span class="track-dur">03:10</span>
           </div>
           <div class="track-en">Suite No.5: IV. Sarabande</div>
-          <p class="track-desc">全套最著名的“极简奇迹”——没有任何和弦，仅靠单音勾勒出极致的宁静与安详。</p>
+          <p class="track-desc">整套《巴赫大提琴组曲》最著名的“极简奇迹”！全曲竟然一个和弦都没有，从头到尾只有孤零零的单音线条，却像水墨画里的留白，勾勒出难以言喻的宁静与安详。马友友曾说，每次拉这一段都觉得时间静止了，是晚间最能安抚心神的 3 分钟。</p>
         </div>
         <div class="track-card">
           <div class="track-head">
@@ -253,7 +291,7 @@
             <span class="track-dur">04:28</span>
           </div>
           <div class="track-en">Suite No.5: V. Gavottes I &amp; II</div>
-          <p class="track-desc">端庄又带着微微暖意的经典舞曲。</p>
+          <p class="track-desc">加沃特是优雅的法国古典双拍子舞曲。第一段端庄大气，从沉静中慢慢透出暖意；第二段转为轻柔连绵的三连音，像微风吹散夜雾，为沉思的第五组曲带来一抹温柔亮色。</p>
         </div>
         <div class="track-card">
           <div class="track-head">
@@ -262,16 +300,16 @@
             <span class="track-dur">02:47</span>
           </div>
           <div class="track-en">Suite No.5: VI. Gigue</div>
-          <p class="track-desc">轻盈摇曳的三拍子，像温柔的小船。</p>
-        </div>
+          <p class="track-desc">不同寻常的一首吉格舞曲——它并不喧闹，而是用轻盈摇曳的三拍子缓缓摆动，像一叶在月光水面上轻轻漂荡的小船，安静从容地走出黑夜。</p>
+        </div><div class="group-banner" style="--accent-c:#5d432c">第六组曲 · D 大调（BWV 1012）｜破晓晨光，光明喜悦</div>
         <div class="track-card">
           <div class="track-head">
             <span class="track-num" style="color:#5d432c">13</span>
             <span class="track-cn">第六组曲 · 前奏曲</span>
             <span class="track-dur">04:45</span>
           </div>
-          <div class="track-en">Suite No.6 in D Major: I. Prélude</div>
-          <p class="track-desc">明朗辉煌的 D 大调！如拨云见日，瞬间充满光明与喜悦。</p>
+          <div class="track-en">Suite No.6 in D Major, BWV 1012: I. Prélude</div>
+          <p class="track-desc">听完第五组曲的幽暗深夜，第六组曲第一个明亮的 D 大调音符响起时，就像清晨太阳跃出地平线！巴赫原为音域更高的五弦琴谱写此曲，马友友在高把位拉出清亮欢腾的回声效果，仿佛山谷间喜悦的呼应，瞬间让满屋生辉。</p>
         </div>
         <div class="track-card">
           <div class="track-head">
@@ -280,7 +318,7 @@
             <span class="track-dur">06:39</span>
           </div>
           <div class="track-en">Suite No.6: II. Allemande</div>
-          <p class="track-desc">华丽舒展的慢速抒情乐章，音色像金色夕阳般温暖。</p>
+          <p class="track-desc">整套组曲中最华丽、最深情舒展的慢速抒情乐章！速度极缓，巴赫用繁复柔美的装饰音织出一片金色晚霞般的音响。6 分半钟毫无冗长感，听着宛如沐浴在温暖的阳光里，治愈感极强。</p>
         </div>
         <div class="track-card">
           <div class="track-head">
@@ -289,7 +327,7 @@
             <span class="track-dur">03:52</span>
           </div>
           <div class="track-en">Suite No.6: III. Courante</div>
-          <p class="track-desc">欢腾轻快，洋溢着生命力。</p>
+          <p class="track-desc">欢腾轻快的奔跑舞曲，洋溢着充沛的生命力与喜悦感。琴声灵巧地在高低音域之间大跨度飞跃，听着格外敞亮痛快。</p>
         </div>
         <div class="track-card">
           <div class="track-head">
@@ -298,7 +336,7 @@
             <span class="track-dur">04:01</span>
           </div>
           <div class="track-en">Suite No.6: IV. Sarabande</div>
-          <p class="track-desc">如赞美诗般圣洁安宁，治愈感极强。</p>
+          <p class="track-desc">如赞美诗般圣洁安宁的慢板。饱满温暖的和弦缓缓托起高音区的歌唱旋律，充满感恩与祥和的气息，像对美好生活最深情的致敬。</p>
         </div>
         <div class="track-card">
           <div class="track-head">
@@ -307,7 +345,7 @@
             <span class="track-dur">03:38</span>
           </div>
           <div class="track-en">Suite No.6: V. Gavottes I &amp; II</div>
-          <p class="track-desc">温暖欢快、带着田园风情的经典旋律，让人忍不住微笑。</p>
+          <p class="track-desc">第六组曲中最朗朗上口、最受大众喜爱的经典旋律！第一段欢快明朗、带着温暖的微笑；第二段则模仿田园风笛的低音嗡鸣，洋溢着纯朴快乐的乡村气息，让人听着忍不住嘴角上扬。</p>
         </div>
         <div class="track-card">
           <div class="track-head">
@@ -316,7 +354,7 @@
             <span class="track-dur">03:45</span>
           </div>
           <div class="track-en">Suite No.6: VI. Gigue</div>
-          <p class="track-desc">明亮欢畅的终曲，为整套六首巴赫大提琴组曲画上灿烂句号。</p>
+          <p class="track-desc">明亮欢畅、气势昂扬的终曲舞步！如同节日里欢庆的钟声与笑语，把整套跨越六种调性、历时两个多小时的巴赫大提琴音乐旅程，推向最灿烂温暖的大团圆结局。</p>
         </div>
   <div class="footer-nav">
     <div>家里收藏 CD 导览 · 扫码即看</div>

@@ -9,8 +9,8 @@
     --bg: #faf8f5;
     --card: #ffffff;
     --text: #1f1f1f;
-    --sub: #5c5c60;
-    --muted: #8a8a8e;
+    --sub: #4d4d52;
+    --muted: #828287;
     --border: rgba(0, 0, 0, 0.08);
     --base-size: 17px;
   }
@@ -23,13 +23,13 @@
     color: var(--text);
     font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
     font-size: var(--base-size);
-    line-height: 1.65;
+    line-height: 1.7;
     -webkit-font-smoothing: antialiased;
-    padding-bottom: 48px;
+    padding-bottom: 52px;
   }
   .topbar {
     position: sticky; top: 0; z-index: 20;
-    background: rgba(250, 248, 245, 0.92);
+    background: rgba(250, 248, 245, 0.94);
     backdrop-filter: blur(14px);
     -webkit-backdrop-filter: blur(14px);
     border-bottom: 1px solid var(--border);
@@ -51,7 +51,7 @@
     background: #fff; color: var(--text); font-weight: 700;
     box-shadow: 0 1px 4px rgba(0,0,0,0.1);
   }
-  .container { max-width: 680px; margin: 0 auto; padding: 18px 16px; }
+  .container { max-width: 700px; margin: 0 auto; padding: 18px 16px; }
   .hero {
     border-radius: 20px; padding: 22px 20px; color: #fff;
     box-shadow: 0 10px 28px rgba(0,0,0,0.12);
@@ -72,22 +72,47 @@
   }
   .intro-card {
     background: var(--card); border: 1px solid var(--border);
-    border-radius: 16px; padding: 16px 18px; margin-bottom: 20px;
+    border-radius: 18px; padding: 18px 20px; margin-bottom: 18px;
     box-shadow: 0 2px 10px rgba(0,0,0,0.03);
   }
-  .intro-label {
-    font-size: 13px; font-weight: 700; color: var(--muted);
-    letter-spacing: 0.06em; margin-bottom: 6px;
+  .intro-block + .intro-block {
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px dashed rgba(0,0,0,0.09);
   }
-  .intro-text { margin: 0; color: var(--text); }
+  .intro-label {
+    font-size: 0.82em; font-weight: 700; color: var(--accent-c, #7b4b2a);
+    letter-spacing: 0.04em; margin-bottom: 5px;
+  }
+  .intro-text { margin: 0; color: var(--text); font-size: 0.95em; line-height: 1.75; }
+  .note-card {
+    background: #f6efe6; border: 1px solid rgba(123, 75, 42, 0.16);
+    border-radius: 16px; padding: 15px 18px; margin-bottom: 20px;
+  }
+  .note-title {
+    font-size: 0.86em; font-weight: 700; color: #7b4b2a; margin-bottom: 6px;
+  }
+  .note-text {
+    margin: 0; font-size: 0.9em; color: #4a3a2c; line-height: 1.7;
+  }
   .sec-title {
-    font-size: 1.05em; font-weight: 700; margin: 0 0 12px 4px;
+    font-size: 1.08em; font-weight: 700; margin: 4px 0 12px 4px;
     display: flex; align-items: center; justify-content: space-between;
   }
   .sec-hint { font-size: 13px; font-weight: 400; color: var(--muted); }
+  .group-banner {
+    margin: 20px 0 10px;
+    padding: 8px 14px;
+    border-radius: 12px;
+    background: rgba(0,0,0,0.045);
+    border-left: 4px solid var(--accent-c, #7b4b2a);
+    font-size: 0.88em;
+    font-weight: 700;
+    color: var(--text);
+  }
   .track-card {
     background: var(--card); border: 1px solid var(--border);
-    border-radius: 16px; padding: 14px 16px; margin-bottom: 12px;
+    border-radius: 16px; padding: 16px 18px; margin-bottom: 13px;
     box-shadow: 0 2px 8px rgba(0,0,0,0.025);
   }
   .track-head {
@@ -97,15 +122,15 @@
     font-size: 1.05em; font-weight: 800; font-variant-numeric: tabular-nums;
     min-width: 28px; flex-shrink: 0;
   }
-  .track-cn { font-weight: 700; font-size: 1.05em; flex: 1; line-height: 1.35; }
+  .track-cn { font-weight: 700; font-size: 1.05em; flex: 1; line-height: 1.38; }
   .track-dur {
     font-size: 0.78em; color: var(--muted); font-variant-numeric: tabular-nums; flex-shrink: 0;
   }
   .track-en {
-    font-size: 0.76em; color: var(--muted); margin: 3px 0 8px 38px; line-height: 1.35;
+    font-size: 0.75em; color: var(--muted); margin: 3px 0 9px 38px; line-height: 1.4;
   }
   .track-desc {
-    margin: 0 0 0 38px; color: var(--sub); font-size: 0.92em; line-height: 1.6;
+    margin: 0 0 0 38px; color: var(--sub); font-size: 0.93em; line-height: 1.72;
   }
   .footer-nav {
     margin-top: 28px; text-align: center; font-size: 14px; color: var(--muted);
@@ -115,7 +140,6 @@
     background: #fff; border: 1px solid var(--border); border-radius: 99px;
     color: var(--text); text-decoration: none; font-weight: 600;
   }
-  /* Index grid */
   .idx-card {
     display: block; text-decoration: none; color: inherit;
     background: var(--card); border: 1px solid var(--border);
@@ -147,12 +171,22 @@
     <div class="hero-meta">EMI 经典大师与名团精选<br/>18 首 · 73 分钟 · 1997 年 EMI 经典合集</div>
     <div class="tags"><span class="tag">哄睡首选</span><span class="tag">全程零惊吓</span><span class="tag">经典名段</span></div>
   </div>
-  <div class="intro-card">
-    <div class="intro-label">专辑导读</div>
-    <p class="intro-text">古典唱片史上最畅销的舒缓精选系列！整张精选了巴赫、莫扎特、德彪西、萨蒂、维瓦尔第等大师最温柔的慢乐章，全部由柏林爱乐、伦敦交响、圣马丁室内乐团等世界顶级名团演奏。全程轻柔连贯、绝无突然巨响，无论父母午休还是哄小宝宝睡觉，闭眼按播放就行。</p>
+  <div class="intro-card" style="--accent-c:#2f6690">
+    <div class="intro-block">
+      <div class="intro-label">唱片背景与故事</div>
+      <p class="intro-text">1997 年由老牌古典唱片巨头 EMI（百代）倾力打造的超级畅销合集，也是全世界古典入门与居家放松的“教科书级”选曲。它从几百年古典音乐宝库中，只挑出旋律最优美、情绪最安宁的慢乐章与小品，汇集了柏林爱乐、圣马丁室内乐团、传奇大提琴家杜普蕾、剑桥国王学院合唱团等殿堂级名家录音。</p>
+    </div>
+    <div class="intro-block">
+      <div class="intro-label">这张盘的听感亮点</div>
+      <p class="intro-text">这张盘最难得的是“零门槛、零惊吓”：没有晦涩难懂的现代实验乐，也没有突然炸响的定音鼓和铜管。从巴赫《G 弦上的咏叹调》、帕赫贝尔《卡农》到德彪西《月光》、圣桑《天鹅》，几乎每一首都是耳熟能详的世界名画般的好听旋律，73 分钟流畅连贯。</p>
+    </div>
+    <div class="intro-block">
+      <div class="intro-label">居家聆听小贴士</div>
+      <p class="intro-text">非常适合全家午休、晚间放松、哄小宝宝睡觉，或者周末上午在客厅泡茶聊天时做背景音乐。因为全碟动态温和，哪怕把音量开到舒服的正常大小，也不用担心中途突然被吵醒。</p>
+    </div>
   </div>
   <div class="sec-title">
-    <span>曲目与讲解</span>
+    <span>曲目详解</span>
     <span class="sec-hint">曲号与 CD 机屏幕一致</span>
   </div>
   
@@ -163,7 +197,7 @@
             <span class="track-dur">03:35</span>
           </div>
           <div class="track-en">Bach: Air on the G String</div>
-          <p class="track-desc">圣马丁室内乐团经典版，端庄典雅、温润如水，最完美的开场。</p>
+          <p class="track-desc">由世界著名的圣马丁室内乐团演奏。原是巴赫《第三号管弦乐组曲》的第二乐章，后来因小提琴家发现整段旋律可以只用最温厚的一根 G 弦拉完而得名。弦乐如丝绒般顺滑流淌，端庄典雅、百听不厌，是全碟最完美的定心开场。</p>
         </div>
         <div class="track-card">
           <div class="track-head">
@@ -172,7 +206,7 @@
             <span class="track-dur">04:18</span>
           </div>
           <div class="track-en">Grieg: Morning (Peer Gynt)</div>
-          <p class="track-desc">长笛与弦乐勾勒出清晨第一缕阳光照进山谷的画面，清新极了。</p>
+          <p class="track-desc">挪威作曲家格里格为戏剧《培尔·金特》写的传世配乐。开篇清澈的长笛与双簧管一唱一和，仿佛清晨第一缕金色阳光慢慢越过山头，露珠在草叶上闪光，鸟儿苏醒歌唱。画面感极强，听着让人觉得整间屋子都亮堂清新起来。</p>
         </div>
         <div class="track-card">
           <div class="track-head">
@@ -181,7 +215,7 @@
             <span class="track-dur">05:04</span>
           </div>
           <div class="track-en">Pachelbel: Canon</div>
-          <p class="track-desc">无人不知的治愈神曲，层层叠叠的弦乐温柔安稳，大人小孩都爱听。</p>
+          <p class="track-desc">跨越三百多年依然稳居人气榜首的“治愈神曲”！所谓“卡农”就是轮唱之意——低音大提琴稳稳重复着八个温暖的音符，三把小提琴像涟漪一样层层追随、交织绽放。旋律平和安稳，既适合大人减压，也是公认的宝宝胎教与启蒙经典。</p>
         </div>
         <div class="track-card">
           <div class="track-head">
@@ -190,7 +224,7 @@
             <span class="track-dur">03:33</span>
           </div>
           <div class="track-en">Bach: Jesu, Joy of Man&#x27;s Desiring</div>
-          <p class="track-desc">剑桥国王学院合唱团天籁童声，纯净平和，仿佛置身宁静教堂。</p>
+          <p class="track-desc">剑桥国王学院合唱团天籁般的童声与管弦乐团合作演绎。轻盈滚动的三连音弦乐如同温暖的溪流，纯净无瑕的合唱声线缓缓浮现，带着一种庄严而平和的祝福感，在欧美婚礼和圣诞庆典上几乎随处可闻。</p>
         </div>
         <div class="track-card">
           <div class="track-head">
@@ -199,7 +233,7 @@
             <span class="track-dur">02:52</span>
           </div>
           <div class="track-en">Satie: Gymnopédie No.1</div>
-          <p class="track-desc">极简梦幻的法式慢板，轻柔得像云朵飘过，公认的解压助眠名曲。</p>
+          <p class="track-desc">法国怪才作曲家萨蒂写于 1888 年的极简名作，这里由管弦乐温柔改编。缓慢摇曳的三拍子，简单空灵的旋律，像夏日下午抬头看见云朵慢悠悠飘过蓝天。它是现代“助眠音乐”的鼻祖，听完紧绷的肩膀都会不自觉松下来。</p>
         </div>
         <div class="track-card">
           <div class="track-head">
@@ -208,7 +242,7 @@
             <span class="track-dur">05:23</span>
           </div>
           <div class="track-en">Mozart: Piano Concerto No.21 &#x27;Elvira Madigan&#x27;</div>
-          <p class="track-desc">莫扎特最温柔浪漫的钢琴慢板之一，如梦似幻，温柔抚慰情绪。</p>
+          <p class="track-desc">因 1967 年经典电影《鸳梦重温》（Elvira Madigan）用作主题配乐而风靡全球。柔和的弱音弦乐像轻柔的呼吸一样铺底，钢琴如珍珠般一粒粒缓缓落下，既有着梦幻般的浪漫，又透着莫扎特独有的天真与清澈，温柔得能把心融化。</p>
         </div>
         <div class="track-card">
           <div class="track-head">
@@ -217,7 +251,7 @@
             <span class="track-dur">04:21</span>
           </div>
           <div class="track-en">Delibes: Flower Duet (Lakmé)</div>
-          <p class="track-desc">两位女声如清泉般交织，极其优美梦幻，常出现在经典影视配乐中。</p>
+          <p class="track-desc">法国歌剧《拉克美》中最负盛名的二重唱，描绘两位少女在清晨河畔一边泛舟一边采摘茉莉与玫瑰。女高音与女中音的声线像两条清泉紧密交融、华丽飘逸，曾被无数经典电影和航空公司广告选作配乐，一听便觉仙气十足。</p>
         </div>
         <div class="track-card">
           <div class="track-head">
@@ -226,7 +260,7 @@
             <span class="track-dur">03:49</span>
           </div>
           <div class="track-en">Fauré: In Paradisum</div>
-          <p class="track-desc">一点也不悲伤，反而像金色阳光洒满云端，轻盈、安详、治愈。</p>
+          <p class="track-desc">别被“安魂曲”的名字误导——法国作曲家福雷刻意避开了沉重悲伤，将这首终曲写得无比轻盈、光明与祥和。管风琴和竖琴轻轻拨动出闪烁的微光，合唱团温柔歌唱着“愿天使引你进入安宁”，听着像躺在温暖的云端。</p>
         </div>
         <div class="track-card">
           <div class="track-head">
@@ -235,7 +269,7 @@
             <span class="track-dur">04:59</span>
           </div>
           <div class="track-en">Debussy: Clair de Lune</div>
-          <p class="track-desc">钢琴独奏名曲，如月光洒在平静湖面上，是晚间哄睡的绝佳选择。</p>
+          <p class="track-desc">印象派大师德彪西最家喻户晓的钢琴独奏名曲。没有生硬的节拍，只有如水波般荡漾的柔和和声，仿佛银白色的月光静静洒在无风的湖面上。节奏极缓、颗粒温润，是夜晚哄小宝宝入睡的绝佳钢琴曲。</p>
         </div>
         <div class="track-card">
           <div class="track-head">
@@ -244,7 +278,7 @@
             <span class="track-dur">04:32</span>
           </div>
           <div class="track-en">Mendelssohn: Violin Concerto - Andante</div>
-          <p class="track-desc">如歌般优美的小提琴旋律，深情细腻而不伤感。</p>
+          <p class="track-desc">门德尔松把小提琴写得像人类最动人的歌喉。在这段柔情似水的慢乐章里，独奏小提琴缓缓倾诉出一条绵长优美、毫无矫饰的歌唱旋律，深情细腻却不沉重，听着格外温润舒心。</p>
         </div>
         <div class="track-card">
           <div class="track-head">
@@ -253,7 +287,7 @@
             <span class="track-dur">02:55</span>
           </div>
           <div class="track-en">Saint-Saëns: The Swan</div>
-          <p class="track-desc">传奇大提琴家杜普蕾与竖琴合作，描绘白天鹅优雅滑过湖面的经典画面。</p>
+          <p class="track-desc">传奇英国女大提琴家杰奎琳·杜普蕾与竖琴大师联袂留下的珍贵经典！出自圣桑趣味组曲《动物狂欢节》，竖琴拨出粼粼水波，大提琴则拉出高贵优雅的旋律，活灵活现地勾勒出一只白天鹅舒展双翼、安静滑过湖面的绝美画面。</p>
         </div>
         <div class="track-card">
           <div class="track-head">
@@ -262,7 +296,7 @@
             <span class="track-dur">04:34</span>
           </div>
           <div class="track-en">Górecki: Symphony No.3 - Lento</div>
-          <p class="track-desc">空灵深远的弦乐与人声，极度沉静舒缓。</p>
+          <p class="track-desc">波兰作曲家戈雷茨基 1992 年意外创下百万张销量奇迹的现代古典神作选段。弦乐像缓慢呼吸的潮水，托起女高音清澈空灵的吟唱，极具冥想与沉淀情绪的力量，让人在忙碌之余彻底静下心来。</p>
         </div>
         <div class="track-card">
           <div class="track-head">
@@ -271,7 +305,7 @@
             <span class="track-dur">04:02</span>
           </div>
           <div class="track-en">Mozart: Flute and Harp Concerto</div>
-          <p class="track-desc">柏林爱乐演奏！长笛配竖琴仙气飘飘，最适合小宝宝的温柔音色之一。</p>
+          <p class="track-desc">指挥大师卡拉扬率领柏林爱乐乐团的黄金录音！长笛的温润通透遇上竖琴的晶莹剔透，简直是莫扎特最“仙气飘飘”的乐器组合。旋律天真优雅、纯净无瑕，是全碟最适合小宝宝聆听的温柔音色之一。</p>
         </div>
         <div class="track-card">
           <div class="track-head">
@@ -280,7 +314,7 @@
             <span class="track-dur">02:10</span>
           </div>
           <div class="track-en">Vivaldi: Winter - Largo</div>
-          <p class="track-desc">窗外落雪、屋内烤火的温馨画面，拨弦像细雨滴落，小提琴温暖歌唱。</p>
+          <p class="track-desc">维瓦尔第《四季》中最温馨动人的两分钟！他在乐谱上亲自写下画面：“窗外寒风落雨，屋内炉火正旺，安享惬意时光。”乐队轻快的拨弦像窗外淅淅沥沥的雨滴，独奏小提琴则唱出温暖满足的旋律，听着心里暖烘烘的。</p>
         </div>
         <div class="track-card">
           <div class="track-head">
@@ -289,7 +323,7 @@
             <span class="track-dur">03:59</span>
           </div>
           <div class="track-en">Elgar: Nimrod</div>
-          <p class="track-desc">宽广深情、充满力量与温度的英伦弦乐名段。</p>
+          <p class="track-desc">英国作曲家埃尔加写给挚友的深情肖像，也是英国人心中最能代表尊严、友谊与温暖的国宝级名曲。音乐从极轻的弦乐低语开始，如大河般宽广深情地缓缓铺展开来，充满包容与力量，听完令人动容。</p>
         </div>
         <div class="track-card">
           <div class="track-head">
@@ -298,7 +332,7 @@
             <span class="track-dur">03:00</span>
           </div>
           <div class="track-en">Jocelyn Pook: Pie Jesu</div>
-          <p class="track-desc">清澈空灵的现代古典声乐小品，轻柔安神。</p>
+          <p class="track-desc">英国当代作曲家乔斯林·普克的空灵声乐小品。轻柔的弦乐衬托着清澈纯净的女声独唱，没有多余的繁复编配，就像夜晚一盏安静的小灯，轻柔安神。</p>
         </div>
         <div class="track-card">
           <div class="track-head">
@@ -307,7 +341,7 @@
             <span class="track-dur">03:02</span>
           </div>
           <div class="track-en">Rachmaninoff: 18th Variation</div>
-          <p class="track-desc">电影《似曾相识》经典主题，浪漫深情到令人心化。</p>
+          <p class="track-desc">经典爱情电影《似曾相识》（Somewhere in Time）的灵魂主题曲！作曲家把帕格尼尼一首原本犀利急促的小提琴曲上下倒置、放慢速度，竟奇迹般变出古典音乐史上最浪漫深情的钢琴与弦乐拥抱，几乎每个人一听就会心头一暖。</p>
         </div>
         <div class="track-card">
           <div class="track-head">
@@ -316,7 +350,7 @@
             <span class="track-dur">06:47</span>
           </div>
           <div class="track-en">Fauré: Pavane</div>
-          <p class="track-desc">长笛领衔的典雅法式舞曲，优雅克制，温柔结束上集。</p>
+          <p class="track-desc">长笛领衔吹出优雅略带淡淡怀旧的法式宫廷舞曲，弦乐轻拨伴奏，不疾不徐、端庄克制。像在秋日午后的法式花园里缓缓散步，用 6 分多钟的从容与优雅，温柔地为上集拉上帷幕。</p>
         </div>
   <div class="footer-nav">
     <div>家里收藏 CD 导览 · 扫码即看</div>

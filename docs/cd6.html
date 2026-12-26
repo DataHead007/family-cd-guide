@@ -9,8 +9,8 @@
     --bg: #faf8f5;
     --card: #ffffff;
     --text: #1f1f1f;
-    --sub: #5c5c60;
-    --muted: #8a8a8e;
+    --sub: #4d4d52;
+    --muted: #828287;
     --border: rgba(0, 0, 0, 0.08);
     --base-size: 17px;
   }
@@ -23,13 +23,13 @@
     color: var(--text);
     font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
     font-size: var(--base-size);
-    line-height: 1.65;
+    line-height: 1.7;
     -webkit-font-smoothing: antialiased;
-    padding-bottom: 48px;
+    padding-bottom: 52px;
   }
   .topbar {
     position: sticky; top: 0; z-index: 20;
-    background: rgba(250, 248, 245, 0.92);
+    background: rgba(250, 248, 245, 0.94);
     backdrop-filter: blur(14px);
     -webkit-backdrop-filter: blur(14px);
     border-bottom: 1px solid var(--border);
@@ -51,7 +51,7 @@
     background: #fff; color: var(--text); font-weight: 700;
     box-shadow: 0 1px 4px rgba(0,0,0,0.1);
   }
-  .container { max-width: 680px; margin: 0 auto; padding: 18px 16px; }
+  .container { max-width: 700px; margin: 0 auto; padding: 18px 16px; }
   .hero {
     border-radius: 20px; padding: 22px 20px; color: #fff;
     box-shadow: 0 10px 28px rgba(0,0,0,0.12);
@@ -72,22 +72,47 @@
   }
   .intro-card {
     background: var(--card); border: 1px solid var(--border);
-    border-radius: 16px; padding: 16px 18px; margin-bottom: 20px;
+    border-radius: 18px; padding: 18px 20px; margin-bottom: 18px;
     box-shadow: 0 2px 10px rgba(0,0,0,0.03);
   }
-  .intro-label {
-    font-size: 13px; font-weight: 700; color: var(--muted);
-    letter-spacing: 0.06em; margin-bottom: 6px;
+  .intro-block + .intro-block {
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px dashed rgba(0,0,0,0.09);
   }
-  .intro-text { margin: 0; color: var(--text); }
+  .intro-label {
+    font-size: 0.82em; font-weight: 700; color: var(--accent-c, #7b4b2a);
+    letter-spacing: 0.04em; margin-bottom: 5px;
+  }
+  .intro-text { margin: 0; color: var(--text); font-size: 0.95em; line-height: 1.75; }
+  .note-card {
+    background: #f6efe6; border: 1px solid rgba(123, 75, 42, 0.16);
+    border-radius: 16px; padding: 15px 18px; margin-bottom: 20px;
+  }
+  .note-title {
+    font-size: 0.86em; font-weight: 700; color: #7b4b2a; margin-bottom: 6px;
+  }
+  .note-text {
+    margin: 0; font-size: 0.9em; color: #4a3a2c; line-height: 1.7;
+  }
   .sec-title {
-    font-size: 1.05em; font-weight: 700; margin: 0 0 12px 4px;
+    font-size: 1.08em; font-weight: 700; margin: 4px 0 12px 4px;
     display: flex; align-items: center; justify-content: space-between;
   }
   .sec-hint { font-size: 13px; font-weight: 400; color: var(--muted); }
+  .group-banner {
+    margin: 20px 0 10px;
+    padding: 8px 14px;
+    border-radius: 12px;
+    background: rgba(0,0,0,0.045);
+    border-left: 4px solid var(--accent-c, #7b4b2a);
+    font-size: 0.88em;
+    font-weight: 700;
+    color: var(--text);
+  }
   .track-card {
     background: var(--card); border: 1px solid var(--border);
-    border-radius: 16px; padding: 14px 16px; margin-bottom: 12px;
+    border-radius: 16px; padding: 16px 18px; margin-bottom: 13px;
     box-shadow: 0 2px 8px rgba(0,0,0,0.025);
   }
   .track-head {
@@ -97,15 +122,15 @@
     font-size: 1.05em; font-weight: 800; font-variant-numeric: tabular-nums;
     min-width: 28px; flex-shrink: 0;
   }
-  .track-cn { font-weight: 700; font-size: 1.05em; flex: 1; line-height: 1.35; }
+  .track-cn { font-weight: 700; font-size: 1.05em; flex: 1; line-height: 1.38; }
   .track-dur {
     font-size: 0.78em; color: var(--muted); font-variant-numeric: tabular-nums; flex-shrink: 0;
   }
   .track-en {
-    font-size: 0.76em; color: var(--muted); margin: 3px 0 8px 38px; line-height: 1.35;
+    font-size: 0.75em; color: var(--muted); margin: 3px 0 9px 38px; line-height: 1.4;
   }
   .track-desc {
-    margin: 0 0 0 38px; color: var(--sub); font-size: 0.92em; line-height: 1.6;
+    margin: 0 0 0 38px; color: var(--sub); font-size: 0.93em; line-height: 1.72;
   }
   .footer-nav {
     margin-top: 28px; text-align: center; font-size: 14px; color: var(--muted);
@@ -115,7 +140,6 @@
     background: #fff; border: 1px solid var(--border); border-radius: 99px;
     color: var(--text); text-decoration: none; font-weight: 600;
   }
-  /* Index grid */
   .idx-card {
     display: block; text-decoration: none; color: inherit;
     background: var(--card); border: 1px solid var(--border);
@@ -147,12 +171,22 @@
     <div class="hero-meta">Decca &amp; DG 大师录音精选（专属定制）<br/>14 首 · 74 分钟 · 与 CD4/CD5 零重复</div>
     <div class="tags"><span class="tag">专属定制</span><span class="tag">零重复</span><span class="tag">前半明快·后半温柔</span></div>
   </div>
-  <div class="intro-card">
-    <div class="intro-label">专辑导读</div>
-    <p class="intro-text">这张是从环球 Decca/DG 50 首古典名曲合集中专门为你家手工精挑细选的定制盘！彻底剔除了《1812 序曲》大炮、《女武神》等容易吓到宝宝的爆棚曲目，且与 CD 4、CD 5 零重复。前半张阳光明快适合白天玩耍，后半张逐渐过渡到温柔钢琴与怀旧《念故乡》，一气呵成。</p>
+  <div class="intro-card" style="--accent-c:#2a7b6f">
+    <div class="intro-block">
+      <div class="intro-label">唱片背景与故事</div>
+      <p class="intro-text">这是一张专门为你家手工策划、世上独一无二的“家庭定制精选盘”！曲源全部精选自环球唱片旗下 Decca 与 DG（大黄标）两大殿堂级古典厂牌的顶级大师录音——包括阿什肯纳齐、伯姆、杜达梅尔、维也纳爱乐等名家。我们在选曲时特意排除了《1812 序曲》炮声、《命运》《女武神》等容易吓到小宝宝的爆棚交响，并且做到与 CD 04、CD 05 整整 36 首曲目零重复！</p>
+    </div>
+    <div class="intro-block">
+      <div class="intro-label">这张盘的听感亮点</div>
+      <p class="intro-text">整张 74 分钟的排曲暗藏一条贴心的“情绪曲线”：前半张（第 1–6 首）阳光明快，从《四季·春》《莫扎特小夜曲》一路听到《糖梅仙子》和《蓝色多瑙河》，充满生机与童趣；从第 7 首《致爱丽丝》开始，平稳过渡到肖邦、李斯特、巴赫的温柔钢琴独奏，最后以中国人最熟悉、最能引发父母共鸣的《念故乡》原曲温情压轴。</p>
+    </div>
+    <div class="intro-block">
+      <div class="intro-label">居家聆听小贴士</div>
+      <p class="intro-text">全天任何时候都能放！上午或白天陪宝宝玩耍时从第 1 首放起，欢快不吵闹；傍晚或睡前可以直接跳到第 7 首《致爱丽丝》之后，一路听到第 14 首《念故乡》，安稳又暖心。</p>
+    </div>
   </div>
   <div class="sec-title">
-    <span>曲目与讲解</span>
+    <span>曲目详解</span>
     <span class="sec-hint">曲号与 CD 机屏幕一致</span>
   </div>
   
@@ -163,7 +197,7 @@
             <span class="track-dur">03:22</span>
           </div>
           <div class="track-en">Vivaldi: Spring - Allegro</div>
-          <p class="track-desc">鸟语花香、阳光明媚的春天序曲，白天一按播放全家心情都会亮起来！</p>
+          <p class="track-desc">全球最具辨识度的古典开场！维瓦尔第用小提琴模拟出春天来临时的清脆鸟鸣、潺潺溪水与和煦微风，节奏明快欢欣。白天在客厅一按播放键，满屋子立刻充满阳光和朝气。</p>
         </div>
         <div class="track-card">
           <div class="track-head">
@@ -172,7 +206,7 @@
             <span class="track-dur">06:15</span>
           </div>
           <div class="track-en">Mozart: Eine kleine Nachtmusik</div>
-          <p class="track-desc">指挥大师伯姆版，优雅欢快、人人耳熟能详的莫扎特头号名曲。</p>
+          <p class="track-desc">指挥大师卡尔·伯姆率领维也纳爱乐乐团的传奇录音！莫扎特这首《G 大调弦乐小夜曲》优雅明快、结构浑然天成，就像一场欢快体面的花园音乐会，大人听着神清气爽，也是公认的宝宝大脑发育启蒙名曲。</p>
         </div>
         <div class="track-card">
           <div class="track-head">
@@ -181,7 +215,7 @@
             <span class="track-dur">06:14</span>
           </div>
           <div class="track-en">Bach: Brandenburg Concerto No.3</div>
-          <p class="track-desc">充满活力又井然有序的巴洛克弦乐，轻盈欢畅。</p>
+          <p class="track-desc">巴赫六首《勃兰登堡协奏曲》中最具活力和精妙秩序感的一首。全由弦乐团演奏，小提琴、中提琴、大提琴像一群默契的舞者彼此呼应、你来我往，明朗畅快却丝毫不显嘈杂，听着特别提神。</p>
         </div>
         <div class="track-card">
           <div class="track-head">
@@ -190,7 +224,7 @@
             <span class="track-dur">01:47</span>
           </div>
           <div class="track-en">Tchaikovsky: Dance of the Sugar-Plum Fairy</div>
-          <p class="track-desc">钢片琴叮叮咚咚像精致的童话八音盒，小宝宝听着会格外入迷。</p>
+          <p class="track-desc">柴可夫斯基当年从巴黎秘密运回一件新奇乐器“钢片琴”，写出了这首宛如童话魔法般的小品。叮叮咚咚晶莹剔透的音色，就像一个精致绝伦的八音盒在客厅里转动，小宝宝听着往往会格外入迷！</p>
         </div>
         <div class="track-card">
           <div class="track-head">
@@ -199,7 +233,7 @@
             <span class="track-dur">02:25</span>
           </div>
           <div class="track-en">Tchaikovsky: Swan Lake - Scene</div>
-          <p class="track-desc">双簧管吹出经典的天鹅主题，唯美优雅。</p>
+          <p class="track-desc">芭蕾舞剧《天鹅湖》最标志性的核心主题。竖琴轻轻拨出荡漾的湖水，双簧管吹出优美哀而不伤的天鹅旋律，随后弦乐柔和接棒，典雅梦幻，几乎每个人一听就能浮现出白天鹅起舞的画面。</p>
         </div>
         <div class="track-card">
           <div class="track-head">
@@ -208,7 +242,7 @@
             <span class="track-dur">09:40</span>
           </div>
           <div class="track-en">J. Strauss II: The Blue Danube</div>
-          <p class="track-desc">维也纳新年音乐会保留曲目！华丽轻快的圆舞曲，长辈们听着最亲切开心。</p>
+          <p class="track-desc">每年维也纳新年音乐会雷打不动的压轴欢庆名曲！从晨雾朦胧的弦乐颤音缓缓苏醒，引出五段华丽轻快、旋转飞扬的经典圆舞曲。旋律喜庆大方、充满节日的幸福感，长辈们听着最亲切开心。</p>
         </div>
         <div class="track-card">
           <div class="track-head">
@@ -217,7 +251,7 @@
             <span class="track-dur">03:01</span>
           </div>
           <div class="track-en">Beethoven: Für Elise</div>
-          <p class="track-desc">阿什肯纳齐钢琴独奏，从这里平稳过渡到温柔安静的后半张。</p>
+          <p class="track-desc">由钢琴大师阿什肯纳齐优雅演绎。从这一首开始，整张 CD 巧妙地从热闹的管弦乐过渡到安静温柔的钢琴时光。熟悉的旋律被大师弹得轻巧温润、毫无机械感，像在耳边讲一个温柔的小故事。</p>
         </div>
         <div class="track-card">
           <div class="track-head">
@@ -226,7 +260,7 @@
             <span class="track-dur">04:02</span>
           </div>
           <div class="track-en">Chopin: Nocturne Op.9 No.2</div>
-          <p class="track-desc">肖邦最广为流传的钢琴夜曲，甜美温柔如春夜月光。</p>
+          <p class="track-desc">“钢琴诗人”肖邦 20 岁出头写下的传世名篇，也是古典钢琴夜曲里最家喻户晓的一首。左手像轻柔摇晃的摇篮，右手歌唱出甜美细腻、充满诗意的旋律，仿佛微风轻拂的春夜月色，温柔安神。</p>
         </div>
         <div class="track-card">
           <div class="track-head">
@@ -235,7 +269,7 @@
             <span class="track-dur">04:57</span>
           </div>
           <div class="track-en">Liszt: Liebestraum No.3</div>
-          <p class="track-desc">浪漫深情的钢琴小品，音色晶莹柔和。</p>
+          <p class="track-desc">浪漫派钢琴大师李斯特最温柔深情的代表作，灵感源自一首劝人“趁还能爱时，尽情去爱”的德国抒情诗。中音区像大提琴般温暖歌唱，随后化作晶莹闪烁的琶音浪花，最后归于极其轻柔的静谧。</p>
         </div>
         <div class="track-card">
           <div class="track-head">
@@ -244,7 +278,7 @@
             <span class="track-dur">03:54</span>
           </div>
           <div class="track-en">Bach: Goldberg Variations - Aria</div>
-          <p class="track-desc">极度安宁平稳的钢琴咏叹调，公认的“镇定安神”名曲。</p>
+          <p class="track-desc">传说这是巴赫当年为一位饱受失眠困扰的伯爵专门谱写的“助眠神曲”！这首开篇咏叹调速度从容、气息绵长、典雅平和，每一个装饰音都恰到好处，被无数音乐爱好者奉为最能让人心静如水的钢琴小品。</p>
         </div>
         <div class="track-card">
           <div class="track-head">
@@ -253,7 +287,7 @@
             <span class="track-dur">03:23</span>
           </div>
           <div class="track-en">Einaudi: I giorni</div>
-          <p class="track-desc">意大利当代新古典钢琴名作，旋律清澈治愈，非常好听。</p>
+          <p class="track-desc">意大利当代最具人气的钢琴作曲家鲁多维科·艾奥迪的代表作，名字意为“那些时光”。曲风融合了古典的清澈与现代电影配乐的治愈感，简单循环的旋律带着淡淡的怀念与暖意，非常抓耳好听。</p>
         </div>
         <div class="track-card">
           <div class="track-head">
@@ -262,7 +296,7 @@
             <span class="track-dur">04:20</span>
           </div>
           <div class="track-en">Schubert: Ave Maria</div>
-          <p class="track-desc">舒伯特版的经典圣母颂，温暖舒展、抚慰人心。</p>
+          <p class="track-desc">与 CD 01 的巴赫/古诺版不同，这是“歌曲之王”舒伯特 1825 年创作的另一首不朽《圣母颂》。旋律极其舒展宽广、满怀温柔祈愿，像一双温暖的手轻轻抚平心里的疲惫与忧虑。</p>
         </div>
         <div class="track-card">
           <div class="track-head">
@@ -271,7 +305,7 @@
             <span class="track-dur">07:06</span>
           </div>
           <div class="track-en">Canteloube: Bailero</div>
-          <p class="track-desc">法国奥弗涅山歌中最空灵动人的一首，悠扬宁静，非常适合午睡。</p>
+          <p class="track-desc">法国作曲家康特卢布采风整理的《奥弗涅山歌》中最美的一首，讲述山谷两岸的牧羊人隔着清澈溪水遥遥对歌。空灵悠扬的女高音与温柔起伏的管弦乐融为一体，宛如置身白云缭绕的宁静山谷，极其适合午睡。</p>
         </div>
         <div class="track-card">
           <div class="track-head">
@@ -280,7 +314,7 @@
             <span class="track-dur">13:24</span>
           </div>
           <div class="track-en">Dvořák: New World Symphony - Largo</div>
-          <p class="track-desc">中文名曲《念故乡》的原曲！英国管温暖深情，父母听了会超级有共鸣。</p>
+          <p class="track-desc">全碟最暖心的压轴巨作！捷克大师德沃夏克旅居美国思念家乡时写下这段名曲，后来由李叔同（弘一法师）填词成了中国人耳熟能详的《念故乡》——“念故乡，念故乡，故乡真可爱……”。英国管吹出的旋律无比深情醇厚，父母听了肯定会倍感亲切感动！</p>
         </div>
   <div class="footer-nav">
     <div>家里收藏 CD 导览 · 扫码即看</div>

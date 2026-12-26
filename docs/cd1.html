@@ -9,8 +9,8 @@
     --bg: #faf8f5;
     --card: #ffffff;
     --text: #1f1f1f;
-    --sub: #5c5c60;
-    --muted: #8a8a8e;
+    --sub: #4d4d52;
+    --muted: #828287;
     --border: rgba(0, 0, 0, 0.08);
     --base-size: 17px;
   }
@@ -23,13 +23,13 @@
     color: var(--text);
     font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
     font-size: var(--base-size);
-    line-height: 1.65;
+    line-height: 1.7;
     -webkit-font-smoothing: antialiased;
-    padding-bottom: 48px;
+    padding-bottom: 52px;
   }
   .topbar {
     position: sticky; top: 0; z-index: 20;
-    background: rgba(250, 248, 245, 0.92);
+    background: rgba(250, 248, 245, 0.94);
     backdrop-filter: blur(14px);
     -webkit-backdrop-filter: blur(14px);
     border-bottom: 1px solid var(--border);
@@ -51,7 +51,7 @@
     background: #fff; color: var(--text); font-weight: 700;
     box-shadow: 0 1px 4px rgba(0,0,0,0.1);
   }
-  .container { max-width: 680px; margin: 0 auto; padding: 18px 16px; }
+  .container { max-width: 700px; margin: 0 auto; padding: 18px 16px; }
   .hero {
     border-radius: 20px; padding: 22px 20px; color: #fff;
     box-shadow: 0 10px 28px rgba(0,0,0,0.12);
@@ -72,22 +72,47 @@
   }
   .intro-card {
     background: var(--card); border: 1px solid var(--border);
-    border-radius: 16px; padding: 16px 18px; margin-bottom: 20px;
+    border-radius: 18px; padding: 18px 20px; margin-bottom: 18px;
     box-shadow: 0 2px 10px rgba(0,0,0,0.03);
   }
-  .intro-label {
-    font-size: 13px; font-weight: 700; color: var(--muted);
-    letter-spacing: 0.06em; margin-bottom: 6px;
+  .intro-block + .intro-block {
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px dashed rgba(0,0,0,0.09);
   }
-  .intro-text { margin: 0; color: var(--text); }
+  .intro-label {
+    font-size: 0.82em; font-weight: 700; color: var(--accent-c, #7b4b2a);
+    letter-spacing: 0.04em; margin-bottom: 5px;
+  }
+  .intro-text { margin: 0; color: var(--text); font-size: 0.95em; line-height: 1.75; }
+  .note-card {
+    background: #f6efe6; border: 1px solid rgba(123, 75, 42, 0.16);
+    border-radius: 16px; padding: 15px 18px; margin-bottom: 20px;
+  }
+  .note-title {
+    font-size: 0.86em; font-weight: 700; color: #7b4b2a; margin-bottom: 6px;
+  }
+  .note-text {
+    margin: 0; font-size: 0.9em; color: #4a3a2c; line-height: 1.7;
+  }
   .sec-title {
-    font-size: 1.05em; font-weight: 700; margin: 0 0 12px 4px;
+    font-size: 1.08em; font-weight: 700; margin: 4px 0 12px 4px;
     display: flex; align-items: center; justify-content: space-between;
   }
   .sec-hint { font-size: 13px; font-weight: 400; color: var(--muted); }
+  .group-banner {
+    margin: 20px 0 10px;
+    padding: 8px 14px;
+    border-radius: 12px;
+    background: rgba(0,0,0,0.045);
+    border-left: 4px solid var(--accent-c, #7b4b2a);
+    font-size: 0.88em;
+    font-weight: 700;
+    color: var(--text);
+  }
   .track-card {
     background: var(--card); border: 1px solid var(--border);
-    border-radius: 16px; padding: 14px 16px; margin-bottom: 12px;
+    border-radius: 16px; padding: 16px 18px; margin-bottom: 13px;
     box-shadow: 0 2px 8px rgba(0,0,0,0.025);
   }
   .track-head {
@@ -97,15 +122,15 @@
     font-size: 1.05em; font-weight: 800; font-variant-numeric: tabular-nums;
     min-width: 28px; flex-shrink: 0;
   }
-  .track-cn { font-weight: 700; font-size: 1.05em; flex: 1; line-height: 1.35; }
+  .track-cn { font-weight: 700; font-size: 1.05em; flex: 1; line-height: 1.38; }
   .track-dur {
     font-size: 0.78em; color: var(--muted); font-variant-numeric: tabular-nums; flex-shrink: 0;
   }
   .track-en {
-    font-size: 0.76em; color: var(--muted); margin: 3px 0 8px 38px; line-height: 1.35;
+    font-size: 0.75em; color: var(--muted); margin: 3px 0 9px 38px; line-height: 1.4;
   }
   .track-desc {
-    margin: 0 0 0 38px; color: var(--sub); font-size: 0.92em; line-height: 1.6;
+    margin: 0 0 0 38px; color: var(--sub); font-size: 0.93em; line-height: 1.72;
   }
   .footer-nav {
     margin-top: 28px; text-align: center; font-size: 14px; color: var(--muted);
@@ -115,7 +140,6 @@
     background: #fff; border: 1px solid var(--border); border-radius: 99px;
     color: var(--text); text-decoration: none; font-weight: 600;
   }
-  /* Index grid */
   .idx-card {
     display: block; text-decoration: none; color: inherit;
     background: var(--card); border: 1px solid var(--border);
@@ -147,12 +171,22 @@
     <div class="hero-meta">马友友（大提琴）× Bobby McFerrin（纯人声）<br/>13 首 · 46 分钟 · 1992 年索尼经典录音</div>
     <div class="tags"><span class="tag">宝宝最爱</span><span class="tag">温暖俏皮</span><span class="tag">全天百搭</span></div>
   </div>
-  <div class="intro-card">
-    <div class="intro-label">专辑导读</div>
-    <p class="intro-text">这是一张神奇又温暖的跨界名盘：华人传奇大提琴家马友友，搭档以无伴奏人声闻名的格莱美大师 Bobby McFerrin。整张专辑只有一把温润的大提琴和一个人声哼唱，既有巴赫、维瓦尔第的优雅古典，又有轻快可爱的摇篮曲和即兴哼鸣，完全没有刺耳的巨响，大人听了会心一笑，小宝宝听着更是格外欢喜。</p>
+  <div class="intro-card" style="--accent-c:#c85a32">
+    <div class="intro-block">
+      <div class="intro-label">唱片背景与故事</div>
+      <p class="intro-text">这是一张当年一推出就轰动全球、蝉联美国公告牌古典榜冠军的传奇跨界名盘。华人顶级大提琴家马友友，遇上了以神曲《Don&#x27;t Worry, Be Happy》闻名世界的“人声魔术师”鲍比·麦克费林（Bobby McFerrin）。两人一拍即合，决定不用钢琴、不用乐队，只靠一把温润的大提琴和一张会变魔术的嘴巴，在录音棚里像老朋友聊天一样即兴碰撞出了这 13 首既优雅又充满童趣的作品。</p>
+    </div>
+    <div class="intro-block">
+      <div class="intro-label">这张盘的听感亮点</div>
+      <p class="intro-text">听这张盘最神奇的地方，在于鲍比·麦克费林的声音几乎能扮演整支乐队：时而清澈如童声合唱，时而用拍打胸口和弹舌模拟鼓点与拨弦，甚至能精准拉出第二把大提琴的声部；而马友友的大提琴则像一条温暖的丝带，稳稳托住所有俏皮的即兴。录音极其通透自然，在客厅音箱里能清楚听到弓弦摩擦的木头质感与歌者愉悦的呼吸声。</p>
+    </div>
+    <div class="intro-block">
+      <div class="intro-label">居家聆听小贴士</div>
+      <p class="intro-text">整张专辑音量柔和均衡、毫无刺耳巨响，真正做到“大人听门道、宝宝听热闹”。白天陪宝宝在爬行垫上玩耍时，第 3 首《野蜂飞舞》、第 8 首《草原小狼》、第 11 首《乡村欢舞》特别能逗乐孩子；傍晚或睡前则可以重点听第 4 首《星光》、第 5 首《嘘，小宝贝》和第 12 首《G 弦上的咏叹调》。</p>
+    </div>
   </div>
   <div class="sec-title">
-    <span>曲目与讲解</span>
+    <span>曲目详解</span>
     <span class="sec-hint">曲号与 CD 机屏幕一致</span>
   </div>
   
@@ -163,7 +197,7 @@
             <span class="track-dur">03:54</span>
           </div>
           <div class="track-en">Grace</div>
-          <p class="track-desc">轻柔舒缓的开场，人声哼唱像微风一样托起大提琴，瞬间让客厅安静温暖下来。</p>
+          <p class="track-desc">鲍比·麦克费林专门为这张专辑谱写的开场曲。没有歌词，只有温暖澄澈的人声吟唱，像清晨拉开窗帘时扑面而来的微风。马友友的大提琴缓缓加入，两者的声线彼此缠绕、轻重相宜，不到一分钟就能让整个客厅的气氛安静下来，仿佛进入一片温柔的世外桃源。</p>
         </div>
         <div class="track-card">
           <div class="track-head">
@@ -172,7 +206,7 @@
             <span class="track-dur">04:03</span>
           </div>
           <div class="track-en">Vivaldi: Andante</div>
-          <p class="track-desc">维瓦尔第的巴洛克名段，原本由曼陀林演奏，这里改由人声与大提琴一问一答，清澈灵动。</p>
+          <p class="track-desc">改编自意大利巴洛克大师维瓦尔第的《G 大调双曼陀林协奏曲》第二乐章。原曲本由两把清脆的拨弦曼陀林演奏，这里巧妙改由人声轻唱高声部、大提琴用拨弦与拉弓交替回应。听的时候可以留意两人像一问一答般的默契对唱，既有古典音乐的精致端庄，又多了几分鲜活的呼吸感。</p>
         </div>
         <div class="track-card">
           <div class="track-head">
@@ -181,7 +215,7 @@
             <span class="track-dur">01:09</span>
           </div>
           <div class="track-en">Flight of the Bumblebee</div>
-          <p class="track-desc">只有一分钟出头的趣味炫技小品，人声和大提琴像两只调皮的小蜜蜂在客厅里追逐。</p>
+          <p class="track-desc">俄国作曲家林姆斯基-科萨科夫最家喻户晓的炫技小品，短短 1 分多钟却妙趣横生！马友友在飞快拉奏密集音符的同时，鲍比用人声精准模拟大黄蜂嗡嗡振翅和盘旋追逐的声音，甚至还能听出两人憋不住的笑意。两只调皮的小蜜蜂在客厅里兜了一圈又迅速飞走，每次放这首都能把大人和宝宝逗笑。</p>
         </div>
         <div class="track-card">
           <div class="track-head">
@@ -190,7 +224,7 @@
             <span class="track-dur">04:04</span>
           </div>
           <div class="track-en">Stars</div>
-          <p class="track-desc">静谧梦幻的夜色旋律，大提琴沉稳的低音像晚安的拥抱，很适合傍晚放给宝宝听。</p>
+          <p class="track-desc">同样出自鲍比·麦克费林的原创曲目，描绘的是静谧深蓝的夏夜星空。开头人声像点点星光轻轻闪烁，随后马友友拉出深沉宽广的低音旋律，仿佛长辈温柔安稳的怀抱。整首曲子节奏缓慢均匀、几乎没有起伏突变，非常适合傍晚关掉大灯、留一盏暖黄小夜灯时放给全家听。</p>
         </div>
         <div class="track-card">
           <div class="track-head">
@@ -199,7 +233,7 @@
             <span class="track-dur">02:36</span>
           </div>
           <div class="track-en">Hush Little Baby</div>
-          <p class="track-desc">专辑同名经典英文摇篮曲！温柔又带点俏皮的节奏，是哄小宝宝的王牌曲目。</p>
+          <p class="track-desc">专辑同名主打曲，改编自欧美流传百年的经典英文童谣摇篮曲（歌词大意是“嘘，小宝贝别哭，爸爸会给你买一只知更鸟、一枚钻戒、一面小镜子……”）。鲍比用无比宠溺轻柔的嗓音娓娓唱来，马友友的大提琴在旁边轻轻摇晃着节奏，就像在推着摇篮一样，是哄小宝宝入睡的头号王牌曲目。</p>
         </div>
         <div class="track-card">
           <div class="track-head">
@@ -208,7 +242,7 @@
             <span class="track-dur">06:27</span>
           </div>
           <div class="track-en">Rachmaninoff: Vocalise</div>
-          <p class="track-desc">拉赫玛尼诺夫最动人的无词歌，悠长深情的大提琴旋律与空灵人声交织，听着非常治愈。</p>
+          <p class="track-desc">俄国浪漫派大师拉赫玛尼诺夫最动人的传世“无词歌”。原曲是为女高音和钢琴而写，没有一句歌词，全靠绵长深情的旋律直击人心。在这版演绎中，马友友用如泣如诉的大提琴声线唱出主旋律，鲍比则用空灵的高音人声做背景和声，6 分多钟一气呵成，听完心里像被温水熨帖过一样舒坦。</p>
         </div>
         <div class="track-card">
           <div class="track-head">
@@ -217,7 +251,7 @@
             <span class="track-dur">04:13</span>
           </div>
           <div class="track-en">Bach: Musette</div>
-          <p class="track-desc">改编自巴赫写给妻子的音乐笔记本，欢快轻盈，带着浓浓的田园舞曲气息。</p>
+          <p class="track-desc">选自巴赫写给第二任妻子安娜·玛格达莱娜的《家庭音乐笔记本》，原是巴赫一家人在客厅里弹着玩的轻松小品。曲中低音持续嗡鸣，模仿苏格兰风笛的田园风味，节奏明快雀跃。两人在保留巴赫原汁原味的基础上加入了即兴的拍手与人声律动，听着让人忍不住跟着轻轻点头打拍子。</p>
         </div>
         <div class="track-card">
           <div class="track-head">
@@ -226,7 +260,7 @@
             <span class="track-dur">02:52</span>
           </div>
           <div class="track-en">Coyote</div>
-          <p class="track-desc">充满童趣的即兴小品，人声模仿各种俏皮的节奏与声响，白天陪宝宝玩耍时气氛极好。</p>
+          <p class="track-desc">全碟最具童心和想象力的即兴小品！鲍比用嘴巴模拟出草原上的风声、脚步声、拍打胸口的鼓点，甚至还有几声顽皮的小狼叫，马友友则用大提琴的滑音、拨弦和敲击琴箱来配合讲故事。整首曲子就像一部没有台词的趣味动画片，白天陪宝宝玩耍时气氛极好。</p>
         </div>
         <div class="track-card">
           <div class="track-head">
@@ -235,7 +269,7 @@
             <span class="track-dur">02:37</span>
           </div>
           <div class="track-en">Barrière: Allegro Prestissimo</div>
-          <p class="track-desc">活泼明快的古典二重奏，人声灵巧地扮演第二把大提琴，配合天衣无缝。</p>
+          <p class="track-desc">18 世纪法国大提琴家巴里埃尔创作的《G 大调双大提琴奏鸣曲》终乐章。令人拍案叫绝的是，原本需要两把大提琴高速对拉的复杂声部，在这里由鲍比单凭纯人声顶替了第二把大提琴！两人音准咬合得天衣无缝，你追我赶、痛快淋漓，展现了两大师惊人的默契与功力。</p>
         </div>
         <div class="track-card">
           <div class="track-head">
@@ -244,7 +278,7 @@
             <span class="track-dur">02:38</span>
           </div>
           <div class="track-en">Gounod &amp; Bach: Ave Maria</div>
-          <p class="track-desc">家喻户晓的经典圣母颂，巴赫的钢琴伴奏化作人声轻唱，马友友拉出主旋律，圣洁温柔。</p>
+          <p class="track-desc">全世界最著名的《圣母颂》版本之一：19 世纪法国作曲家古诺，在巴赫《平均律钢琴曲集》第一首前奏曲的伴奏之上，添写了一条圣洁优美的旋律。这里鲍比用轻盈流动的人声化作巴赫的钢琴分解和弦，马友友拉出清澈深情的主旋律，纯净得像清晨教堂里洒下的一束光。</p>
         </div>
         <div class="track-card">
           <div class="track-head">
@@ -253,7 +287,7 @@
             <span class="track-dur">05:39</span>
           </div>
           <div class="track-en">Hoedown!</div>
-          <p class="track-desc">热情欢快的美国乡村舞曲风格，节奏感十足，白天听着特别提神开心。</p>
+          <p class="track-desc">热情洋溢的美国乡村草坪舞曲风格。曲子中段两人各自“斗技”，人声模仿班卓琴和打击乐，大提琴则像小提琴手在乡村舞会上欢快拉奏，越拉越热闹，却又始终保持着温暖悦耳的尺度。白天在客厅干家务、晒太阳或逗宝宝开心时，放这首最能提振精气神。</p>
         </div>
         <div class="track-card">
           <div class="track-head">
@@ -262,7 +296,7 @@
             <span class="track-dur">05:12</span>
           </div>
           <div class="track-en">Bach: Air</div>
-          <p class="track-desc">巴赫最著名的舒缓名曲之一，大提琴拉出如丝绸般顺滑的旋律，百听不厌。</p>
+          <p class="track-desc">巴赫《第三号管弦乐组曲》中最妇孺皆知的慢乐章，也是古典音乐史上最伟大的舒缓旋律之一。通常由整支弦乐队演奏，而马友友和鲍比用最精简的一琴一人声，反倒拉出了格外亲密、如丝绸般顺滑的温暖质感。节奏沉静稳健，无论听多少遍都不会觉得腻。</p>
         </div>
         <div class="track-card">
           <div class="track-head">
@@ -271,7 +305,7 @@
             <span class="track-dur">01:11</span>
           </div>
           <div class="track-en">Good-Bye</div>
-          <p class="track-desc">短短一分钟的温柔尾声，轻轻为整张专辑画上安静的句号。</p>
+          <p class="track-desc">短短一分多钟的温柔尾声。旋律轻巧含蓄，像老朋友做客结束、站在门口笑着轻声道别，又像给已经睡着的小宝宝轻轻掖好被角，不疾不徐地为整张充满爱意的专辑画上安静的句号。</p>
         </div>
   <div class="footer-nav">
     <div>家里收藏 CD 导览 · 扫码即看</div>
