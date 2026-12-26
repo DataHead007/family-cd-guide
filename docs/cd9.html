@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>CD 09 · 皇后乐队《白金精选》第一张（Greatest Hits）</title>
+<style>
+  :root {
+    --bg: #faf8f5;
+    --card: #ffffff;
+    --text: #1f1f1f;
+    --sub: #4d4d52;
+    --muted: #828287;
+    --border: rgba(0, 0, 0, 0.08);
+    --base-size: 17px;
+  }
+  body.fs-lg { --base-size: 20px; }
+  body.fs-xl { --base-size: 23px; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    font-size: var(--base-size);
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+    padding-bottom: 52px;
+  }
+  .topbar {
+    position: sticky; top: 0; z-index: 20;
+    background: rgba(250, 248, 245, 0.94);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border);
+    padding: 10px 16px;
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  }
+  .nav-back {
+    text-decoration: none; color: var(--text); font-size: 15px; font-weight: 600;
+    display: inline-flex; align-items: center; gap: 4px;
+  }
+  .font-switcher {
+    display: inline-flex; background: rgba(0,0,0,0.06); padding: 3px; border-radius: 99px; gap: 2px;
+  }
+  .font-switcher button {
+    border: none; background: transparent; padding: 5px 11px; border-radius: 99px;
+    font-size: 13px; color: var(--sub); cursor: pointer; font-weight: 500;
+  }
+  .font-switcher button.active {
+    background: #fff; color: var(--text); font-weight: 700;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.1);
+  }
+  .container { max-width: 700px; margin: 0 auto; padding: 18px 16px; }
+  .hero {
+    border-radius: 20px; padding: 22px 20px; color: #fff;
+    box-shadow: 0 10px 28px rgba(0,0,0,0.12);
+    margin-bottom: 18px;
+  }
+  .hero-badge {
+    display: inline-block; background: rgba(255,255,255,0.22);
+    padding: 3px 11px; border-radius: 99px; font-size: 13px; font-weight: 700;
+    letter-spacing: 0.05em; margin-bottom: 10px;
+  }
+  .hero h1 { margin: 0 0 6px; font-size: 1.38em; line-height: 1.35; }
+  .hero-en { font-size: 0.78em; opacity: 0.88; margin-bottom: 10px; }
+  .hero-meta { font-size: 0.82em; opacity: 0.94; font-weight: 500; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+  .tag {
+    background: rgba(255,255,255,0.2); padding: 3px 10px;
+    border-radius: 99px; font-size: 13px; font-weight: 500;
+  }
+  .intro-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 18px; padding: 18px 20px; margin-bottom: 18px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.03);
+  }
+  .intro-block + .intro-block {
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px dashed rgba(0,0,0,0.09);
+  }
+  .intro-label {
+    font-size: 0.82em; font-weight: 700; color: var(--accent-c, #7b4b2a);
+    letter-spacing: 0.04em; margin-bottom: 5px;
+  }
+  .intro-text { margin: 0; color: var(--text); font-size: 0.95em; line-height: 1.75; }
+  .note-card {
+    background: #f6efe6; border: 1px solid rgba(123, 75, 42, 0.16);
+    border-radius: 16px; padding: 15px 18px; margin-bottom: 20px;
+  }
+  .note-title {
+    font-size: 0.86em; font-weight: 700; color: #7b4b2a; margin-bottom: 6px;
+  }
+  .note-text {
+    margin: 0; font-size: 0.9em; color: #4a3a2c; line-height: 1.7;
+  }
+  .sec-title {
+    font-size: 1.08em; font-weight: 700; margin: 4px 0 12px 4px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .sec-hint { font-size: 13px; font-weight: 400; color: var(--muted); }
+  .group-banner {
+    margin: 20px 0 10px;
+    padding: 8px 14px;
+    border-radius: 12px;
+    background: rgba(0,0,0,0.045);
+    border-left: 4px solid var(--accent-c, #7b4b2a);
+    font-size: 0.88em;
+    font-weight: 700;
+    color: var(--text);
+  }
+  .track-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 16px; padding: 16px 18px; margin-bottom: 13px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.025);
+  }
+  .track-head {
+    display: flex; align-items: baseline; gap: 10px;
+  }
+  .track-num {
+    font-size: 1.05em; font-weight: 800; font-variant-numeric: tabular-nums;
+    min-width: 28px; flex-shrink: 0;
+  }
+  .track-cn { font-weight: 700; font-size: 1.05em; flex: 1; line-height: 1.38; }
+  .track-dur {
+    font-size: 0.78em; color: var(--muted); font-variant-numeric: tabular-nums; flex-shrink: 0;
+  }
+  .track-en {
+    font-size: 0.75em; color: var(--muted); margin: 3px 0 9px 38px; line-height: 1.4;
+  }
+  .track-desc {
+    margin: 0 0 0 38px; color: var(--sub); font-size: 0.93em; line-height: 1.72;
+  }
+  /* Collapsible lyric guide */
+  .lyric-box {
+    margin: 11px 0 0 38px;
+    border-radius: 12px;
+    background: #faf6f1;
+    border: 1px solid rgba(0, 0, 0, 0.07);
+    overflow: hidden;
+  }
+  .lyric-box summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 9px 13px;
+    font-size: 0.84em;
+    font-weight: 700;
+    color: var(--accent-c, #8b1e3f);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .lyric-box summary::-webkit-details-marker { display: none; }
+  .lyric-box summary::after {
+    content: "展开 ▾";
+    font-size: 0.9em;
+    font-weight: 600;
+    opacity: 0.85;
+  }
+  .lyric-box[open] summary::after {
+    content: "收起 ▴";
+  }
+  .lyric-box[open] summary {
+    border-bottom: 1px dashed rgba(0, 0, 0, 0.09);
+  }
+  .lyric-body {
+    padding: 12px 14px 14px;
+    font-size: 0.88em;
+    line-height: 1.68;
+    color: #3a3532;
+  }
+  .lyric-sec-label {
+    font-size: 0.86em;
+    font-weight: 700;
+    color: var(--accent-c, #8b1e3f);
+    margin-bottom: 4px;
+  }
+  .lyric-summary {
+    margin: 0 0 11px;
+  }
+  .quote-item {
+    background: #ffffff;
+    border-left: 3px solid var(--accent-c, #8b1e3f);
+    border-radius: 8px;
+    padding: 8px 11px;
+    margin-top: 7px;
+  }
+  .quote-en {
+    font-size: 0.9em;
+    color: #5c5652;
+    font-style: italic;
+    line-height: 1.45;
+  }
+  .quote-cn {
+    font-size: 0.96em;
+    color: #1f1f1f;
+    font-weight: 600;
+    margin-top: 2px;
+    line-height: 1.5;
+  }
+  .footer-nav {
+    margin-top: 28px; text-align: center; font-size: 14px; color: var(--muted);
+  }
+  .footer-nav a {
+    display: inline-block; margin-top: 8px; padding: 10px 22px;
+    background: #fff; border: 1px solid var(--border); border-radius: 99px;
+    color: var(--text); text-decoration: none; font-weight: 600;
+  }
+  .idx-card {
+    display: block; text-decoration: none; color: inherit;
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 16px; padding: 16px 18px; margin-bottom: 12px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.03);
+    border-left: 6px solid var(--accent-c, #333);
+  }
+  .idx-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
+  .idx-num { font-size: 13px; font-weight: 800; color: var(--accent-c, #333); }
+  .idx-meta { font-size: 13px; color: var(--muted); }
+  .idx-title { font-size: 1.08em; font-weight: 700; margin-bottom: 4px; }
+  .idx-artist { font-size: 0.85em; color: var(--sub); }
+</style>
+</head>
+<body>
+<div class="topbar">
+  <a class="nav-back" href="./index.html">‹ 全部 CD 目录</a>
+  <div class="font-switcher" aria-label="字体大小">
+    <button data-sz="md">标准</button>
+    <button data-sz="lg">大字</button>
+    <button data-sz="xl">特大</button>
+  </div>
+</div>
+<div class="container">
+  <div class="hero" style="background:linear-gradient(135deg, #8b1e3f, #1f242d);">
+    <div class="hero-badge">CD 09</div>
+    <h1>皇后乐队《白金精选》第一张（Greatest Hits）</h1>
+    <div class="hero-en">Queen - Greatest Hits (2011 Japanese SHM-CD Remaster, UICX-75011)</div>
+    <div class="hero-meta">Queen（皇后乐队 / 主唱 Freddie Mercury）<br/>18 首 · 63 分钟 · 2011 重制日版（含独占加曲）</div>
+    <div class="tags"><span class="tag">摇滚殿堂</span><span class="tag">全场大合唱</span><span class="tag">含歌词含义</span></div>
+  </div>
+  <div class="intro-card" style="--accent-c:#8b1e3f">
+    <div class="intro-block">
+      <div class="intro-label">唱片背景与故事</div>
+      <p class="intro-text">《Greatest Hits》最初发行于 1981 年，是英国唱片史上销量第一的传奇专辑——平均每三个英国家庭里就有一张！这张 CD 采自口碑极佳的 2011 年日本 SHM-CD 40 周年重制版（UICX-75011），不仅完整收录了皇后乐队 1974 至 1980 年最辉煌的 17 首旷世名曲，还在最后额外附赠了一首日版独占彩蛋曲《Teo Torriatte（让我们紧握双手）》，主唱弗雷迪·墨丘利在副歌里亲自唱起了温柔的日语歌词。</p>
+    </div>
+    <div class="intro-block">
+      <div class="intro-label">这张盘的听感亮点</div>
+      <p class="intro-text">皇后乐队最迷人的地方，是把华丽的古典歌剧合唱、硬派电吉他与流行旋律融为一体。你可以在第 1 首《波西米亚狂想曲》里一口气听完抒情钢琴、歌剧飙高音和硬摇滚；也能在《We Will Rock You》《We Are The Champions》里瞬间感受到体育场万人跺脚合唱的震撼能量。</p>
+    </div>
+    <div class="intro-block">
+      <div class="intro-label">居家聆听小贴士</div>
+      <p class="intro-text">这张盘气场澎湃、充满生命力，最适合白天开车、做家务或聚会提神时播放。每首歌下方都配备了可折叠的「歌词含义与经典金句」，点开就能一边听弗雷迪天籁般的嗓音，一边看懂这首歌在唱什么！</p>
+    </div>
+  </div>
+  <div class="sec-title">
+    <span>曲目详解</span>
+    <span class="sec-hint">曲号与 CD 机屏幕一致</span>
+  </div>
+  
+        <div class="track-card">
+          <div class="track-head">
+            <span class="track-num" style="color:#8b1e3f">01</span>
+            <span class="track-cn">波西米亚狂想曲</span>
+            <span class="track-dur">05:56</span>
+          </div>
+          <div class="track-en">Bohemian Rhapsody</div>
+          <p class="track-desc">摇滚史上最伟大的奇观之一！弗雷迪·墨丘利打破了流行歌“不能超过 3 分钟、必须有副歌”的铁律，在近 6 分钟里把无伴奏合唱、钢琴抒情、歌剧对唱和重金属吉他无缝缝合在一起，2018 年奥斯卡获奖同名传记电影更是让它再次风靡全球。</p>
+          <details class="lyric-box" style="--accent-c:#8b1e3f">
+            <summary>📖 歌词含义与经典金句</summary>
+            <div class="lyric-body">
+              <div class="lyric-sec-label">这首歌在唱什么</div>
+              <p class="lyric-summary">整首歌像一部浓缩的微型歌剧：开篇迷茫发问“这是现实还是幻梦”；中段向母亲忏悔自己犯下大错、告别人生；歌剧段则是天使与恶魔在灵魂法庭上的激烈辩论（伽利略、费加罗轮番登场）；硬摇滚段爆发不甘与反抗；最后归于平静的释然——“风吹向哪里，其实都无所谓了”。</p>
+              <div class="lyric-sec-label">边听边认 · 经典金句中英对照</div>
+              
+          <div class="quote-item">
+            <div class="quote-en">Is this the real life? Is this just fantasy?</div>
+            <div class="quote-cn">这是真实的人生，还是只是一场幻梦？</div>
+          </div>
+          <div class="quote-item">
+            <div class="quote-en">Mama, just killed a man...</div>
+            <div class="quote-cn">妈妈，我刚刚毁掉了一个人（也毁了自己的人生）……</div>
+          </div>
+          <div class="quote-item">
+            <div class="quote-en">Nothing really matters, anyone can see.</div>
+            <div class="quote-cn">其实没有什么真正要紧，谁都看得清。</div>
+          </div>
+            </div>
+          </details>
+        </div>
+        <div class="track-card">
+          <div class="track-head">
+            <span class="track-num" style="color:#8b1e3f">02</span>
+            <span class="track-cn">又一个倒下了</span>
+            <span class="track-dur">03:35</span>
+          </div>
+          <div class="track-en">Another One Bites The Dust</div>
+          <p class="track-desc">贝斯手约翰·迪肯创作的皇后乐队美国销量最高单曲！那段标志性的低音贝斯律动一响起就让人忍不住跟着点头。当年迈克尔·杰克逊在后台听完力劝乐队把它当主打单曲发行，结果一举拿下公告牌冠军。</p>
+          <details class="lyric-box" style="--accent-c:#8b1e3f">
+            <summary>📖 歌词含义与经典金句</summary>
+            <div class="lyric-body">
+              <div class="lyric-sec-label">这首歌在唱什么</div>
+              <p class="lyric-summary">借用西部牛仔决斗的画面感，唱出在逆境与挑战面前毫不退缩、一个接一个战胜对手的霸气与自信，节奏极其带感，听着特别解气提神。</p>
+              <div class="lyric-sec-label">边听边认 · 经典金句中英对照</div>
+              
+          <div class="quote-item">
+            <div class="quote-en">Another one bites the dust!</div>
+            <div class="quote-cn">又一个手下败将倒下了！</div>
+          </div>
+          <div class="quote-item">
+            <div class="quote-en">Are you ready, hey, are you ready for this?</div>
+            <div class="quote-cn">你准备好了吗，准备好迎接这一刻了吗？</div>
+          </div>
+            </div>
+          </details>
+        </div>
+        <div class="track-card">
+          <div class="track-head">
+            <span class="track-num" style="color:#8b1e3f">03</span>
+            <span class="track-cn">杀手皇后</span>
+            <span class="track-dur">03:01</span>
+          </div>
+          <div class="track-en">Killer Queen</div>
+          <p class="track-desc">1974 年让皇后乐队真正一举成名的华丽流行摇滚名曲！钢琴灵巧轻盈，布莱恩·梅的多轨吉他和声像交响乐般精致，带着浓浓的英式幽默与贵族腔调。</p>
+          <details class="lyric-box" style="--accent-c:#8b1e3f">
+            <summary>📖 歌词含义与经典金句</summary>
+            <div class="lyric-body">
+              <div class="lyric-sec-label">这首歌在唱什么</div>
+              <p class="lyric-summary">俏皮地描绘了一位出身名门、优雅又危险的顶级社交名媛：她随身带着法国香槟、举止如玛丽王后般讲究，谈吐犀利迷人，能像激光一样瞬间俘获人心。</p>
+              <div class="lyric-sec-label">边听边认 · 经典金句中英对照</div>
+              
+          <div class="quote-item">
+            <div class="quote-en">She&#x27;s a Killer Queen, gunpowder, gelatine, dynamite with a laser beam.</div>
+            <div class="quote-cn">她是致命的杀手皇后，如火药、如炸药、如激光般耀眼惊艳。</div>
+          </div>
+          <div class="quote-item">
+            <div class="quote-en">Guaranteed to blow your mind, anytime.</div>
+            <div class="quote-cn">保证随时让你惊叹倾倒。</div>
+          </div>
+            </div>
+          </details>
+        </div>
+        <div class="track-card">
+          <div class="track-head">
+            <span class="track-num" style="color:#8b1e3f">04</span>
+            <span class="track-cn">丰满女孩</span>
+            <span class="track-dur">03:23</span>
+          </div>
+          <div class="track-en">Fat Bottomed Girls</div>
+          <p class="track-desc">吉他手布莱恩·梅创作的热辣硬摇滚金曲！开头直接由四人饱满的无伴奏合唱炸响，紧接着是极具力量感的低音调弦电吉他，粗犷爽朗又充满英式调侃幽默。</p>
+          <details class="lyric-box" style="--accent-c:#8b1e3f">
+            <summary>📖 歌词含义与经典金句</summary>
+            <div class="lyric-body">
+              <div class="lyric-sec-label">这首歌在唱什么</div>
+              <p class="lyric-summary">用幽默直白的口吻，礼赞那些丰满自信、充满生命力与热情的女性，唱着正是她们让摇滚世界转动起来，直率又带点淘气的摇滚精神。</p>
+              <div class="lyric-sec-label">边听边认 · 经典金句中英对照</div>
+              
+          <div class="quote-item">
+            <div class="quote-en">Fat bottomed girls, you make the rockin&#x27; world go &#x27;round!</div>
+            <div class="quote-cn">丰满热情的姑娘们，是你们让这个摇滚世界转起来！</div>
+          </div>
+            </div>
+          </details>
+        </div>
+        <div class="track-card">
+          <div class="track-head">
+            <span class="track-num" style="color:#8b1e3f">05</span>
+            <span class="track-cn">自行车比赛</span>
+            <span class="track-dur">03:01</span>
+          </div>
+          <div class="track-en">Bicycle Race</div>
+          <p class="track-desc">弗雷迪在法国看环法自行车赛时突发奇想写出的鬼才之作！中间居然真的安排了一段由几十个真自行车铃铛叮铃铃合奏的间奏，俏皮热闹得像一场街头嘉年华。</p>
+          <details class="lyric-box" style="--accent-c:#8b1e3f">
+            <summary>📖 歌词含义与经典金句</summary>
+            <div class="lyric-body">
+              <div class="lyric-sec-label">这首歌在唱什么</div>
+              <p class="lyric-summary">面对当年各种争论不休的流行文化、电影（星球大战、大白鲨）和政治话题，歌手笑着摆摆手说：“我统统不关心，我就想骑上我的自行车自由兜风！”</p>
+              <div class="lyric-sec-label">边听边认 · 经典金句中英对照</div>
+              
+          <div class="quote-item">
+            <div class="quote-en">I want to ride my bicycle, I want to ride my bike!</div>
+            <div class="quote-cn">我想骑上我的自行车，自由自在地去兜风！</div>
+          </div>
+            </div>
+          </details>
+        </div>
+        <div class="track-card">
+          <div class="track-head">
+            <span class="track-num" style="color:#8b1e3f">06</span>
+            <span class="track-cn">你是我最好的朋友</span>
+            <span class="track-dur">02:53</span>
+          </div>
+          <div class="track-en">You&#x27;re My Best Friend</div>
+          <p class="track-desc">贝斯手约翰·迪肯写给新婚妻子的甜蜜情歌，全碟最温暖明媚的作品之一！清脆温暖的电钢琴前奏瞬间点亮心情，旋律甜而不腻，非常适合全家一起听。</p>
+          <details class="lyric-box" style="--accent-c:#8b1e3f">
+            <summary>📖 歌词含义与经典金句</summary>
+            <div class="lyric-body">
+              <div class="lyric-sec-label">这首歌在唱什么</div>
+              <p class="lyric-summary">朴实真挚地向爱人告白：无论顺境还是风雨，无论走到哪里，你不仅是我最爱的人，更是我一辈子最信赖、最好的朋友。</p>
+              <div class="lyric-sec-label">边听边认 · 经典金句中英对照</div>
+              
+          <div class="quote-item">
+            <div class="quote-en">Ooh, you make me live!</div>
+            <div class="quote-cn">哦，是你让我的生命焕发光彩！</div>
+          </div>
+          <div class="quote-item">
+            <div class="quote-en">You&#x27;re the best friend that I ever had.</div>
+            <div class="quote-cn">你是我这辈子拥有过最好的朋友。</div>
+          </div>
+            </div>
+          </details>
+        </div>
+        <div class="track-card">
+          <div class="track-head">
+            <span class="track-num" style="color:#8b1e3f">07</span>
+            <span class="track-cn">别阻止我</span>
+            <span class="track-dur">03:30</span>
+          </div>
+          <div class="track-en">Don&#x27;t Stop Me Now</div>
+          <p class="track-desc">曾被英国神经科学家通过节奏、调性与歌词分析评选为“人类史上最能让人瞬间感到快乐的歌曲”！从轻柔的钢琴独白骤然加速成火箭般奔腾的狂欢，听完浑身充满电量。</p>
+          <details class="lyric-box" style="--accent-c:#8b1e3f">
+            <summary>📖 歌词含义与经典金句</summary>
+            <div class="lyric-body">
+              <div class="lyric-sec-label">这首歌在唱什么</div>
+              <p class="lyric-summary">淋漓尽致地表达一种酣畅淋漓的巅峰快乐——感觉自己像一颗划破夜空的流星、像一艘飞向火星的火箭，此刻正享受着最棒的时光，谁也别想拦住我！</p>
+              <div class="lyric-sec-label">边听边认 · 经典金句中英对照</div>
+              
+          <div class="quote-item">
+            <div class="quote-en">Don&#x27;t stop me now, I&#x27;m having such a good time, I&#x27;m having a ball!</div>
+            <div class="quote-cn">此刻别拦住我，我正开心得不得了，尽情狂欢！</div>
+          </div>
+          <div class="quote-item">
+            <div class="quote-en">I&#x27;m a shooting star leaping through the sky.</div>
+            <div class="quote-cn">我是一颗划破天际的闪耀流星。</div>
+          </div>
+            </div>
+          </details>
+        </div>
+        <div class="track-card">
+          <div class="track-head">
+            <span class="track-num" style="color:#8b1e3f">08</span>
+            <span class="track-cn">拯救我</span>
+            <span class="track-dur">03:48</span>
+          </div>
+          <div class="track-en">Save Me</div>
+          <p class="track-desc">布莱恩·梅创作的深情摇滚抒情史诗。从温柔忧伤的钢琴与弗雷迪细腻的低吟缓缓起步，到副歌突然爆发出撕裂般的高音与电吉他solo，情感张力极其动人。</p>
+          <details class="lyric-box" style="--accent-c:#8b1e3f">
+            <summary>📖 歌词含义与经典金句</summary>
+            <div class="lyric-body">
+              <div class="lyric-sec-label">这首歌在唱什么</div>
+              <p class="lyric-summary">唱的是经历感情破裂后的心碎与思念：回忆曾经彼此依偎的温暖，如今独自面对空荡荡的房间，忍不住呼唤爱人回来拯救自己，却又明白一切或许已无法重来。</p>
+              <div class="lyric-sec-label">边听边认 · 经典金句中英对照</div>
+              
+          <div class="quote-item">
+            <div class="quote-en">Save me, save me, save me, I can&#x27;t face this life alone.</div>
+            <div class="quote-cn">救救我吧，我无法独自面对这样的人生。</div>
+          </div>
+            </div>
+          </details>
+        </div>
+        <div class="track-card">
+          <div class="track-head">
+            <span class="track-num" style="color:#8b1e3f">09</span>
+            <span class="track-cn">名叫爱的疯狂小东西</span>
+            <span class="track-dur">02:45</span>
+          </div>
+          <div class="track-en">Crazy Little Thing Called Love</div>
+          <p class="track-desc">弗雷迪在酒店泡澡时只花 10 分钟就一气呵成写出来的传奇金曲！向“猫王”埃尔维斯·普雷斯利致敬的 50 年代复古摇摆乐，轻快潇洒，甚至平时很少弹吉他的弗雷迪在现场也会亲自背起木吉他弹唱这首。</p>
+          <details class="lyric-box" style="--accent-c:#8b1e3f">
+            <summary>📖 歌词含义与经典金句</summary>
+            <div class="lyric-body">
+              <div class="lyric-sec-label">这首歌在唱什么</div>
+              <p class="lyric-summary">用轻松调皮的口吻调侃爱情让人神魂颠倒的魔力：这个叫“爱”的疯狂小东西，让我既着迷又手足无措，却又忍不住一头扎进去！</p>
+              <div class="lyric-sec-label">边听边认 · 经典金句中英对照</div>
+              
+          <div class="quote-item">
+            <div class="quote-en">This thing called love, I just can&#x27;t handle it.</div>
+            <div class="quote-cn">这个叫做爱的东西，我真是拿它没办法。</div>
+          </div>
+          <div class="quote-item">
+            <div class="quote-en">I gotta be cool, relax, get hip, get on my tracks.</div>
+            <div class="quote-cn">我得酷一点、放松点，跟上节奏出发。</div>
+          </div>
+            </div>
+          </details>
+        </div>
+        <div class="track-card">
+          <div class="track-head">
+            <span class="track-num" style="color:#8b1e3f">10</span>
+            <span class="track-cn">找一个去爱的人</span>
+            <span class="track-dur">04:57</span>
+          </div>
+          <div class="track-en">Somebody To Love</div>
+          <p class="track-desc">弗雷迪本人最引以为傲的代表作之一！灵感源自黑人福音灵魂乐，乐队三位成员在录音棚里反复叠加录了上百条人声轨道，硬生生用三张嘴唱出了百人教堂福音合唱团的磅礴气势！</p>
+          <details class="lyric-box" style="--accent-c:#8b1e3f">
+            <summary>📖 歌词含义与经典金句</summary>
+            <div class="lyric-body">
+              <div class="lyric-sec-label">这首歌在唱什么</div>
+              <p class="lyric-summary">像一场发自肺腑的呐喊与祈祷：每天辛苦工作、镜子里的自己渐渐疲惫，对着苍天一遍遍发问——“能不能帮我找一个真心去爱、也真心爱我的人？”真挚热烈，听完令人动容。</p>
+              <div class="lyric-sec-label">边听边认 · 经典金句中英对照</div>
+              
+          <div class="quote-item">
+            <div class="quote-en">Can anybody find me somebody to love?</div>
+            <div class="quote-cn">有谁能帮我找到一个可以去爱的人？</div>
+          </div>
+          <div class="quote-item">
+            <div class="quote-en">Each morning I get up I die a little, can barely stand on my feet.</div>
+            <div class="quote-cn">每个清晨醒来都倍感疲惫，几乎快站不稳脚跟。</div>
+          </div>
+            </div>
+          </details>
+        </div>
+        <div class="track-card">
+          <div class="track-head">
+            <span class="track-num" style="color:#8b1e3f">11</span>
+            <span class="track-cn">此刻我在这里</span>
+            <span class="track-dur">04:15</span>
+          </div>
+          <div class="track-en">Now I&#x27;m Here</div>
+          <p class="track-desc">布莱恩·梅在住院康复期间写下的硬摇滚力作，也是皇后乐队演唱会上最炸裂的开场保留曲目之一。左右声道交替回响的吉他与人声极具空间立体感，在客厅一对音箱上听特别过瘾。</p>
+          <details class="lyric-box" style="--accent-c:#8b1e3f">
+            <summary>📖 歌词含义与经典金句</summary>
+            <div class="lyric-body">
+              <div class="lyric-sec-label">这首歌在唱什么</div>
+              <p class="lyric-summary">记录了乐队早期巡演途中的奔波、回忆与回归舞台的骄傲——“刚才我还在那儿，转眼此刻我已站在这里”，充满摇滚乐手走南闯北的洒脱气魄。</p>
+              <div class="lyric-sec-label">边听边认 · 经典金句中英对照</div>
+              
+          <div class="quote-item">
+            <div class="quote-en">Now I&#x27;m here, now I&#x27;m there, I&#x27;m just a new man!</div>
+            <div class="quote-cn">此刻我在这里，转眼又在彼方，我已脱胎换骨！</div>
+          </div>
+            </div>
+          </details>
+        </div>
+        <div class="track-card">
+          <div class="track-head">
+            <span class="track-num" style="color:#8b1e3f">12</span>
+            <span class="track-cn">老派浪漫情人</span>
+            <span class="track-dur">02:53</span>
+          </div>
+          <div class="track-en">Good Old-Fashioned Lover Boy</div>
+          <p class="track-desc">俏皮优雅的英伦音乐厅轻喜剧风格！欢快的钢琴跳跃着推进，中间还安排了录音师迈克·斯通客串的一句温柔对唱，浪漫、风趣又充满绅士风度。</p>
+          <details class="lyric-box" style="--accent-c:#8b1e3f">
+            <summary>📖 歌词含义与经典金句</summary>
+            <div class="lyric-body">
+              <div class="lyric-sec-label">这首歌在唱什么</div>
+              <p class="lyric-summary">像一位穿着复古西装、捧着鲜花的老派绅士发出浪漫约会邀请：“坐上我的座驾，共进一顿美妙的烛光晚餐，让我用最老派的浪漫宠爱你。”</p>
+              <div class="lyric-sec-label">边听边认 · 经典金句中英对照</div>
+              
+          <div class="quote-item">
+            <div class="quote-en">Ooh love, ooh lover boy, what&#x27;re you doing tonight, hey boy?</div>
+            <div class="quote-cn">哦亲爱的老派情人，今晚有什么浪漫安排呀？</div>
+          </div>
+            </div>
+          </details>
+        </div>
+        <div class="track-card">
+          <div class="track-head">
+            <span class="track-num" style="color:#8b1e3f">13</span>
+            <span class="track-cn">爱情这场游戏</span>
+            <span class="track-dur">03:33</span>
+          </div>
+          <div class="track-en">Play The Game</div>
+          <p class="track-desc">皇后乐队首次在专辑里大方使用电子合成器音效的标志性作品！开篇如宇宙波动般的合成器声骤然切入温暖钢琴，弗雷迪醇厚华丽的嗓音瞬间把情绪拉满。</p>
+          <details class="lyric-box" style="--accent-c:#8b1e3f">
+            <summary>📖 歌词含义与经典金句</summary>
+            <div class="lyric-body">
+              <div class="lyric-sec-label">这首歌在唱什么</div>
+              <p class="lyric-summary">敞开心扉劝慰曾经受过情伤的人：别因为害怕再次心碎就把自己关起来，鼓起勇气，再敞开胸怀去玩一场爱的游戏吧！</p>
+              <div class="lyric-sec-label">边听边认 · 经典金句中英对照</div>
+              
+          <div class="quote-item">
+            <div class="quote-en">Open up your mind and let me step inside.</div>
+            <div class="quote-cn">敞开你的心扉，让我走进你的世界。</div>
+          </div>
+          <div class="quote-item">
+            <div class="quote-en">So easy to love, so easy to play the game.</div>
+            <div class="quote-cn">去爱其实很简单，勇敢投入这场爱的游戏吧。</div>
+          </div>
+            </div>
+          </details>
+        </div>
+        <div class="track-card">
+          <div class="track-head">
+            <span class="track-num" style="color:#8b1e3f">14</span>
+            <span class="track-cn">飞侠哥顿</span>
+            <span class="track-dur">02:49</span>
+          </div>
+          <div class="track-en">Flash</div>
+          <p class="track-desc">1980 年科幻电影《飞侠哥顿》（Flash Gordon）的主题曲！极具戏剧感的钢琴重击配合鼓点与电影原声对白，气势恢宏又带着浓浓的 80 年代复古科幻趣味。</p>
+          <details class="lyric-box" style="--accent-c:#8b1e3f">
+            <summary>📖 歌词含义与经典金句</summary>
+            <div class="lyric-body">
+              <div class="lyric-sec-label">这首歌在唱什么</div>
+              <p class="lyric-summary">热情歌颂漫画里的宇宙英雄飞侠哥顿：他无所畏惧、拯救地球与全宇宙，只要呼喊一声“Flash! Ah-ah!”，奇迹就会降临！</p>
+              <div class="lyric-sec-label">边听边认 · 经典金句中英对照</div>
+              
+          <div class="quote-item">
+            <div class="quote-en">Flash! Ah-ah! Saviour of the universe!</div>
+            <div class="quote-cn">飞侠哥顿！啊哈！全宇宙的救世主！</div>
+          </div>
+            </div>
+          </details>
+        </div>
+        <div class="track-card">
+          <div class="track-head">
+            <span class="track-num" style="color:#8b1e3f">15</span>
+            <span class="track-cn">莱伊的七海</span>
+            <span class="track-dur">02:47</span>
+          </div>
+          <div class="track-en">Seven Seas Of Rhye</div>
+          <p class="track-desc">1974 年帮皇后乐队首次打入英国单曲榜前十的成名急先锋！开篇那串疾风骤雨般的双手钢琴分解和弦堪称一绝，短小精悍、奇幻感十足。</p>
+          <details class="lyric-box" style="--accent-c:#8b1e3f">
+            <summary>📖 歌词含义与经典金句</summary>
+            <div class="lyric-body">
+              <div class="lyric-sec-label">这首歌在唱什么</div>
+              <p class="lyric-summary">取材自弗雷迪小时候和妹妹一起编织的奇幻童话王国“Rhye（莱伊）”，唱出一位奇幻英雄跨过七大海洋、迎接冒险与荣光的豪情壮志。</p>
+              <div class="lyric-sec-label">边听边认 · 经典金句中英对照</div>
+              
+          <div class="quote-item">
+            <div class="quote-en">I descend upon your earth from the skies!</div>
+            <div class="quote-cn">我自天际降临你们的大地！</div>
+          </div>
+          <div class="quote-item">
+            <div class="quote-en">I challenge the mighty Titan and his troubadours.</div>
+            <div class="quote-cn">我向威严的泰坦巨人发起挑战。</div>
+          </div>
+            </div>
+          </details>
+        </div>
+        <div class="track-card">
+          <div class="track-head">
+            <span class="track-num" style="color:#8b1e3f">16</span>
+            <span class="track-cn">我们要震撼你</span>
+            <span class="track-dur">02:02</span>
+          </div>
+          <div class="track-en">We Will Rock You</div>
+          <p class="track-desc">全世界体育场馆里最著名的两分钟！吉他手布莱恩·梅想写一首“不需要乐器、观众光靠跺脚拍手就能一起参与”的歌，于是诞生了永载史册的“咚-咚-啪”节奏，最后一段电吉他独奏更是酣畅淋漓。</p>
+          <details class="lyric-box" style="--accent-c:#8b1e3f">
+            <summary>📖 歌词含义与经典金句</summary>
+            <div class="lyric-body">
+              <div class="lyric-sec-label">这首歌在唱什么</div>
+              <p class="lyric-summary">短短三段歌词勾勒出一个人从年少轻狂的街头小子、意气风发的青年，到满脸沧桑的老者的一生，但无论处在人生哪个阶段，心里那股不服输的热血永远都在——“我们必将震撼世界！”</p>
+              <div class="lyric-sec-label">边听边认 · 经典金句中英对照</div>
+              
+          <div class="quote-item">
+            <div class="quote-en">We will, we will rock you!</div>
+            <div class="quote-cn">我们必将震撼你！</div>
+          </div>
+          <div class="quote-item">
+            <div class="quote-en">You got mud on your face, you big disgrace, kicking your can all over the place.</div>
+            <div class="quote-cn">哪怕灰头土脸，依然昂首阔步走遍四方。</div>
+          </div>
+            </div>
+          </details>
+        </div>
+        <div class="track-card">
+          <div class="track-head">
+            <span class="track-num" style="color:#8b1e3f">17</span>
+            <span class="track-cn">我们是冠军</span>
+            <span class="track-dur">03:03</span>
+          </div>
+          <div class="track-en">We Are The Champions</div>
+          <p class="track-desc">常与上一首无缝连播的殿堂级胜利圣歌！每逢世界杯、奥运会等重大赛事夺冠时刻，全世界都会响起这首旋律。弗雷迪的钢琴与层层叠叠的华丽合唱，把荣耀与感动推向最高潮。</p>
+          <details class="lyric-box" style="--accent-c:#8b1e3f">
+            <summary>📖 歌词含义与经典金句</summary>
+            <div class="lyric-body">
+              <div class="lyric-sec-label">这首歌在唱什么</div>
+              <p class="lyric-summary">献给每一个历经坎坷依然坚持到底的普通人与胜利者：我也曾犯过错、受过挫折、吃过闭门羹，但我一路咬牙挺了过来；我们绝不向失败低头，因为我们就是自己的冠军！</p>
+              <div class="lyric-sec-label">边听边认 · 经典金句中英对照</div>
+              
+          <div class="quote-item">
+            <div class="quote-en">We are the champions, my friends, and we&#x27;ll keep on fighting till the end.</div>
+            <div class="quote-cn">朋友，我们就是冠军，我们会一直战斗到最后。</div>
+          </div>
+          <div class="quote-item">
+            <div class="quote-en">No time for losers, &#x27;cause we are the champions of the world!</div>
+            <div class="quote-cn">没时间留给失败者，因为我们是世界的冠军！</div>
+          </div>
+            </div>
+          </details>
+        </div>
+        <div class="track-card">
+          <div class="track-head">
+            <span class="track-num" style="color:#8b1e3f">18</span>
+            <span class="track-cn">紧握双手（日版独占加曲）</span>
+            <span class="track-dur">05:08</span>
+          </div>
+          <div class="track-en">Teo Torriatte (Let Us Cling Together) [Bonus Track]</div>
+          <p class="track-desc">你这张日本 SHM-CD 独有的珍贵彩蛋！皇后乐队在日本拥有极高人气，布莱恩·梅特意写下这首献给日本乐迷的感恩之歌，弗雷迪更是在副歌里用温柔深情的日语反复吟唱，温暖动人得像一场跨越国界的星空告别。</p>
+          <details class="lyric-box" style="--accent-c:#8b1e3f">
+            <summary>📖 歌词含义与经典金句</summary>
+            <div class="lyric-body">
+              <div class="lyric-sec-label">这首歌在唱什么</div>
+              <p class="lyric-summary">唱给远方挚友的深情约定：“即使岁月流逝、相隔万里，也请永远别忘记彼此的初心与温暖；让我们手牵着手，就这样一直走下去，愿爱长存。”副歌直接用日语唱出“手を取り合って（手牵着手）”。</p>
+              <div class="lyric-sec-label">边听边认 · 经典金句中英对照</div>
+              
+          <div class="quote-item">
+            <div class="quote-en">Let us cling together as the years go by, oh my love, my love.</div>
+            <div class="quote-cn">任凭岁月流转，让我们依然紧紧相依，我亲爱的挚友。</div>
+          </div>
+          <div class="quote-item">
+            <div class="quote-en">Teo toriatte kono mama ikou, aisuru hito yo.</div>
+            <div class="quote-cn">（日语）让我们手牵着手就这样走下去吧，我深爱的人啊。</div>
+          </div>
+            </div>
+          </details>
+        </div>
+  <div class="footer-nav">
+    <div>家里收藏 CD 导览 · 扫码即看</div>
+    <a href="./index.html">查看全部 9 张 CD 目录</a>
+  </div>
+</div>
+
+<script>
+(function(){
+  const saved = localStorage.getItem('cd_guide_fs') || 'lg';
+  function apply(sz) {
+    document.body.classList.remove('fs-lg', 'fs-xl');
+    if (sz === 'lg') document.body.classList.add('fs-lg');
+    if (sz === 'xl') document.body.classList.add('fs-xl');
+    localStorage.setItem('cd_guide_fs', sz);
+    document.querySelectorAll('.font-switcher button').forEach(b => {
+      b.classList.toggle('active', b.dataset.sz === sz);
+    });
+  }
+  document.querySelectorAll('.font-switcher button').forEach(b => {
+    b.addEventListener('click', () => apply(b.dataset.sz));
+  });
+  apply(saved);
+})();
+</script>
+
+</body>
+</html>

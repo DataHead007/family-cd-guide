@@ -3,11 +3,12 @@ import html
 from pathlib import Path
 from cd_data_part1 import CDS_PART1
 from cd_data_part2 import CDS_PART2
+from cd_data_part3 import CDS_PART3
 
 OUT_DIR = Path("/Users/zk.he/.gemini/antigravity/scratch/family-cd-guide/docs")
 OUT_DIR.mkdir(parents=True, exist_ok=True)
 
-CDS = CDS_PART1 + CDS_PART2
+CDS = CDS_PART1 + CDS_PART2 + CDS_PART3
 
 COMMON_CSS = """
   :root {
@@ -137,6 +138,75 @@ COMMON_CSS = """
   .track-desc {
     margin: 0 0 0 38px; color: var(--sub); font-size: 0.93em; line-height: 1.72;
   }
+  /* Collapsible lyric guide */
+  .lyric-box {
+    margin: 11px 0 0 38px;
+    border-radius: 12px;
+    background: #faf6f1;
+    border: 1px solid rgba(0, 0, 0, 0.07);
+    overflow: hidden;
+  }
+  .lyric-box summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 9px 13px;
+    font-size: 0.84em;
+    font-weight: 700;
+    color: var(--accent-c, #8b1e3f);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .lyric-box summary::-webkit-details-marker { display: none; }
+  .lyric-box summary::after {
+    content: "展开 ▾";
+    font-size: 0.9em;
+    font-weight: 600;
+    opacity: 0.85;
+  }
+  .lyric-box[open] summary::after {
+    content: "收起 ▴";
+  }
+  .lyric-box[open] summary {
+    border-bottom: 1px dashed rgba(0, 0, 0, 0.09);
+  }
+  .lyric-body {
+    padding: 12px 14px 14px;
+    font-size: 0.88em;
+    line-height: 1.68;
+    color: #3a3532;
+  }
+  .lyric-sec-label {
+    font-size: 0.86em;
+    font-weight: 700;
+    color: var(--accent-c, #8b1e3f);
+    margin-bottom: 4px;
+  }
+  .lyric-summary {
+    margin: 0 0 11px;
+  }
+  .quote-item {
+    background: #ffffff;
+    border-left: 3px solid var(--accent-c, #8b1e3f);
+    border-radius: 8px;
+    padding: 8px 11px;
+    margin-top: 7px;
+  }
+  .quote-en {
+    font-size: 0.9em;
+    color: #5c5652;
+    font-style: italic;
+    line-height: 1.45;
+  }
+  .quote-cn {
+    font-size: 0.96em;
+    color: #1f1f1f;
+    font-weight: 600;
+    margin-top: 2px;
+    line-height: 1.5;
+  }
   .footer-nav {
     margin-top: 28px; text-align: center; font-size: 14px; color: var(--muted);
   }
@@ -180,6 +250,27 @@ FONT_JS = """
 </script>
 """
 
+def render_lyric_html(lyrics, accent_color):
+    if not lyrics:
+        return ""
+    quotes_html = []
+    for en_q, cn_q in lyrics.get("quotes", []):
+        quotes_html.append(f"""
+          <div class="quote-item">
+            <div class="quote-en">{html.escape(en_q)}</div>
+            <div class="quote-cn">{html.escape(cn_q)}</div>
+          </div>""")
+    return f"""
+          <details class="lyric-box" style="--accent-c:{accent_color}">
+            <summary>📖 歌词含义与经典金句</summary>
+            <div class="lyric-body">
+              <div class="lyric-sec-label">这首歌在唱什么</div>
+              <p class="lyric-summary">{html.escape(lyrics['summary'])}</p>
+              <div class="lyric-sec-label">边听边认 · 经典金句中英对照</div>
+              {"".join(quotes_html)}
+            </div>
+          </details>"""
+
 def render_disc_page(cd):
     tags_html = "".join(f'<span class="tag">{html.escape(t)}</span>' for t in cd["tags"])
     extra_html = ""
@@ -192,13 +283,17 @@ def render_disc_page(cd):
 
     tracks_html = []
     for item in cd["tracks"]:
-        if len(item) == 6:
+        group_banner = None
+        lyrics = None
+        if len(item) == 5:
+            num, cn, en, dur, desc = item
+        elif len(item) == 6:
             num, cn, en, dur, desc, group_banner = item
         else:
-            num, cn, en, dur, desc = item
-            group_banner = None
+            num, cn, en, dur, desc, group_banner, lyrics = item
         if group_banner:
             tracks_html.append(f'<div class="group-banner" style="--accent-c:{cd["color"]}">{html.escape(group_banner)}</div>')
+        lyric_block = render_lyric_html(lyrics, cd["color"])
         tracks_html.append(f"""
         <div class="track-card">
           <div class="track-head">
@@ -207,7 +302,7 @@ def render_disc_page(cd):
             <span class="track-dur">{dur}</span>
           </div>
           <div class="track-en">{html.escape(en)}</div>
-          <p class="track-desc">{html.escape(desc)}</p>
+          <p class="track-desc">{html.escape(desc)}</p>{lyric_block}
         </div>""")
 
     return f"""<!DOCTYPE html>
@@ -256,7 +351,7 @@ def render_disc_page(cd):
   {"".join(tracks_html)}
   <div class="footer-nav">
     <div>家里收藏 CD 导览 · 扫码即看</div>
-    <a href="./index.html">查看全部 8 张 CD 目录</a>
+    <a href="./index.html">查看全部 {len(CDS)} 张 CD 目录</a>
   </div>
 </div>
 {FONT_JS}
@@ -296,7 +391,7 @@ def render_index():
 <div class="container">
   <div class="intro-card" style="margin-bottom:18px; --accent-c:#8c3b2b;">
     <div class="intro-label">使用说明</div>
-    <p class="intro-text">点击下方任意一张 CD，即可查看详细的唱片背景故事、聆听小贴士以及每一首曲目的中文赏析；曲目编号与客厅 CD 机屏幕显示完全一致。右上角可随时切换大字号。</p>
+    <p class="intro-text">点击下方任意一张 CD，即可查看详细的唱片背景故事、聆听小贴士以及每一首曲目的中文赏析（英文歌唱专辑还可点开折叠按钮查看歌词含义与经典金句）；曲目编号与客厅 CD 机屏幕显示完全一致。右上角可随时切换大字号。</p>
   </div>
   {"".join(cards)}
 </div>
@@ -309,4 +404,4 @@ def render_index():
 for cd in CDS:
     (OUT_DIR / f"{cd['slug']}.html").write_text(render_disc_page(cd), encoding="utf-8")
 
-print(f"Built enriched index.html + {len(CDS)} CD pages ({sum(len(c['tracks']) for c in CDS)} tracks) in {OUT_DIR}")
+print(f"Built index.html + {len(CDS)} CD pages ({sum(len(c['tracks']) for c in CDS)} tracks) in {OUT_DIR}")

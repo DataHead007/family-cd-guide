@@ -132,6 +132,75 @@
   .track-desc {
     margin: 0 0 0 38px; color: var(--sub); font-size: 0.93em; line-height: 1.72;
   }
+  /* Collapsible lyric guide */
+  .lyric-box {
+    margin: 11px 0 0 38px;
+    border-radius: 12px;
+    background: #faf6f1;
+    border: 1px solid rgba(0, 0, 0, 0.07);
+    overflow: hidden;
+  }
+  .lyric-box summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 9px 13px;
+    font-size: 0.84em;
+    font-weight: 700;
+    color: var(--accent-c, #8b1e3f);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .lyric-box summary::-webkit-details-marker { display: none; }
+  .lyric-box summary::after {
+    content: "展开 ▾";
+    font-size: 0.9em;
+    font-weight: 600;
+    opacity: 0.85;
+  }
+  .lyric-box[open] summary::after {
+    content: "收起 ▴";
+  }
+  .lyric-box[open] summary {
+    border-bottom: 1px dashed rgba(0, 0, 0, 0.09);
+  }
+  .lyric-body {
+    padding: 12px 14px 14px;
+    font-size: 0.88em;
+    line-height: 1.68;
+    color: #3a3532;
+  }
+  .lyric-sec-label {
+    font-size: 0.86em;
+    font-weight: 700;
+    color: var(--accent-c, #8b1e3f);
+    margin-bottom: 4px;
+  }
+  .lyric-summary {
+    margin: 0 0 11px;
+  }
+  .quote-item {
+    background: #ffffff;
+    border-left: 3px solid var(--accent-c, #8b1e3f);
+    border-radius: 8px;
+    padding: 8px 11px;
+    margin-top: 7px;
+  }
+  .quote-en {
+    font-size: 0.9em;
+    color: #5c5652;
+    font-style: italic;
+    line-height: 1.45;
+  }
+  .quote-cn {
+    font-size: 0.96em;
+    color: #1f1f1f;
+    font-weight: 600;
+    margin-top: 2px;
+    line-height: 1.5;
+  }
   .footer-nav {
     margin-top: 28px; text-align: center; font-size: 14px; color: var(--muted);
   }
@@ -309,7 +378,7 @@
         </div>
   <div class="footer-nav">
     <div>家里收藏 CD 导览 · 扫码即看</div>
-    <a href="./index.html">查看全部 8 张 CD 目录</a>
+    <a href="./index.html">查看全部 9 张 CD 目录</a>
   </div>
 </div>
 

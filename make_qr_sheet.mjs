@@ -68,6 +68,13 @@ const CARDS = [
     sub: 'Time-Life 时代生活 · 22 首',
     url: `${BASE_URL}/cd8.html`,
     hint: '微信扫码看曲目讲解'
+  },
+  {
+    badge: 'CD 09',
+    title: '皇后乐队《白金精选 I》',
+    sub: 'Greatest Hits 日版 · 18 首',
+    url: `${BASE_URL}/cd9.html`,
+    hint: '微信扫码看曲目与歌词'
   }
 ];
 
@@ -156,14 +163,13 @@ async function main() {
     }
     .sheet {
       width: 210mm;
-      min-height: 297mm;
       margin: 0 auto 24px;
       padding: 10mm;
       background: #ffffff;
       box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      grid-template-rows: repeat(3, 1fr);
+      grid-auto-rows: 86mm;
       gap: 6mm;
     }
     .card {
@@ -238,7 +244,6 @@ async function main() {
       }
       .sheet {
         width: 100%;
-        min-height: 277mm;
         margin: 0;
         padding: 0;
         box-shadow: none;
@@ -249,7 +254,7 @@ async function main() {
 <body>
   <div class="toolbar no-print">
     <div class="toolbar-text">
-      <h1>家里 CD 导览二维码贴纸（A4 单页 3×3）</h1>
+      <h1>家里 CD 导览二维码贴纸（A4 3 列裁剪版）</h1>
       <p>建议用 A4 纸或不干胶贴纸直接打印，沿虚线剪下后贴在对应 CD 盒或收纳袋上。老人用微信「扫一扫」即可直接查看大字版曲目和讲解。</p>
     </div>
     <button class="print-btn" onclick="window.print()">打印 / 存为 PDF</button>
