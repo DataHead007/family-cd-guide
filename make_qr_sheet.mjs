@@ -105,14 +105,15 @@ async function main() {
       }
     });
 
+    const href = card.url === `${BASE_URL}/` ? './index.html' : `./${path.basename(card.url)}`;
     cardHtmlList.push(`
-      <article class="card ${card.badgeClass === 'badge-master' ? 'card-master' : ''}">
+      <a class="card ${card.badgeClass === 'badge-master' ? 'card-master' : ''}" href="${href}">
         <div class="badge ${card.badgeClass || ''}">${card.badge}</div>
         <div class="qr-box">${svg}</div>
         <h2 class="title">${card.title}</h2>
         <p class="sub">${card.sub}</p>
         <p class="hint">${card.hint}</p>
-      </article>
+      </a>
     `);
   }
 
@@ -187,6 +188,8 @@ async function main() {
       gap: 6mm;
     }
     .card {
+      text-decoration: none;
+      color: inherit;
       border: 1.2px dashed #c8bfb4;
       border-radius: 4mm;
       padding: 4.5mm 4mm 4mm;
@@ -197,6 +200,12 @@ async function main() {
       text-align: center;
       background: #ffffff;
       break-inside: avoid;
+      transition: transform 0.14s ease, box-shadow 0.14s ease, border-color 0.14s ease;
+    }
+    .card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+      border-color: #8c3b2b;
     }
     .card-master {
       border: 1.5px dashed #8c3b2b;
@@ -248,6 +257,29 @@ async function main() {
       background: #f8efe9;
       padding: 0.8mm 2.8mm;
       border-radius: 999px;
+    }
+    @media screen and (max-width: 780px) {
+      .toolbar {
+        margin: 12px;
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .sheet {
+        width: auto;
+        margin: 0 12px 24px;
+        padding: 12px;
+        grid-template-columns: repeat(2, 1fr);
+        grid-auto-rows: auto;
+        gap: 10px;
+      }
+      .card {
+        padding: 12px 8px;
+      }
+      .qr-box {
+        width: 118px;
+        height: 118px;
+        margin: 8px 0;
+      }
     }
     @media print {
       body {
