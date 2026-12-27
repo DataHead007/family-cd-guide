@@ -2,8 +2,8 @@ CDS_PART5 = [
     {
         "slug": "cd14",
         "num": "CD 14",
-        "short_label": "14 · 周杰伦精选 I",
-        "title_cn": "周杰伦《纯录音室发烧精选》第一辑",
+        "short_label": "14 · Jay一首歌",
+        "title_cn": "Jay一首歌（周杰伦纯录音室精选 I）",
         "title_en": "Jay Chou - Studio Essentials Vol. 1 (2000–2002)",
         "artist": "周杰伦（Jay Chou · 录音室原版母带）",
         "meta": "14 首 · 62 分钟 · 2000–2002 黄金启航期",
@@ -32,8 +32,8 @@ CDS_PART5 = [
     {
         "slug": "cd15",
         "num": "CD 15",
-        "short_label": "15 · 周杰伦精选 II",
-        "title_cn": "周杰伦《纯录音室发烧精选》第二辑",
+        "short_label": "15 · Jay二首歌",
+        "title_cn": "Jay二首歌（周杰伦纯录音室精选 II）",
         "title_en": "Jay Chou - Studio Essentials Vol. 2 (2002–2005)",
         "artist": "周杰伦（Jay Chou · 录音室原版母带）",
         "meta": "14 首 · 62 分钟 · 2002–2005 巅峰黄金期",
@@ -62,8 +62,8 @@ CDS_PART5 = [
     {
         "slug": "cd16",
         "num": "CD 16",
-        "short_label": "16 · 周杰伦精选 III",
-        "title_cn": "周杰伦《纯录音室发烧精选》第三辑",
+        "short_label": "16 · Jay三首歌",
+        "title_cn": "Jay三首歌（周杰伦纯录音室精选 III）",
         "title_en": "Jay Chou - Studio Essentials Vol. 3 (2005–2007)",
         "artist": "周杰伦（Jay Chou · 录音室原版母带）",
         "meta": "16 首 · 65 分钟 · 2005–2007 中国风与暖心巅峰",
@@ -94,8 +94,8 @@ CDS_PART5 = [
     {
         "slug": "cd17",
         "num": "CD 17",
-        "short_label": "17 · 周杰伦精选 IV",
-        "title_cn": "周杰伦《纯录音室发烧精选》第四辑",
+        "short_label": "17 · Jay四首歌",
+        "title_cn": "Jay四首歌（周杰伦纯录音室精选 IV）",
         "title_en": "Jay Chou - Studio Essentials Vol. 4 (2007–2010 & Ye Hui-Mei)",
         "artist": "周杰伦（Jay Chou · 录音室原版母带）",
         "meta": "14 首 · 63 分钟 · 魔杰座 / 跨时代 / 叶惠美王炸收官",
