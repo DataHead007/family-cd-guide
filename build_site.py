@@ -6,11 +6,12 @@ from cd_data_part1 import CDS_PART1
 from cd_data_part2 import CDS_PART2
 from cd_data_part3 import CDS_PART3
 from cd_data_part4 import CDS_PART4
+from cd_data_part5 import CDS_PART5
 
 OUT_DIR = Path("/Users/zk.he/.gemini/antigravity/scratch/family-cd-guide/docs")
 OUT_DIR.mkdir(parents=True, exist_ok=True)
 
-CDS = CDS_PART1 + CDS_PART2 + CDS_PART3 + CDS_PART4
+CDS = CDS_PART1 + CDS_PART2 + CDS_PART3 + CDS_PART4 + CDS_PART5
 
 COMMON_CSS = """
   :root {

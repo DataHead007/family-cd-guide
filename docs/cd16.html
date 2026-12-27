@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>CD 16 · 周杰伦《纯录音室发烧精选》第三辑</title>
+<style>
+  :root {
+    --bg: #faf8f5;
+    --card: #ffffff;
+    --text: #1f1f1f;
+    --sub: #4d4d52;
+    --muted: #828287;
+    --border: rgba(0, 0, 0, 0.08);
+    --base-size: 17px;
+  }
+  body.fs-lg { --base-size: 20px; }
+  body.fs-xl { --base-size: 23px; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    font-size: var(--base-size);
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+    padding-bottom: 52px;
+  }
+  .topbar {
+    position: sticky; top: 0; z-index: 20;
+    background: rgba(250, 248, 245, 0.94);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border);
+    padding: 10px 16px;
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  }
+  .nav-back {
+    text-decoration: none; color: var(--text); font-size: 15px; font-weight: 600;
+    display: inline-flex; align-items: center; gap: 4px;
+  }
+  .font-switcher {
+    display: inline-flex; background: rgba(0,0,0,0.06); padding: 3px; border-radius: 99px; gap: 2px;
+  }
+  .font-switcher button {
+    border: none; background: transparent; padding: 5px 11px; border-radius: 99px;
+    font-size: 13px; color: var(--sub); cursor: pointer; font-weight: 500;
+  }
+  .font-switcher button.active {
+    background: #fff; color: var(--text); font-weight: 700;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.1);
+  }
+  .container { max-width: 700px; margin: 0 auto; padding: 18px 16px; }
+  .hero {
+    border-radius: 20px; padding: 22px 20px; color: #fff;
+    box-shadow: 0 10px 28px rgba(0,0,0,0.12);
+    margin-bottom: 18px;
+  }
+  .hero-badge {
+    display: inline-block; background: rgba(255,255,255,0.22);
+    padding: 3px 11px; border-radius: 99px; font-size: 13px; font-weight: 700;
+    letter-spacing: 0.05em; margin-bottom: 10px;
+  }
+  .hero h1 { margin: 0 0 6px; font-size: 1.38em; line-height: 1.35; }
+  .hero-en { font-size: 0.78em; opacity: 0.88; margin-bottom: 10px; }
+  .hero-meta { font-size: 0.82em; opacity: 0.94; font-weight: 500; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+  .tag {
+    background: rgba(255,255,255,0.2); padding: 3px 10px;
+    border-radius: 99px; font-size: 13px; font-weight: 500;
+  }
+  .intro-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 18px; padding: 18px 20px; margin-bottom: 18px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.03);
+  }
+  .intro-block + .intro-block {
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px dashed rgba(0,0,0,0.09);
+  }
+  .intro-label {
+    font-size: 0.82em; font-weight: 700; color: var(--accent-c, #7b4b2a);
+    letter-spacing: 0.04em; margin-bottom: 5px;
+  }
+  .intro-text { margin: 0; color: var(--text); font-size: 0.95em; line-height: 1.75; }
+  .note-card {
+    background: #f6efe6; border: 1px solid rgba(123, 75, 42, 0.16);
+    border-radius: 16px; padding: 15px 18px; margin-bottom: 20px;
+  }
+  .note-title {
+    font-size: 0.86em; font-weight: 700; color: #7b4b2a; margin-bottom: 6px;
+  }
+  .note-text {
+    margin: 0; font-size: 0.9em; color: #4a3a2c; line-height: 1.7;
+  }
+  .sec-title {
+    font-size: 1.08em; font-weight: 700; margin: 4px 0 12px 4px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .sec-hint { font-size: 13px; font-weight: 400; color: var(--muted); }
+  .group-banner {
+    margin: 20px 0 10px;
+    padding: 8px 14px;
+    border-radius: 12px;
+    background: rgba(0,0,0,0.045);
+    border-left: 4px solid var(--accent-c, #7b4b2a);
+    font-size: 0.88em;
+    font-weight: 700;
+    color: var(--text);
+  }
+  .track-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 16px; padding: 16px 18px; margin-bottom: 13px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.025);
+    scroll-margin-top: 74px;
+    transition: box-shadow 0.25s ease, border-color 0.25s ease;
+  }
+  .track-card:target {
+    border-color: #c85a32;
+    box-shadow: 0 0 0 3px rgba(200, 90, 50, 0.22);
+    background: #fffcf7;
+  }
+  .track-head {
+    display: flex; align-items: baseline; gap: 10px;
+  }
+  .track-num {
+    font-size: 1.05em; font-weight: 800; font-variant-numeric: tabular-nums;
+    min-width: 28px; flex-shrink: 0;
+  }
+  .track-cn { font-weight: 700; font-size: 1.05em; flex: 1; line-height: 1.38; }
+  .track-dur {
+    font-size: 0.78em; color: var(--muted); font-variant-numeric: tabular-nums; flex-shrink: 0;
+  }
+  .track-en {
+    font-size: 0.75em; color: var(--muted); margin: 3px 0 9px 38px; line-height: 1.4;
+  }
+  .track-desc {
+    margin: 0 0 0 38px; color: var(--sub); font-size: 0.93em; line-height: 1.72;
+  }
+  /* Collapsible lyric guide */
+  .lyric-box {
+    margin: 11px 0 0 38px;
+    border-radius: 12px;
+    background: #faf6f1;
+    border: 1px solid rgba(0, 0, 0, 0.07);
+    overflow: hidden;
+  }
+  .lyric-box summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 9px 13px;
+    font-size: 0.84em;
+    font-weight: 700;
+    color: var(--accent-c, #8b1e3f);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .lyric-box summary::-webkit-details-marker { display: none; }
+  .lyric-box summary::after {
+    content: "展开 ▾";
+    font-size: 0.9em;
+    font-weight: 600;
+    opacity: 0.85;
+  }
+  .lyric-box[open] summary::after {
+    content: "收起 ▴";
+  }
+  .lyric-box[open] summary {
+    border-bottom: 1px dashed rgba(0, 0, 0, 0.09);
+  }
+  .lyric-body {
+    padding: 12px 14px 14px;
+    font-size: 0.88em;
+    line-height: 1.68;
+    color: #3a3532;
+  }
+  .lyric-sec-label {
+    font-size: 0.86em;
+    font-weight: 700;
+    color: var(--accent-c, #8b1e3f);
+    margin-bottom: 4px;
+  }
+  .lyric-summary {
+    margin: 0 0 11px;
+  }
+  .quote-item {
+    background: #ffffff;
+    border-left: 3px solid var(--accent-c, #8b1e3f);
+    border-radius: 8px;
+    padding: 8px 11px;
+    margin-top: 7px;
+  }
+  .quote-en {
+    font-size: 0.9em;
+    color: #5c5652;
+    font-style: italic;
+    line-height: 1.45;
+  }
+  .quote-cn {
+    font-size: 0.96em;
+    color: #1f1f1f;
+    font-weight: 600;
+    margin-top: 2px;
+    line-height: 1.5;
+  }
+  .footer-nav {
+    margin-top: 28px; text-align: center; font-size: 14px; color: var(--muted);
+  }
+  .footer-nav a {
+    display: inline-block; margin-top: 8px; padding: 10px 22px;
+    background: #fff; border: 1px solid var(--border); border-radius: 99px;
+    color: var(--text); text-decoration: none; font-weight: 600;
+  }
+  .idx-card {
+    display: block; text-decoration: none; color: inherit;
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 16px; padding: 16px 18px; margin-bottom: 12px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.03);
+    border-left: 6px solid var(--accent-c, #333);
+  }
+  .idx-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
+  .idx-num { font-size: 13px; font-weight: 800; color: var(--accent-c, #333); }
+  .idx-meta { font-size: 13px; color: var(--muted); }
+  .idx-title { font-size: 1.08em; font-weight: 700; margin-bottom: 4px; }
+  .idx-artist { font-size: 0.85em; color: var(--sub); }
+  /* Search bar on front page */
+  .search-wrap {
+    position: relative;
+    margin-bottom: 16px;
+  }
+  .search-input {
+    width: 100%;
+    padding: 13px 44px 13px 42px;
+    border-radius: 14px;
+    border: 1.5px solid rgba(0, 0, 0, 0.14);
+    background: #ffffff;
+    font-size: 0.96em;
+    color: var(--text);
+    outline: none;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  }
+  .search-input:focus {
+    border-color: #8c3b2b;
+    box-shadow: 0 0 0 3px rgba(140, 59, 43, 0.14);
+  }
+  .search-icon {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 1em;
+    opacity: 0.55;
+    pointer-events: none;
+  }
+  .search-clear {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    border: none;
+    background: rgba(0, 0, 0, 0.08);
+    color: var(--sub);
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    font-size: 15px;
+    line-height: 1;
+    cursor: pointer;
+    display: none;
+    align-items: center;
+    justify-content: center;
+  }
+  .search-clear.show { display: inline-flex; }
+  .search-status {
+    font-size: 0.84em;
+    color: var(--muted);
+    margin: -6px 4px 12px;
+    display: none;
+  }
+  .search-status.show { display: block; }
+  .hit-section-title {
+    font-size: 0.88em;
+    font-weight: 700;
+    color: var(--sub);
+    margin: 16px 4px 8px;
+  }
+  .track-hit {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--accent-c, #8c3b2b);
+    border-radius: 13px;
+    padding: 12px 14px;
+    margin-bottom: 9px;
+    box-shadow: 0 1px 6px rgba(0,0,0,0.025);
+  }
+  .track-hit-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 0.78em;
+    color: var(--accent-c, #8c3b2b);
+    font-weight: 700;
+    margin-bottom: 3px;
+  }
+  .track-hit-title {
+    font-size: 0.98em;
+    font-weight: 700;
+    color: var(--text);
+  }
+  .track-hit-en {
+    font-size: 0.78em;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+  .empty-state {
+    text-align: center;
+    padding: 28px 16px;
+    color: var(--muted);
+    font-size: 0.92em;
+    background: var(--card);
+    border-radius: 16px;
+    border: 1px dashed rgba(0,0,0,0.12);
+    display: none;
+  }
+  .empty-state.show { display: block; }
+</style>
+</head>
+<body>
+<div class="topbar">
+  <a class="nav-back" href="./index.html">‹ 全部 CD 目录</a>
+  <div class="font-switcher" aria-label="字体大小">
+    <button data-sz="md">标准</button>
+    <button data-sz="lg">大字</button>
+    <button data-sz="xl">特大</button>
+  </div>
+</div>
+<div class="container">
+  <div class="hero" style="background:linear-gradient(135deg, #2b6cb0, #1f242d);">
+    <div class="hero-badge">CD 16</div>
+    <h1>周杰伦《纯录音室发烧精选》第三辑</h1>
+    <div class="hero-en">Jay Chou - Studio Essentials Vol. 3 (2005–2007)</div>
+    <div class="hero-meta">周杰伦（Jay Chou · 录音室原版母带）<br/>16 首 · 65 分钟 · 2005–2007 中国风与暖心巅峰</div>
+    <div class="tags"><span class="tag">全家最爱</span><span class="tag">中国风名作</span><span class="tag">纯录音室母带</span></div>
+  </div>
+  <div class="intro-card" style="--accent-c:#2b6cb0">
+    <div class="intro-block">
+      <div class="intro-label">唱片背景与故事</div>
+      <p class="intro-text">第三辑堪称整套 4CD 中**最适合全家老小一起听**的一张！收录了 2005 至 2007 年《十一月的萧邦》后半张、《依然范特西》与《我很忙》全部 16 首家喻户晓的国民级金曲——从《听妈妈的话》《千里之外》《菊花台》到《青花瓷》《彩虹》《蒲公英的约定》，几乎首首都能让长辈听得津津有味。</p>
+    </div>
+    <div class="intro-block">
+      <div class="intro-label">这张盘的听感亮点</div>
+      <p class="intro-text">这张盘的曲风极其丰富多彩：既有费玉清天籁美声合唱的《千里之外》、如水墨画般清雅的《青花瓷》与大提琴哀婉的《菊花台》，也有美国西部乡村风的《牛仔很忙》、轻快浪漫的《迷迭香》与《甜甜的》，65 分钟听下来毫无审美疲劳。</p>
+    </div>
+    <div class="intro-block">
+      <div class="intro-label">居家聆听小贴士</div>
+      <p class="intro-text">全天百搭！放给父母听时，第 4 首《听妈妈的话》、第 5 首《千里之外》、第 10 首《菊花台》、第 13 首《青花瓷》绝对是零差评王牌。</p>
+    </div>
+  </div>
+  <div class="sec-title">
+    <span>曲目详解</span>
+    <span class="sec-hint">曲号与 CD 机屏幕一致</span>
+  </div>
+  
+        <div class="track-card" id="track-01">
+          <div class="track-head">
+            <span class="track-num" style="color:#2b6cb0">01</span>
+            <span class="track-cn">珊瑚海</span>
+            <span class="track-dur">04:16</span>
+          </div>
+          <div class="track-en">Coral Sea</div>
+          <p class="track-desc">周杰伦与梁心颐（Lara）深情对唱的 KTV 传奇金曲！男女声线交织得清澈温柔，把渐行渐远的爱情唱得唯美动人。</p>
+        </div>
+        <div class="track-card" id="track-02">
+          <div class="track-head">
+            <span class="track-num" style="color:#2b6cb0">02</span>
+            <span class="track-cn">飘移</span>
+            <span class="track-dur">04:04</span>
+          </div>
+          <div class="track-en">Drifting</div>
+          <p class="track-desc">电影《头文字 D》插曲，酷炫动感的汽车引擎音效配合快节奏说唱，开车或白天提神听着极爽。</p>
+        </div>
+        <div class="track-card" id="track-03">
+          <div class="track-head">
+            <span class="track-num" style="color:#2b6cb0">03</span>
+            <span class="track-cn">一路向北</span>
+            <span class="track-dur">04:54</span>
+          </div>
+          <div class="track-en">All the Way North</div>
+          <p class="track-desc">《头文字 D》最催泪的经典插曲！清亮的电吉他伴奏搭配真挚略带沙哑的嗓音，是无数人心中百听不厌的公路情歌。</p>
+        </div>
+        <div class="track-card" id="track-04">
+          <div class="track-head">
+            <span class="track-num" style="color:#2b6cb0">04</span>
+            <span class="track-cn">听妈妈的话</span>
+            <span class="track-dur">04:26</span>
+          </div>
+          <div class="track-en">Listen to Mom</div>
+          <p class="track-desc">写给母亲叶惠美的暖心亲情金曲！温暖俏皮又饱含孝心，当年不仅风靡两岸三地，更成为无数家庭亲子间最爱放的歌。</p>
+        </div>
+        <div class="track-card" id="track-05">
+          <div class="track-head">
+            <span class="track-num" style="color:#2b6cb0">05</span>
+            <span class="track-cn">千里之外</span>
+            <span class="track-dur">04:16</span>
+          </div>
+          <div class="track-en">Faraway</div>
+          <p class="track-desc">周杰伦与“小哥”费玉清跨越世代的世纪合唱！费玉清清润如玉的经典唱腔遇上周氏中国风，家里长辈一听就会竖起大拇指！</p>
+        </div>
+        <div class="track-card" id="track-06">
+          <div class="track-head">
+            <span class="track-num" style="color:#2b6cb0">06</span>
+            <span class="track-cn">本草纲目</span>
+            <span class="track-dur">03:30</span>
+          </div>
+          <div class="track-en">Herbalist&#x27;s Manual</div>
+          <p class="track-desc">把十六味传统中药名编进潮流嘻哈舞曲的鬼才之作！编曲热闹霸气、充满文化自信，听着特别带劲。</p>
+        </div>
+        <div class="track-card" id="track-07">
+          <div class="track-head">
+            <span class="track-num" style="color:#2b6cb0">07</span>
+            <span class="track-cn">退后</span>
+            <span class="track-dur">04:21</span>
+          </div>
+          <div class="track-en">Step Back</div>
+          <p class="track-desc">旋律极为温柔上口的经典周氏情歌，吉他与钢琴相得益彰，把爱过后的温柔祝福唱得细腻动人。</p>
+        </div>
+        <div class="track-card" id="track-08">
+          <div class="track-head">
+            <span class="track-num" style="color:#2b6cb0">08</span>
+            <span class="track-cn">红模仿</span>
+            <span class="track-dur">03:05</span>
+          </div>
+          <div class="track-en">Red Imitation</div>
+          <p class="track-desc">轻松俏皮的西班牙弗拉门戈吉他与轻快说唱，周杰伦幽默回应外界模仿，旋律轻盈有趣。</p>
+        </div>
+        <div class="track-card" id="track-09">
+          <div class="track-head">
+            <span class="track-num" style="color:#2b6cb0">09</span>
+            <span class="track-cn">迷迭香</span>
+            <span class="track-dur">04:11</span>
+          </div>
+          <div class="track-en">Rosemary</div>
+          <p class="track-desc">慵懒优雅的拉丁波萨诺瓦（Bossa Nova）爵士风情！吉他与轻柔打击乐像在午后咖啡馆晒太阳一样惬意迷人。</p>
+        </div>
+        <div class="track-card" id="track-10">
+          <div class="track-head">
+            <span class="track-num" style="color:#2b6cb0">10</span>
+            <span class="track-cn">菊花台</span>
+            <span class="track-dur">04:54</span>
+          </div>
+          <div class="track-en">Chrysanthemum Terrace</div>
+          <p class="track-desc">张艺谋电影《满城尽带黄金甲》片尾曲。大提琴、葫芦丝与古筝交织出极致哀婉典雅的东方画卷，发烧级录音极其耐听。</p>
+        </div>
+        <div class="track-card" id="track-11">
+          <div class="track-head">
+            <span class="track-num" style="color:#2b6cb0">11</span>
+            <span class="track-cn">牛仔很忙</span>
+            <span class="track-dur">02:48</span>
+          </div>
+          <div class="track-en">Cowboy on the Run</div>
+          <p class="track-desc">欢快可爱的美国乡村舞曲！小提琴、班卓琴和俏皮歌词让大人和宝宝一听就会跟着笑起来。</p>
+        </div>
+        <div class="track-card" id="track-12">
+          <div class="track-head">
+            <span class="track-num" style="color:#2b6cb0">12</span>
+            <span class="track-cn">彩虹</span>
+            <span class="track-dur">04:24</span>
+          </div>
+          <div class="track-en">Rainbow</div>
+          <p class="track-desc">极度温暖治愈的木吉他慢歌，“也许时间是一种解药”，简单干净的旋律仿佛雨过天晴后的阳光。</p>
+        </div>
+        <div class="track-card" id="track-13">
+          <div class="track-head">
+            <span class="track-num" style="color:#2b6cb0">13</span>
+            <span class="track-cn">青花瓷</span>
+            <span class="track-dur">03:59</span>
+          </div>
+          <div class="track-en">Blue and White Porcelain</div>
+          <p class="track-desc">公认的华语中国风第一名曲！“天青色等烟雨，而我在等你”，古筝、笛子与细腻嗓音勾勒出温润如玉的江南烟雨。</p>
+        </div>
+        <div class="track-card" id="track-14">
+          <div class="track-head">
+            <span class="track-num" style="color:#2b6cb0">14</span>
+            <span class="track-cn">阳光宅男</span>
+            <span class="track-dur">03:43</span>
+          </div>
+          <div class="track-en">Sunshine Nerd</div>
+          <p class="track-desc">轻快明朗的青春摇滚，鼓点欢腾、充满正能量，白天在客厅听着心情格外亮堂。</p>
+        </div>
+        <div class="track-card" id="track-15">
+          <div class="track-head">
+            <span class="track-num" style="color:#2b6cb0">15</span>
+            <span class="track-cn">蒲公英的约定</span>
+            <span class="track-dur">04:07</span>
+          </div>
+          <div class="track-en">Dandelion&#x27;s Promise</div>
+          <p class="track-desc">温柔清澈的纯美校园回忆曲！钢琴如水波般轻轻流淌，“一起长大的约定，那样清晰”，纯净得像一首青春散文诗。</p>
+        </div>
+        <div class="track-card" id="track-16">
+          <div class="track-head">
+            <span class="track-num" style="color:#2b6cb0">16</span>
+            <span class="track-cn">甜甜的</span>
+            <span class="track-dur">04:04</span>
+          </div>
+          <div class="track-en">Sweet</div>
+          <p class="track-desc">如歌名一样甜度满分的轻快情歌，俏皮可爱的节奏为第三辑画上满溢幸福感的句号。</p>
+        </div>
+  <div class="footer-nav">
+    <div>家里收藏 CD 导览 · 扫码即看</div>
+    <a href="./index.html">查看全部 17 张 CD 目录</a>
+  </div>
+</div>
+
+<script>
+(function(){
+  const saved = localStorage.getItem('cd_guide_fs') || 'lg';
+  function apply(sz) {
+    document.body.classList.remove('fs-lg', 'fs-xl');
+    if (sz === 'lg') document.body.classList.add('fs-lg');
+    if (sz === 'xl') document.body.classList.add('fs-xl');
+    localStorage.setItem('cd_guide_fs', sz);
+    document.querySelectorAll('.font-switcher button').forEach(b => {
+      b.classList.toggle('active', b.dataset.sz === sz);
+    });
+  }
+  document.querySelectorAll('.font-switcher button').forEach(b => {
+    b.addEventListener('click', () => apply(b.dataset.sz));
+  });
+  apply(saved);
+})();
+</script>
+
+</body>
+</html>

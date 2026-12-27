@@ -103,6 +103,34 @@ const CARDS = [
     sub: '2004 台北巅峰演唱会 · 12 首',
     url: `${BASE_URL}/cd13.html`,
     hint: '微信扫码看曲目讲解'
+  },
+  {
+    badge: 'CD 14',
+    title: '周杰伦录音室精选 I',
+    sub: '2000–2002 黄金启航 · 14 首',
+    url: `${BASE_URL}/cd14.html`,
+    hint: '微信扫码看曲目讲解'
+  },
+  {
+    badge: 'CD 15',
+    title: '周杰伦录音室精选 II',
+    sub: '2002–2005 巅峰神曲 · 14 首',
+    url: `${BASE_URL}/cd15.html`,
+    hint: '微信扫码看曲目讲解'
+  },
+  {
+    badge: 'CD 16',
+    title: '周杰伦录音室精选 III',
+    sub: '2005–2007 中国风暖心 · 16 首',
+    url: `${BASE_URL}/cd16.html`,
+    hint: '微信扫码看曲目讲解'
+  },
+  {
+    badge: 'CD 17',
+    title: '周杰伦录音室精选 IV',
+    sub: '魔杰座 / 跨时代 / 叶惠美 · 14 首',
+    url: `${BASE_URL}/cd17.html`,
+    hint: '微信扫码看曲目讲解'
   }
 ];
 

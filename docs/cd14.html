@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>CD 14 · 周杰伦《纯录音室发烧精选》第一辑</title>
+<style>
+  :root {
+    --bg: #faf8f5;
+    --card: #ffffff;
+    --text: #1f1f1f;
+    --sub: #4d4d52;
+    --muted: #828287;
+    --border: rgba(0, 0, 0, 0.08);
+    --base-size: 17px;
+  }
+  body.fs-lg { --base-size: 20px; }
+  body.fs-xl { --base-size: 23px; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    font-size: var(--base-size);
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+    padding-bottom: 52px;
+  }
+  .topbar {
+    position: sticky; top: 0; z-index: 20;
+    background: rgba(250, 248, 245, 0.94);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border);
+    padding: 10px 16px;
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  }
+  .nav-back {
+    text-decoration: none; color: var(--text); font-size: 15px; font-weight: 600;
+    display: inline-flex; align-items: center; gap: 4px;
+  }
+  .font-switcher {
+    display: inline-flex; background: rgba(0,0,0,0.06); padding: 3px; border-radius: 99px; gap: 2px;
+  }
+  .font-switcher button {
+    border: none; background: transparent; padding: 5px 11px; border-radius: 99px;
+    font-size: 13px; color: var(--sub); cursor: pointer; font-weight: 500;
+  }
+  .font-switcher button.active {
+    background: #fff; color: var(--text); font-weight: 700;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.1);
+  }
+  .container { max-width: 700px; margin: 0 auto; padding: 18px 16px; }
+  .hero {
+    border-radius: 20px; padding: 22px 20px; color: #fff;
+    box-shadow: 0 10px 28px rgba(0,0,0,0.12);
+    margin-bottom: 18px;
+  }
+  .hero-badge {
+    display: inline-block; background: rgba(255,255,255,0.22);
+    padding: 3px 11px; border-radius: 99px; font-size: 13px; font-weight: 700;
+    letter-spacing: 0.05em; margin-bottom: 10px;
+  }
+  .hero h1 { margin: 0 0 6px; font-size: 1.38em; line-height: 1.35; }
+  .hero-en { font-size: 0.78em; opacity: 0.88; margin-bottom: 10px; }
+  .hero-meta { font-size: 0.82em; opacity: 0.94; font-weight: 500; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+  .tag {
+    background: rgba(255,255,255,0.2); padding: 3px 10px;
+    border-radius: 99px; font-size: 13px; font-weight: 500;
+  }
+  .intro-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 18px; padding: 18px 20px; margin-bottom: 18px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.03);
+  }
+  .intro-block + .intro-block {
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px dashed rgba(0,0,0,0.09);
+  }
+  .intro-label {
+    font-size: 0.82em; font-weight: 700; color: var(--accent-c, #7b4b2a);
+    letter-spacing: 0.04em; margin-bottom: 5px;
+  }
+  .intro-text { margin: 0; color: var(--text); font-size: 0.95em; line-height: 1.75; }
+  .note-card {
+    background: #f6efe6; border: 1px solid rgba(123, 75, 42, 0.16);
+    border-radius: 16px; padding: 15px 18px; margin-bottom: 20px;
+  }
+  .note-title {
+    font-size: 0.86em; font-weight: 700; color: #7b4b2a; margin-bottom: 6px;
+  }
+  .note-text {
+    margin: 0; font-size: 0.9em; color: #4a3a2c; line-height: 1.7;
+  }
+  .sec-title {
+    font-size: 1.08em; font-weight: 700; margin: 4px 0 12px 4px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .sec-hint { font-size: 13px; font-weight: 400; color: var(--muted); }
+  .group-banner {
+    margin: 20px 0 10px;
+    padding: 8px 14px;
+    border-radius: 12px;
+    background: rgba(0,0,0,0.045);
+    border-left: 4px solid var(--accent-c, #7b4b2a);
+    font-size: 0.88em;
+    font-weight: 700;
+    color: var(--text);
+  }
+  .track-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 16px; padding: 16px 18px; margin-bottom: 13px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.025);
+    scroll-margin-top: 74px;
+    transition: box-shadow 0.25s ease, border-color 0.25s ease;
+  }
+  .track-card:target {
+    border-color: #c85a32;
+    box-shadow: 0 0 0 3px rgba(200, 90, 50, 0.22);
+    background: #fffcf7;
+  }
+  .track-head {
+    display: flex; align-items: baseline; gap: 10px;
+  }
+  .track-num {
+    font-size: 1.05em; font-weight: 800; font-variant-numeric: tabular-nums;
+    min-width: 28px; flex-shrink: 0;
+  }
+  .track-cn { font-weight: 700; font-size: 1.05em; flex: 1; line-height: 1.38; }
+  .track-dur {
+    font-size: 0.78em; color: var(--muted); font-variant-numeric: tabular-nums; flex-shrink: 0;
+  }
+  .track-en {
+    font-size: 0.75em; color: var(--muted); margin: 3px 0 9px 38px; line-height: 1.4;
+  }
+  .track-desc {
+    margin: 0 0 0 38px; color: var(--sub); font-size: 0.93em; line-height: 1.72;
+  }
+  /* Collapsible lyric guide */
+  .lyric-box {
+    margin: 11px 0 0 38px;
+    border-radius: 12px;
+    background: #faf6f1;
+    border: 1px solid rgba(0, 0, 0, 0.07);
+    overflow: hidden;
+  }
+  .lyric-box summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 9px 13px;
+    font-size: 0.84em;
+    font-weight: 700;
+    color: var(--accent-c, #8b1e3f);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .lyric-box summary::-webkit-details-marker { display: none; }
+  .lyric-box summary::after {
+    content: "展开 ▾";
+    font-size: 0.9em;
+    font-weight: 600;
+    opacity: 0.85;
+  }
+  .lyric-box[open] summary::after {
+    content: "收起 ▴";
+  }
+  .lyric-box[open] summary {
+    border-bottom: 1px dashed rgba(0, 0, 0, 0.09);
+  }
+  .lyric-body {
+    padding: 12px 14px 14px;
+    font-size: 0.88em;
+    line-height: 1.68;
+    color: #3a3532;
+  }
+  .lyric-sec-label {
+    font-size: 0.86em;
+    font-weight: 700;
+    color: var(--accent-c, #8b1e3f);
+    margin-bottom: 4px;
+  }
+  .lyric-summary {
+    margin: 0 0 11px;
+  }
+  .quote-item {
+    background: #ffffff;
+    border-left: 3px solid var(--accent-c, #8b1e3f);
+    border-radius: 8px;
+    padding: 8px 11px;
+    margin-top: 7px;
+  }
+  .quote-en {
+    font-size: 0.9em;
+    color: #5c5652;
+    font-style: italic;
+    line-height: 1.45;
+  }
+  .quote-cn {
+    font-size: 0.96em;
+    color: #1f1f1f;
+    font-weight: 600;
+    margin-top: 2px;
+    line-height: 1.5;
+  }
+  .footer-nav {
+    margin-top: 28px; text-align: center; font-size: 14px; color: var(--muted);
+  }
+  .footer-nav a {
+    display: inline-block; margin-top: 8px; padding: 10px 22px;
+    background: #fff; border: 1px solid var(--border); border-radius: 99px;
+    color: var(--text); text-decoration: none; font-weight: 600;
+  }
+  .idx-card {
+    display: block; text-decoration: none; color: inherit;
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 16px; padding: 16px 18px; margin-bottom: 12px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.03);
+    border-left: 6px solid var(--accent-c, #333);
+  }
+  .idx-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
+  .idx-num { font-size: 13px; font-weight: 800; color: var(--accent-c, #333); }
+  .idx-meta { font-size: 13px; color: var(--muted); }
+  .idx-title { font-size: 1.08em; font-weight: 700; margin-bottom: 4px; }
+  .idx-artist { font-size: 0.85em; color: var(--sub); }
+  /* Search bar on front page */
+  .search-wrap {
+    position: relative;
+    margin-bottom: 16px;
+  }
+  .search-input {
+    width: 100%;
+    padding: 13px 44px 13px 42px;
+    border-radius: 14px;
+    border: 1.5px solid rgba(0, 0, 0, 0.14);
+    background: #ffffff;
+    font-size: 0.96em;
+    color: var(--text);
+    outline: none;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  }
+  .search-input:focus {
+    border-color: #8c3b2b;
+    box-shadow: 0 0 0 3px rgba(140, 59, 43, 0.14);
+  }
+  .search-icon {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 1em;
+    opacity: 0.55;
+    pointer-events: none;
+  }
+  .search-clear {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    border: none;
+    background: rgba(0, 0, 0, 0.08);
+    color: var(--sub);
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    font-size: 15px;
+    line-height: 1;
+    cursor: pointer;
+    display: none;
+    align-items: center;
+    justify-content: center;
+  }
+  .search-clear.show { display: inline-flex; }
+  .search-status {
+    font-size: 0.84em;
+    color: var(--muted);
+    margin: -6px 4px 12px;
+    display: none;
+  }
+  .search-status.show { display: block; }
+  .hit-section-title {
+    font-size: 0.88em;
+    font-weight: 700;
+    color: var(--sub);
+    margin: 16px 4px 8px;
+  }
+  .track-hit {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--accent-c, #8c3b2b);
+    border-radius: 13px;
+    padding: 12px 14px;
+    margin-bottom: 9px;
+    box-shadow: 0 1px 6px rgba(0,0,0,0.025);
+  }
+  .track-hit-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 0.78em;
+    color: var(--accent-c, #8c3b2b);
+    font-weight: 700;
+    margin-bottom: 3px;
+  }
+  .track-hit-title {
+    font-size: 0.98em;
+    font-weight: 700;
+    color: var(--text);
+  }
+  .track-hit-en {
+    font-size: 0.78em;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+  .empty-state {
+    text-align: center;
+    padding: 28px 16px;
+    color: var(--muted);
+    font-size: 0.92em;
+    background: var(--card);
+    border-radius: 16px;
+    border: 1px dashed rgba(0,0,0,0.12);
+    display: none;
+  }
+  .empty-state.show { display: block; }
+</style>
+</head>
+<body>
+<div class="topbar">
+  <a class="nav-back" href="./index.html">‹ 全部 CD 目录</a>
+  <div class="font-switcher" aria-label="字体大小">
+    <button data-sz="md">标准</button>
+    <button data-sz="lg">大字</button>
+    <button data-sz="xl">特大</button>
+  </div>
+</div>
+<div class="container">
+  <div class="hero" style="background:linear-gradient(135deg, #c0392b, #1f242d);">
+    <div class="hero-badge">CD 14</div>
+    <h1>周杰伦《纯录音室发烧精选》第一辑</h1>
+    <div class="hero-en">Jay Chou - Studio Essentials Vol. 1 (2000–2002)</div>
+    <div class="hero-meta">周杰伦（Jay Chou · 录音室原版母带）<br/>14 首 · 62 分钟 · 2000–2002 黄金启航期</div>
+    <div class="tags"><span class="tag">纯录音室母带</span><span class="tag">专属定制</span><span class="tag">青春启蒙</span></div>
+  </div>
+  <div class="intro-card" style="--accent-c:#c0392b">
+    <div class="intro-block">
+      <div class="intro-label">唱片背景与故事</div>
+      <p class="intro-text">这是由你亲自从周杰伦历年无损录音室原盘中精挑细选、并均匀分盘定制的 4CD《周杰伦纯录音室发烧精选》第一辑！全部采用零观众杂音的录音室原版母带，在客厅音箱里人声细腻、乐器层次分明。第一辑完整浓缩了 2000 至 2002 年《Jay》《范特西》《八度空间》与《范特西 Plus》最具时代开创意义的 14 首开山神曲。</p>
+    </div>
+    <div class="intro-block">
+      <div class="intro-label">这张盘的听感亮点</div>
+      <p class="intro-text">从出道第一首歌《可爱女人》的清澈 R&amp;B，到《星晴》《简单爱》《安静》的纯粹少年深情，再到《爱在西元前》《双截棍》《半岛铁盒》打破华语乐坛常规的天才编曲，几乎每一首都是 80、90 后闭着眼睛都能哼出来的青春坐标。</p>
+    </div>
+    <div class="intro-block">
+      <div class="intro-label">居家聆听小贴士</div>
+      <p class="intro-text">全碟录音纯净温润，白天和傍晚听都极其舒服。第 2 首《星晴》、第 7 首《简单爱》、第 9 首《安静》、第 11 首《蜗牛》旋律舒缓积极，家里长辈听着也会非常喜欢！</p>
+    </div>
+  </div>
+  <div class="sec-title">
+    <span>曲目详解</span>
+    <span class="sec-hint">曲号与 CD 机屏幕一致</span>
+  </div>
+  
+        <div class="track-card" id="track-01">
+          <div class="track-head">
+            <span class="track-num" style="color:#c0392b">01</span>
+            <span class="track-cn">可爱女人</span>
+            <span class="track-dur">03:59</span>
+          </div>
+          <div class="track-en">Adorable Woman</div>
+          <p class="track-desc">2000 年周杰伦出道首张专辑的开篇第一首！徐若瑄填词，轻柔松弛的 R&amp;B 律动配着清脆的直升机音效前奏，一举开启了整个华语流行乐坛的周杰伦时代。</p>
+        </div>
+        <div class="track-card" id="track-02">
+          <div class="track-head">
+            <span class="track-num" style="color:#c0392b">02</span>
+            <span class="track-cn">星晴</span>
+            <span class="track-dur">04:19</span>
+          </div>
+          <div class="track-en">Starry Mood</div>
+          <p class="track-desc">“手牵手一步两步三步四步望着天”，周杰伦包办词曲的经典浪漫小品。清新干净的木吉他与阳光旋律，像夏夜兜风时迎面吹来的微风。</p>
+        </div>
+        <div class="track-card" id="track-03">
+          <div class="track-head">
+            <span class="track-num" style="color:#c0392b">03</span>
+            <span class="track-cn">黑色幽默</span>
+            <span class="track-dur">04:43</span>
+          </div>
+          <div class="track-en">Black Humour</div>
+          <p class="track-desc">极具爆发力的深情 R&amp;B 苦情名作，钢琴伴奏细腻动人，副歌假声与真音切换行云流水，展现出新人时期就已惊艳乐坛的惊人唱作功力。</p>
+        </div>
+        <div class="track-card" id="track-04">
+          <div class="track-head">
+            <span class="track-num" style="color:#c0392b">04</span>
+            <span class="track-cn">龙卷风</span>
+            <span class="track-dur">04:11</span>
+          </div>
+          <div class="track-en">Tornado</div>
+          <p class="track-desc">徐若瑄填词的传世神曲！弦乐前奏如疾风骤雨般铺开，“爱像一阵风，吹完它就走”，副歌极具画面感与节奏张力，百听不厌。</p>
+        </div>
+        <div class="track-card" id="track-05">
+          <div class="track-head">
+            <span class="track-num" style="color:#c0392b">05</span>
+            <span class="track-cn">反方向的钟</span>
+            <span class="track-dur">04:17</span>
+          </div>
+          <div class="track-en">The Anti-Clockwise Clock</div>
+          <p class="track-desc">《Jay》专辑的压轴神作！开篇“ㄅㄆㄇㄈ”趣味铺垫，随后切入沉静哀伤的钢琴与弦乐，把“如果时间能倒流”的遗憾唱得扣人心弦。</p>
+        </div>
+        <div class="track-card" id="track-06">
+          <div class="track-head">
+            <span class="track-num" style="color:#c0392b">06</span>
+            <span class="track-cn">爱在西元前</span>
+            <span class="track-dur">03:54</span>
+          </div>
+          <div class="track-en">Love Before BC</div>
+          <p class="track-desc">2001 年神专《范特西》的王炸开场！方文山把古巴比伦汉谟拉比法典与美索不达米亚平原写进情歌，宏大浪漫又轻快抓耳，堪称华语词曲巅峰。</p>
+        </div>
+        <div class="track-card" id="track-07">
+          <div class="track-head">
+            <span class="track-num" style="color:#c0392b">07</span>
+            <span class="track-cn">简单爱</span>
+            <span class="track-dur">04:31</span>
+          </div>
+          <div class="track-en">Simple Love</div>
+          <p class="track-desc">最甜蜜无忧的校园恋爱颂歌！“我想就这样牵着你的手不放开”，轻快的鼓点与干净吉他声，听着让人瞬间回到阳光灿烂的午后。</p>
+        </div>
+        <div class="track-card" id="track-08">
+          <div class="track-head">
+            <span class="track-num" style="color:#c0392b">08</span>
+            <span class="track-cn">开不了口</span>
+            <span class="track-dur">04:45</span>
+          </div>
+          <div class="track-en">Can&#x27;t Say It</div>
+          <p class="track-desc">徐若瑄填词的催泪抒情经典。柔和的弦乐与深沉钢琴把思念却说不出口的纠结演绎得丝丝入扣，副歌高音极其真挚动人。</p>
+        </div>
+        <div class="track-card" id="track-09">
+          <div class="track-head">
+            <span class="track-num" style="color:#c0392b">09</span>
+            <span class="track-cn">安静</span>
+            <span class="track-dur">05:34</span>
+          </div>
+          <div class="track-en">Silence</div>
+          <p class="track-desc">周杰伦最著名的纯钢琴抒情代表作！整首几乎只靠一架清澈的钢琴托起深沉嗓音，在好音箱上能清晰听到琴键的温暖共鸣，晚间听格外静心。</p>
+        </div>
+        <div class="track-card" id="track-10">
+          <div class="track-head">
+            <span class="track-num" style="color:#c0392b">10</span>
+            <span class="track-cn">双截棍</span>
+            <span class="track-dur">03:21</span>
+          </div>
+          <div class="track-en">Nunchucks</div>
+          <p class="track-desc">颠覆华语乐坛审美的现象级功夫摇滚！二胡、电吉他与疾风骤雨般的快嘴说唱神奇融合，中段突然插入一段优雅的钢琴独奏更是神来之笔。</p>
+        </div>
+        <div class="track-card" id="track-11">
+          <div class="track-head">
+            <span class="track-num" style="color:#c0392b">11</span>
+            <span class="track-cn">蜗牛</span>
+            <span class="track-dur">03:59</span>
+          </div>
+          <div class="track-en">Snail</div>
+          <p class="track-desc">写给世界展望会的暖心励志金曲，曾入选语文教材！“我要一步一步往上爬，等待阳光静静看着它的脸”，真诚朴实，大人小孩听着都倍受鼓舞。</p>
+        </div>
+        <div class="track-card" id="track-12">
+          <div class="track-head">
+            <span class="track-num" style="color:#c0392b">12</span>
+            <span class="track-cn">世界末日</span>
+            <span class="track-dur">04:25</span>
+          </div>
+          <div class="track-en">End of the World</div>
+          <p class="track-desc">早年写给咻比嘟哗、后由周杰伦亲自收回演唱的深情慢歌。缓缓推进的钢琴与吉他诉说着孤独与释怀，越听越有岁月沉淀的韵味。</p>
+        </div>
+        <div class="track-card" id="track-13">
+          <div class="track-head">
+            <span class="track-num" style="color:#c0392b">13</span>
+            <span class="track-cn">半岛铁盒</span>
+            <span class="track-dur">05:17</span>
+          </div>
+          <div class="track-en">Iron Box of the Peninsula</div>
+          <p class="track-desc">《八度空间》最受欢迎的叙事 R&amp;B！开头书店买书的对话剧场感十足，轻柔的木吉他和层层递进的和声，像翻开一本泛黄的青春日记。</p>
+        </div>
+        <div class="track-card" id="track-14">
+          <div class="track-head">
+            <span class="track-num" style="color:#c0392b">14</span>
+            <span class="track-cn">暗号</span>
+            <span class="track-dur">04:30</span>
+          </div>
+          <div class="track-en">Secret Code</div>
+          <p class="track-desc">柔和优雅的中板 R&amp;B，节奏舒缓舒服，把恋人之间心照不宣的小默契唱得温柔细腻，为第一辑画上温暖耐听的句号。</p>
+        </div>
+  <div class="footer-nav">
+    <div>家里收藏 CD 导览 · 扫码即看</div>
+    <a href="./index.html">查看全部 17 张 CD 目录</a>
+  </div>
+</div>
+
+<script>
+(function(){
+  const saved = localStorage.getItem('cd_guide_fs') || 'lg';
+  function apply(sz) {
+    document.body.classList.remove('fs-lg', 'fs-xl');
+    if (sz === 'lg') document.body.classList.add('fs-lg');
+    if (sz === 'xl') document.body.classList.add('fs-xl');
+    localStorage.setItem('cd_guide_fs', sz);
+    document.querySelectorAll('.font-switcher button').forEach(b => {
+      b.classList.toggle('active', b.dataset.sz === sz);
+    });
+  }
+  document.querySelectorAll('.font-switcher button').forEach(b => {
+    b.addEventListener('click', () => apply(b.dataset.sz));
+  });
+  apply(saved);
+})();
+</script>
+
+</body>
+</html>
