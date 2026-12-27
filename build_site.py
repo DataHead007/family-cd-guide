@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 import html
 import json
+import re
 from pathlib import Path
 from cd_data_part1 import CDS_PART1
 from cd_data_part2 import CDS_PART2
@@ -10,8 +11,45 @@ from cd_data_part5 import CDS_PART5
 
 OUT_DIR = Path("/Users/zk.he/.gemini/antigravity/scratch/family-cd-guide/docs")
 OUT_DIR.mkdir(parents=True, exist_ok=True)
+LYRICS_MD = Path("/Users/zk.he/.gemini/antigravity/scratch/family-cd-guide/user_lyrics.md")
 
 CDS = CDS_PART1 + CDS_PART2 + CDS_PART3 + CDS_PART4 + CDS_PART5
+
+def load_full_lyrics():
+    result = {}
+    if not LYRICS_MD.exists():
+        return result
+    md = LYRICS_MD.read_text(encoding="utf-8")
+    sections = re.split(r"^## ", md, flags=re.MULTILINE)[1:]
+    junk_patterns = (
+        re.compile(r"^.*made by cih99.*$", re.IGNORECASE),
+        re.compile(r"^无左无右[:：]\s*\d+\s*$"),
+        re.compile(r"^By\s+José\s+Antônio/Uirapuru\s*$", re.IGNORECASE),
+        re.compile(r"^搁浅\(live04\)\s*$", re.IGNORECASE),
+    )
+    for idx, sec in enumerate(sections, 7):
+        slug = f"cd{idx}"
+        parts = re.split(r"^### (\d{2})\. [^\n]+\n", sec, flags=re.MULTILINE)
+        # parts = [header, num1, body1, num2, body2, ...]
+        for j in range(1, len(parts), 2):
+            t_num = parts[j].strip()
+            body = parts[j + 1].strip()
+            # Drop the leading "> English Title" blockquote line
+            body = re.sub(r"^>\s*[^\n]+\n+", "", body).strip()
+            if not body or "纯音乐，无歌词" in body:
+                continue
+            cleaned_lines = []
+            for ln in body.splitlines():
+                if any(pat.match(ln.strip()) for pat in junk_patterns):
+                    continue
+                cleaned_lines.append(ln.rstrip())
+            text = "\n".join(cleaned_lines).strip()
+            text = re.sub(r"\n{3,}", "\n\n", text)
+            if text:
+                result[(slug, t_num)] = text
+    return result
+
+FULL_LYRICS = load_full_lyrics()
 
 COMMON_CSS = """
   :root {
@@ -217,6 +255,17 @@ COMMON_CSS = """
     margin-top: 2px;
     line-height: 1.5;
   }
+  .full-lyric-box {
+    background: #f7f8fa;
+  }
+  .full-lyric-text {
+    white-space: pre-wrap;
+    word-break: break-word;
+    font-size: 0.93em;
+    line-height: 1.85;
+    color: #2b2b2e;
+    margin: 0;
+  }
   .footer-nav {
     margin-top: 28px; text-align: center; font-size: 14px; color: var(--muted);
   }
@@ -386,6 +435,17 @@ def render_lyric_html(lyrics, accent_color):
             </div>
           </details>"""
 
+def render_full_lyric_html(full_text, accent_color):
+    if not full_text:
+        return ""
+    return f"""
+          <details class="lyric-box full-lyric-box" style="--accent-c:{accent_color}">
+            <summary>🎵 完整歌词</summary>
+            <div class="lyric-body">
+              <div class="full-lyric-text">{html.escape(full_text)}</div>
+            </div>
+          </details>"""
+
 def render_disc_page(cd):
     tags_html = "".join(f'<span class="tag">{html.escape(t)}</span>' for t in cd["tags"])
     extra_html = ""
@@ -409,6 +469,7 @@ def render_disc_page(cd):
         if group_banner:
             tracks_html.append(f'<div class="group-banner" style="--accent-c:{cd["color"]}">{html.escape(group_banner)}</div>')
         lyric_block = render_lyric_html(lyrics, cd["color"])
+        full_lyric_block = render_full_lyric_html(FULL_LYRICS.get((cd["slug"], num)), cd["color"])
         tracks_html.append(f"""
         <div class="track-card" id="track-{num}">
           <div class="track-head">
@@ -417,7 +478,7 @@ def render_disc_page(cd):
             <span class="track-dur">{dur}</span>
           </div>
           <div class="track-en">{html.escape(en)}</div>
-          <p class="track-desc">{html.escape(desc)}</p>{lyric_block}
+          <p class="track-desc">{html.escape(desc)}</p>{lyric_block}{full_lyric_block}
         </div>""")
 
     return f"""<!DOCTYPE html>
@@ -642,4 +703,4 @@ def render_index():
 for cd in CDS:
     (OUT_DIR / f"{cd['slug']}.html").write_text(render_disc_page(cd), encoding="utf-8")
 
-print(f"Built index.html + {len(CDS)} CD pages ({sum(len(c['tracks']) for c in CDS)} tracks) in {OUT_DIR}")
+print(f"Built index.html + {len(CDS)} CD pages ({sum(len(c['tracks']) for c in CDS)} tracks, {len(FULL_LYRICS)} full lyrics embedded) in {OUT_DIR}")
