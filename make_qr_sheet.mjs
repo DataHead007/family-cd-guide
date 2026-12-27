@@ -89,6 +89,20 @@ const CARDS = [
     sub: 'Greatest Hits III 含弗雷迪独唱 · 17 首',
     url: `${BASE_URL}/cd11.html`,
     hint: '微信扫码看曲目与歌词'
+  },
+  {
+    badge: 'CD 12',
+    title: '周杰伦《无与伦比》上',
+    sub: '2004 台北巅峰演唱会 · 13 首',
+    url: `${BASE_URL}/cd12.html`,
+    hint: '微信扫码看曲目讲解'
+  },
+  {
+    badge: 'CD 13',
+    title: '周杰伦《无与伦比》下',
+    sub: '2004 台北巅峰演唱会 · 12 首',
+    url: `${BASE_URL}/cd13.html`,
+    hint: '微信扫码看曲目讲解'
   }
 ];
 
