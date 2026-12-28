@@ -534,7 +534,7 @@ def render_disc_page(cd):
   </div>
 </div>
 {FONT_JS}
-<script src="./shazam.js"></script>
+<script src="./shazam.js?v=2"></script>
 </body>
 </html>
 """
@@ -709,7 +709,7 @@ def render_index():
 </div>
 {FONT_JS}
 {search_js}
-<script src="./shazam.js"></script>
+<script src="./shazam.js?v=2"></script>
 </body>
 </html>
 """

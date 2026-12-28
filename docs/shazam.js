@@ -2,13 +2,29 @@
   const SR = 8000;
   const N_FFT = 1024;
   const HOP = 512;
-  const BANDS = [[16, 35], [35, 69], [69, 137], [137, 257], [257, 449]];
-  const F_MIN = 16;
-  const F_SPAN = 433;
-  const DT_MIN = 3;
-  const DT_MAX = 34;
+  const BANDS = [
+    [23, 41],
+    [41, 72],
+    [72, 126],
+    [126, 215],
+    [215, 330],
+    [330, 461],
+  ];
+  const F_MIN = 23.0;
+  const F_MAX = 461.0;
+  const LOG_MIN = Math.log(F_MIN);
+  const LOG_SPAN = Math.log(F_MAX) - LOG_MIN;
+  const DT_STEP = 2;
+  const DT_MIN_F = 4;
+  const DT_MAX_F = 67;
 
-  // Precompute Hann window & bit-reversal / twiddle tables for 1024-pt Radix-2 FFT
+  const BIN_TO_Q = new Uint8Array(N_FFT / 2 + 1);
+  for (let f = 0; f <= N_FFT / 2; f++) {
+    if (f <= F_MIN) BIN_TO_Q[f] = 0;
+    else if (f >= F_MAX) BIN_TO_Q[f] = 127;
+    else BIN_TO_Q[f] = Math.min(127, Math.floor(((Math.log(f) - LOG_MIN) * 128.0) / LOG_SPAN));
+  }
+
   const HANN = new Float32Array(N_FFT);
   for (let i = 0; i < N_FFT; i++) {
     HANN[i] = 0.5 * (1 - Math.cos((2 * Math.PI * i) / (N_FFT - 1)));
@@ -16,10 +32,7 @@
   const BIT_REV = new Uint16Array(N_FFT);
   for (let i = 0; i < N_FFT; i++) {
     let x = i, y = 0;
-    for (let b = 0; b < 10; b++) {
-      y = (y << 1) | (x & 1);
-      x >>= 1;
-    }
+    for (let b = 0; b < 10; b++) { y = (y << 1) | (x & 1); x >>= 1; }
     BIT_REV[i] = y;
   }
   const COS_T = new Float32Array(N_FFT / 2);
@@ -56,7 +69,7 @@
       }
     }
     for (let i = 0; i <= N_FFT / 2; i++) {
-      outMag[i] = Math.log1p(Math.hypot(re[i], im[i]));
+      outMag[i] = Math.log1p(Math.hypot(re[i], im[i]) * 10.0);
     }
   }
 
@@ -65,10 +78,7 @@
     for (const c of chunks) totalLen += c.length;
     const merged = new Float32Array(totalLen);
     let pos = 0;
-    for (const c of chunks) {
-      merged.set(c, pos);
-      pos += c.length;
-    }
+    for (const c of chunks) { merged.set(c, pos); pos += c.length; }
     const ratio = srcRate / SR;
     const outLen = Math.floor(totalLen / ratio);
     const out = new Float32Array(outLen);
@@ -80,13 +90,12 @@
       for (let j = start; j < end; j++) sum += merged[j];
       out[i] = sum / cnt;
     }
-    // Normalize gain so quiet phone recordings still pass threshold
     let maxAbs = 0;
     for (let i = 0; i < outLen; i++) {
       const a = Math.abs(out[i]);
       if (a > maxAbs) maxAbs = a;
     }
-    if (maxAbs > 1e-4) {
+    if (maxAbs > 1e-5) {
       const scale = 0.85 / maxAbs;
       for (let i = 0; i < outLen; i++) out[i] *= scale;
     }
@@ -100,7 +109,7 @@
     const nBands = BANDS.length;
     const bandBins = new Int32Array(nFrames * nBands);
     const bandVals = new Float32Array(nFrames * nBands);
-    const frameMean = new Float32Array(nFrames);
+    const bandProm = new Float32Array(nFrames * nBands);
     const mag = new Float32Array(N_FFT / 2 + 1);
     const frameBuf = new Float32Array(N_FFT);
 
@@ -108,40 +117,41 @@
       const off = t * HOP;
       for (let i = 0; i < N_FFT; i++) frameBuf[i] = samples[off + i];
       fftMagLog(frameBuf, mag);
-      let sumB = 0;
       for (let b = 0; b < nBands; b++) {
         const lo = BANDS[b][0], hi = BANDS[b][1];
-        let bestBin = lo, bestVal = -1;
+        let bestBin = lo, bestVal = -1, sumV = 0;
         for (let f = lo; f < hi; f++) {
-          if (mag[f] > bestVal) { bestVal = mag[f]; bestBin = f; }
+          const v = mag[f];
+          sumV += v;
+          if (v > bestVal) { bestVal = v; bestBin = f; }
         }
+        const meanV = sumV / (hi - lo);
         bandBins[t * nBands + b] = bestBin;
         bandVals[t * nBands + b] = bestVal;
-        sumB += bestVal;
+        bandProm[t * nBands + b] = bestVal - meanV;
       }
-      frameMean[t] = sumB / nBands;
     }
 
     const peaks = [];
     for (let t = 1; t < nFrames - 1; t++) {
-      const thresh = Math.max(0.05, frameMean[t] * 0.88);
       const cands = [];
       for (let b = 0; b < nBands; b++) {
         const idx = t * nBands + b;
         const v = bandVals[idx];
-        if (v >= thresh && v >= bandVals[idx - nBands] && v > bandVals[idx + nBands]) {
-          cands.push([v, bandBins[idx]]);
+        const p = bandProm[idx];
+        if (v > 0.30 && p > 0.14 && v >= bandVals[idx - nBands] && v > bandVals[idx + nBands]) {
+          cands.push([p, BIN_TO_Q[bandBins[idx]]]);
         }
       }
       if (!cands.length) continue;
       cands.sort((a, b) => b[0] - a[0]);
       const take = Math.min(3, cands.length);
       for (let k = 0; k < take; k++) {
-        const q = Math.min(63, Math.floor(((cands[k][1] - F_MIN) * 64) / F_SPAN));
-        peaks.push([t, q]);
+        peaks.push([t, cands[k][1]]);
       }
     }
 
+    // Generate query hashes with ±1 dt_bin tolerance for room reverb robustness
     const qHashes = [];
     for (let i = 0; i < peaks.length; i++) {
       const t1 = peaks[i][0], q1 = peaks[i][1];
@@ -149,10 +159,12 @@
       for (let j = i + 1; j < peaks.length; j++) {
         const t2 = peaks[j][0], q2 = peaks[j][1];
         const dt = t2 - t1;
-        if (dt < DT_MIN) continue;
-        if (dt > DT_MAX) break;
-        const h = (q1 << 11) | (q2 << 5) | (dt - DT_MIN);
-        qHashes.push([h, t1]);
+        if (dt < DT_MIN_F) continue;
+        if (dt > DT_MAX_F) break;
+        const dtBin = Math.floor((dt - DT_MIN_F) / DT_STEP);
+        qHashes.push([(q1 << 12) | (q2 << 5) | dtBin, t1]);
+        if (dtBin > 0) qHashes.push([(q1 << 12) | (q2 << 5) | (dtBin - 1), t1]);
+        if (dtBin < 31) qHashes.push([(q1 << 12) | (q2 << 5) | (dtBin + 1), t1]);
         paired++;
         if (paired >= 5) break;
       }
@@ -167,20 +179,20 @@
     if (dbCache) return dbCache;
     if (dbLoading) return dbLoading;
     dbLoading = (async () => {
-      if (onProgress) onProgress('正在首次加载家里 17 张 CD 声纹库（约 2 MB）…');
+      if (onProgress) onProgress('正在首次加载家里 17 张 CD 声纹库（约 3 MB）…');
       const [metaRes, binRes] = await Promise.all([
-        fetch('./fp_meta.json'),
-        fetch('./fingerprints.bin')
+        fetch('./fp_meta.json?v=2'),
+        fetch('./fingerprints.bin?v=2')
       ]);
       if (!metaRes.ok || !binRes.ok) throw new Error('声纹库加载失败，请检查网络');
       const meta = await metaRes.json();
       const buf = await binRes.arrayBuffer();
       const dv = new DataView(buf);
       const magic = String.fromCharCode(dv.getUint8(0), dv.getUint8(1), dv.getUint8(2), dv.getUint8(3));
-      if (magic !== 'FCD1') throw new Error('声纹库格式不匹配');
+      if (magic !== 'FCD2') throw new Error('声纹库版本更新中，请刷新页面重试');
       const numBuckets = dv.getUint32(4, true);
       const totalEntries = dv.getUint32(8, true);
-      const counts = new Uint16Array(buf, 12, numBuckets);
+      const counts = new Uint8Array(buf, 12, numBuckets);
       const offsets = new Uint32Array(numBuckets + 1);
       let acc = 0;
       for (let i = 0; i < numBuckets; i++) {
@@ -188,7 +200,7 @@
         acc += counts[i];
       }
       offsets[numBuckets] = acc;
-      const postings = new Uint8Array(buf, 12 + numBuckets * 2, totalEntries * 3);
+      const postings = new Uint8Array(buf, 12 + numBuckets, totalEntries * 3);
       dbCache = { meta, offsets, postings, numBuckets };
       return dbCache;
     })();
@@ -202,7 +214,6 @@
 
   function matchHashes(qHashes, db) {
     const { meta, offsets, postings } = db;
-    // Map (trackId * 65536 + (deltaBin + 32768)) -> vote count
     const votes = new Map();
     const bestPerTrack = new Int32Array(meta.length);
 
@@ -216,7 +227,7 @@
         const packed = postings[b] | (postings[b + 1] << 8) | (postings[b + 2] << 16);
         const trackId = packed >>> 15;
         const tdb = packed & 0x7FFF;
-        const deltaBin = Math.round((tdb - tq) / 2);
+        const deltaBin = Math.round((tdb - tq) / 3);
         const key = trackId * 65536 + (deltaBin + 32768);
         const nv = (votes.get(key) || 0) + 1;
         votes.set(key, nv);
@@ -234,7 +245,6 @@
     return ranked.slice(0, 3);
   }
 
-  // ---- Modal UI ----
   const STYLE_CSS = `
     .shazam-btn-top {
       border: none;
@@ -352,7 +362,7 @@
       <div class="shazam-modal">
         <div id="szOrb" class="shazam-orb">🎤</div>
         <div id="szTitle" class="shazam-title">听歌识曲</div>
-        <div id="szMsg" class="shazam-msg">把手机举向客厅音箱，听几秒就能直接跳到这首歌的简介和歌词</div>
+        <div id="szMsg" class="shazam-msg">把手机举向音箱，听几秒就能直接跳到这首歌的简介和歌词</div>
         <div class="shazam-meter-bg"><div id="szMeter" class="shazam-meter-fill"></div></div>
         <div id="szResult"></div>
         <div class="shazam-actions">
@@ -394,8 +404,8 @@
       if (!ranked || ranked.length === 0) return false;
       const top = ranked[0];
       const second = ranked[1];
-      const confident = top.score >= 16 && (!second || top.score >= second.score * 2.2);
-      const acceptable = isFinal && top.score >= 6 && (!second || top.score >= second.score * 1.35 || top.score >= 10);
+      const confident = top.score >= 28 && (!second || top.score >= second.score * 1.85);
+      const acceptable = isFinal && top.score >= 16 && (!second || top.score >= second.score * 1.35);
       if (!confident && !acceptable) return false;
 
       stopCapture();
@@ -406,7 +416,7 @@
       document.getElementById('szMsg').textContent = '1 秒后自动跳转并定位到这首歌…';
       document.getElementById('szMeter').style.width = '100%';
       let altHtml = '';
-      if (second && second.score >= 6 && second.track.slug !== t.slug) {
+      if (second && second.score >= 6 && (second.track.slug !== t.slug || second.track.num !== t.num)) {
         const s2 = second.track;
         altHtml = `<div class="shazam-alt">如果放的是另一版本：<a href="./${s2.slug}.html#track-${s2.num}">${s2.cd_num} · 第 ${s2.num} 首《${s2.cn}》</a></div>`;
       }
@@ -485,12 +495,12 @@
         proc.connect(ctx.destination);
 
         orb.classList.add('listening');
-        title.textContent = '正在聆听客厅音乐…';
-        msg.textContent = '请把手机靠近音箱，保持安静约 6～8 秒';
+        title.textContent = '正在聆听音乐…';
+        msg.textContent = '请把手机靠近音箱，保持安静约 6～9 秒';
         const startTime = Date.now();
-        const MAX_MS = 8500;
-        let checked4 = false;
-        let checked6 = false;
+        const MAX_MS = 9500;
+        let checked5 = false;
+        let checked7 = false;
 
         activeTimer = setInterval(() => {
           if (stopped) return;
@@ -503,14 +513,14 @@
             msg.textContent = `正在识别家里 17 张 CD（${Math.ceil((MAX_MS - elapsed) / 1000)} 秒）…`;
           }
 
-          if (!checked4 && elapsed >= 4500) {
-            checked4 = true;
+          if (!checked5 && elapsed >= 5000) {
+            checked5 = true;
             const s8 = downsampleTo8k(chunks, ctx.sampleRate);
             const ranked = matchHashes(extractQueryHashes(s8), db);
             if (showResult(ranked, false)) return;
           }
-          if (!checked6 && elapsed >= 6500) {
-            checked6 = true;
+          if (!checked7 && elapsed >= 7200) {
+            checked7 = true;
             const s8 = downsampleTo8k(chunks, ctx.sampleRate);
             const ranked = matchHashes(extractQueryHashes(s8), db);
             if (showResult(ranked, false)) return;
@@ -522,7 +532,7 @@
               stopCapture();
               orb.textContent = '🤔';
               title.textContent = '暂时没听清楚这首歌';
-              msg.textContent = '请把手机再靠近音箱一点，避开说话声后再点下方重试（仅支持家里收藏的 17 张 CD）';
+              msg.textContent = '请把手机靠近音箱一点、避开人声再重试（仅支持家里收藏的 17 张 CD）';
               meter.style.width = '0%';
               retryBtn.style.display = '';
             }
