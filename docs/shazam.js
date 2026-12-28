@@ -73,18 +73,29 @@
     }
   }
 
-  function downsampleChunksTo8k(chunks, srcRate) {
+  function downsampleChunksTo8k(chunks, srcRate, maxTailSec) {
     let totalLen = 0;
     for (const c of chunks) totalLen += c.length;
-    const merged = new Float32Array(totalLen);
-    let pos = 0;
-    for (const c of chunks) { merged.set(c, pos); pos += c.length; }
+    const maxSrc = maxTailSec ? Math.min(totalLen, Math.floor(maxTailSec * srcRate)) : totalLen;
+    const skip = totalLen - maxSrc;
+    const merged = new Float32Array(maxSrc);
+    let srcPos = 0, dstPos = 0;
+    for (const c of chunks) {
+      const cEnd = srcPos + c.length;
+      if (cEnd > skip) {
+        const from = Math.max(0, skip - srcPos);
+        const slice = from > 0 ? c.subarray(from) : c;
+        merged.set(slice, dstPos);
+        dstPos += slice.length;
+      }
+      srcPos = cEnd;
+    }
     const ratio = srcRate / SR;
-    const outLen = Math.floor(totalLen / ratio);
+    const outLen = Math.floor(maxSrc / ratio);
     const out = new Float32Array(outLen);
     for (let i = 0; i < outLen; i++) {
       const start = Math.floor(i * ratio);
-      const end = Math.min(totalLen, Math.floor((i + 1) * ratio));
+      const end = Math.min(maxSrc, Math.floor((i + 1) * ratio));
       let sum = 0;
       const cnt = Math.max(1, end - start);
       for (let j = start; j < end; j++) sum += merged[j];
@@ -166,7 +177,7 @@
         if (dtBin > 0) qHashes.push([base | (dtBin - 1), t1]);
         if (dtBin < 31) qHashes.push([base | (dtBin + 1), t1]);
         paired++;
-        if (paired >= 4) break;
+        if (paired >= 5) break;
       }
     }
     return qHashes;
@@ -549,8 +560,9 @@
       if (!ranked || ranked.length === 0) return false;
       const top = ranked[0];
       const second = ranked[1];
-      const confident = top.score >= 28 && (!second || top.score >= second.score * 1.65);
-      const acceptable = isFinal && top.score >= 16 && (!second || top.score >= second.score * 1.3);
+      const confident = (top.score >= 17 && (!second || top.score >= second.score * 1.75))
+        || (top.score >= 24 && (!second || top.score >= second.score * 1.55));
+      const acceptable = isFinal && top.score >= 14 && (!second || top.score >= second.score * 1.3);
       if (!confident && !acceptable) return false;
 
       stopAllAudio();
@@ -558,7 +570,7 @@
       const targetUrl = `./${t.slug}.html#track-${t.num}`;
       document.getElementById('szOrb').textContent = '🎵';
       document.getElementById('szTitle').textContent = '找到这首歌了！';
-      document.getElementById('szMsg').textContent = '1 秒后自动跳转并定位到这首歌…';
+      document.getElementById('szMsg').textContent = '马上定位到这首歌…';
       document.getElementById('szMeter').style.width = '100%';
       let altHtml = '';
       if (second && second.score >= 14 && (second.track.slug !== t.slug || second.track.num !== t.num)) {
@@ -576,7 +588,7 @@
       jumpTimer = setTimeout(() => {
         closeModal();
         navigateSeamless(t.slug, t.num);
-      }, 1000);
+      }, 450);
       return true;
     }
 
@@ -623,9 +635,9 @@
         orb.classList.add('listening');
         title.textContent = '正在聆听音乐…';
         const startTime = Date.now();
-        const MAX_MS = 9500;
-        let checked5 = false;
-        let checked7 = false;
+        const MAX_MS = 8800;
+        const checkpoints = [3000, 4200, 5500, 7000];
+        let nextCp = 0;
 
         activeTimer = setInterval(() => {
           if (mode !== 'once') return;
@@ -633,15 +645,10 @@
           meter.style.width = Math.min(98, Math.round((elapsed / MAX_MS) * 100)) + '%';
           msg.textContent = (elapsed > 1200 && latestRms < 0.002)
             ? '声音偏小，可以把手机再靠近音箱一点…'
-            : `正在识别家里 17 张 CD（${Math.ceil((MAX_MS - elapsed) / 1000)} 秒）…`;
+            : `正在极速识别（${Math.max(1, Math.ceil((MAX_MS - elapsed) / 1000))} 秒）…`;
 
-          if (!checked5 && elapsed >= 5000) {
-            checked5 = true;
-            const s8 = downsampleChunksTo8k(chunks, mic.ctx.sampleRate);
-            if (showOnceResult(matchHashes(extractQueryHashes(s8), db), false)) return;
-          }
-          if (!checked7 && elapsed >= 7200) {
-            checked7 = true;
+          if (nextCp < checkpoints.length && elapsed >= checkpoints[nextCp]) {
+            nextCp++;
             const s8 = downsampleChunksTo8k(chunks, mic.ctx.sampleRate);
             if (showOnceResult(matchHashes(extractQueryHashes(s8), db), false)) return;
           }
@@ -656,7 +663,7 @@
               retryBtn.style.display = '';
             }
           }
-        }, 250);
+        }, 200);
       } catch (err) {
         stopAllAudio();
         orb.textContent = '⚠️';
@@ -721,25 +728,39 @@
 
         activeTimer = setInterval(async () => {
           if (mode !== 'autofollow') return;
-          if (rollingLen < mic.ctx.sampleRate * 5.0) return;
+          if (rollingLen < mic.ctx.sampleRate * 3.0) return;
           if (latestRms < 0.0015) return; // Skip FFT during silence to save battery
-          const s8 = downsampleChunksTo8k(rolling, mic.ctx.sampleRate);
-          const ranked = matchHashes(extractQueryHashes(s8), db);
-          if (!ranked.length) return;
-          const top = ranked[0];
-          const second = ranked[1];
-          const hit = top.score >= 24 && (!second || top.score >= second.score * 1.6);
-          if (hit) {
-            const t = top.track;
-            const key = `${t.slug}#${t.num}`;
-            statusEl.textContent = `🎵 ${t.cd_num} · 第 ${t.num} 首《${t.cn}》`;
-            subEl.textContent = '自动跟歌监听中 · 换歌后将自动切换页面';
-            if (key !== lastAutoKey) {
-              lastAutoKey = key;
-              await navigateSeamless(t.slug, t.num);
+
+          // Dual-window: try fast 4.0s tail first (3-5s lock on song change!), fallback to full 8.0s
+          let hitTrack = null;
+          const sFast = downsampleChunksTo8k(rolling, mic.ctx.sampleRate, 4.0);
+          const rFast = matchHashes(extractQueryHashes(sFast), db);
+          if (rFast.length) {
+            const t1 = rFast[0], t2 = rFast[1];
+            if (t1.score >= 17 && (!t2 || t1.score >= t2.score * 1.75)) {
+              hitTrack = t1.track;
             }
           }
-        }, 4000);
+          if (!hitTrack && rollingLen >= mic.ctx.sampleRate * 5.2) {
+            const sFull = downsampleChunksTo8k(rolling, mic.ctx.sampleRate, 8.0);
+            const rFull = matchHashes(extractQueryHashes(sFull), db);
+            if (rFull.length) {
+              const t1 = rFull[0], t2 = rFull[1];
+              if (t1.score >= 22 && (!t2 || t1.score >= t2.score * 1.55)) {
+                hitTrack = t1.track;
+              }
+            }
+          }
+          if (hitTrack) {
+            const key = `${hitTrack.slug}#${hitTrack.num}`;
+            statusEl.textContent = `🎵 ${hitTrack.cd_num} · 第 ${hitTrack.num} 首《${hitTrack.cn}》`;
+            subEl.textContent = '自动跟歌监听中 · 换歌后约 3～5 秒自动切换';
+            if (key !== lastAutoKey) {
+              lastAutoKey = key;
+              await navigateSeamless(hitTrack.slug, hitTrack.num);
+            }
+          }
+        }, 1800);
       } catch (err) {
         stopAllAudio();
         alert((err && err.name === 'NotAllowedError')
@@ -755,6 +776,8 @@
         toggleAutoFollow();
       }
     });
+    // Silently pre-warm fingerprint DB in the background so first tap is instant
+    setTimeout(() => { loadDB().catch(() => {}); }, 1200);
   }
 
   if (document.readyState === 'loading') {
