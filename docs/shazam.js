@@ -107,14 +107,19 @@
       for (let j = start; j < end; j++) sum += merged[j];
       out[i] = sum / cnt;
     }
-    let maxAbs = 0;
-    for (let i = 0; i < outLen; i++) {
-      const a = Math.abs(out[i]);
-      if (a > maxAbs) maxAbs = a;
-    }
-    if (maxAbs > 1e-5) {
-      const scale = 0.85 / maxAbs;
-      for (let i = 0; i < outLen; i++) out[i] *= scale;
+    // Local 0.5s block RMS leveling + tanh soft-limiter:
+    // 1) Boosts ultra-quiet night-time volume up to 350x cleanly
+    // 2) Prevents sudden coughs/talking/clatter from crushing surrounding music
+    const blk = 4000; // 0.5s at 8kHz
+    for (let s = 0; s < outLen; s += blk) {
+      const end = Math.min(outLen, s + blk);
+      let sq = 0;
+      for (let i = s; i < end; i++) sq += out[i] * out[i];
+      const rms = Math.sqrt(sq / Math.max(1, end - s)) + 1e-6;
+      const gain = Math.min(350.0, 0.14 / rms);
+      for (let i = s; i < end; i++) {
+        out[i] = Math.tanh(out[i] * gain) * 0.85;
+      }
     }
     return out;
   }
@@ -191,6 +196,46 @@
 
   let dbCache = null;
   let dbLoading = null;
+  let dbProgressListeners = [];
+
+  function emitDbProgress(txt) {
+    for (const fn of dbProgressListeners) {
+      try { fn(txt); } catch (_) {}
+    }
+  }
+
+  async function readBufferWithProgress(res, label) {
+    const total = parseInt(res.headers.get('content-length') || '0', 10);
+    if (!res.body || !res.body.getReader) {
+      return res.arrayBuffer();
+    }
+    const reader = res.body.getReader();
+    const parts = [];
+    let received = 0;
+    let lastEmit = 0;
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      parts.push(value);
+      received += value.byteLength;
+      const now = Date.now();
+      if (now - lastEmit > 250) {
+        lastEmit = now;
+        const mb = (received / 1048576).toFixed(1);
+        if (total > 0) {
+          const pct = Math.min(99, Math.round((received / total) * 100));
+          const totMb = (total / 1048576).toFixed(1);
+          emitDbProgress(`${label} ${pct}%（${mb} / ${totMb} MB，首次下载后永久缓存）`);
+        } else {
+          emitDbProgress(`${label} ${mb} MB（首次下载后永久缓存）`);
+        }
+      }
+    }
+    const merged = new Uint8Array(received);
+    let pos = 0;
+    for (const p of parts) { merged.set(p, pos); pos += p.byteLength; }
+    return merged.buffer;
+  }
 
   async function fetchCached(url) {
     const CACHE_NAME = 'family-cd-fp-v4';
@@ -198,35 +243,35 @@
       try {
         const cache = await caches.open(CACHE_NAME);
         const hit = await cache.match(url);
-        if (hit && hit.ok) return hit;
+        if (hit && hit.ok) return { res: hit, fromCache: true };
         const res = await fetch(url);
         if (res.ok) {
           cache.put(url, res.clone()).catch(() => {});
-          // Clean up older cache versions
           caches.keys().then(keys => keys.forEach(k => {
             if (k.startsWith('family-cd-fp-') && k !== CACHE_NAME) caches.delete(k);
           })).catch(() => {});
         }
-        return res;
-      } catch (_) {
-        // Fallback to normal fetch if Cache API is restricted
-      }
+        return { res, fromCache: false };
+      } catch (_) {}
     }
-    return fetch(url);
+    return { res: await fetch(url), fromCache: false };
   }
 
   async function loadDB(onProgress) {
     if (dbCache) return dbCache;
+    if (onProgress) dbProgressListeners.push(onProgress);
     if (dbLoading) return dbLoading;
     dbLoading = (async () => {
-      if (onProgress) onProgress('正在加载 V4 极速声纹库（首次下载后将永久缓存在本机）…');
-      const [metaRes, binRes] = await Promise.all([
+      emitDbProgress('正在连接声纹库（首次下载后将永久缓存在本机）…');
+      const [metaOut, binOut] = await Promise.all([
         fetchCached('./fp_meta.json?v=4'),
         fetchCached('./fingerprints.bin?v=4')
       ]);
-      if (!metaRes.ok || !binRes.ok) throw new Error('声纹库加载失败，请检查网络');
-      const meta = await metaRes.json();
-      const buf = await binRes.arrayBuffer();
+      if (!metaOut.res.ok || !binOut.res.ok) throw new Error('声纹库加载失败，请检查网络');
+      const meta = await metaOut.res.json();
+      const buf = binOut.fromCache
+        ? await binOut.res.arrayBuffer()
+        : await readBufferWithProgress(binOut.res, '正在下载声纹库');
       const dv = new DataView(buf);
       const magic = String.fromCharCode(dv.getUint8(0), dv.getUint8(1), dv.getUint8(2), dv.getUint8(3));
       if (magic !== 'FCD4') throw new Error('声纹库正在更新，请刷新页面后重试');
@@ -242,12 +287,14 @@
       offsets[numBuckets] = acc;
       const postings = new Uint8Array(buf, 12 + numBuckets * 2, totalEntries * 3);
       dbCache = { meta, offsets, postings, numBuckets };
+      dbProgressListeners = [];
       return dbCache;
     })();
     try {
       return await dbLoading;
     } catch (e) {
       dbLoading = null;
+      dbProgressListeners = [];
       throw e;
     }
   }
@@ -686,16 +733,16 @@
         orb.classList.add('listening');
         title.textContent = '正在极速听歌识曲…';
         const startTime = Date.now();
-        const MAX_MS = 8000;
-        const checkpoints = [1400, 1900, 2400, 3000, 3800, 4800, 6200];
+        const MAX_MS = 10000;
+        const checkpoints = [1400, 1900, 2400, 3000, 3800, 4800, 6200, 8000];
         let nextCp = 0;
 
         activeTimer = setInterval(() => {
           if (mode !== 'once') return;
           const elapsed = Date.now() - startTime;
           meter.style.width = Math.min(98, Math.round((elapsed / MAX_MS) * 100)) + '%';
-          msg.textContent = (elapsed > 1000 && latestRms < 0.002)
-            ? '声音偏小，可以把手机再靠近音箱一点…'
+          msg.textContent = (elapsed > 1500 && latestRms < 0.0004)
+            ? '音量极小，已开启夜间高灵敏度增益，请稍候…'
             : `V4 极速识别中（已听 ${(elapsed / 1000).toFixed(1)} 秒）…`;
 
           if (nextCp < checkpoints.length && elapsed >= checkpoints[nextCp]) {
@@ -756,9 +803,9 @@
         activeStream = mic.stream; activeCtx = mic.ctx; activeProc = mic.proc; activeGain = mic.gain;
         acquireWakeLock();
 
-        // Maintain rolling 8.5-second buffer of chunks
+        // Maintain rolling 11-second buffer (supports quiet night & noisy living room fallback)
         const rolling = [];
-        const maxSamples = Math.ceil(mic.ctx.sampleRate * 8.5);
+        const maxSamples = Math.ceil(mic.ctx.sampleRate * 11.0);
         let rollingLen = 0;
         let latestRms = 0;
 
@@ -782,9 +829,9 @@
         activeTimer = setInterval(async () => {
           if (mode !== 'autofollow') return;
           if (rollingLen < mic.ctx.sampleRate * 1.6) return;
-          if (latestRms < 0.0015) return; // Skip FFT during silence to save battery
+          if (latestRms < 0.0002) return; // Only skip dead silence; allow quiet night playback!
 
-          // Triple-window: 2.2s ultra-fast tail -> 4.2s medium -> 7.5s deep fallback
+          // Triple-window: 2.2s ultra-fast tail -> 4.5s medium -> 10.5s deep quiet/noisy fallback
           let hitTrack = null;
           const sUltra = downsampleChunksTo8k(rolling, mic.ctx.sampleRate, 2.2);
           const rUltra = matchHashes(extractQueryHashes(sUltra), db);
@@ -792,14 +839,14 @@
             hitTrack = rUltra[0].track;
           }
           if (!hitTrack && rollingLen >= mic.ctx.sampleRate * 3.5) {
-            const sMed = downsampleChunksTo8k(rolling, mic.ctx.sampleRate, 4.2);
+            const sMed = downsampleChunksTo8k(rolling, mic.ctx.sampleRate, 4.5);
             const rMed = matchHashes(extractQueryHashes(sMed), db);
             if (isConfidentHit(rMed, 'deep')) {
               hitTrack = rMed[0].track;
             }
           }
-          if (!hitTrack && rollingLen >= mic.ctx.sampleRate * 6.0) {
-            const sFull = downsampleChunksTo8k(rolling, mic.ctx.sampleRate, 7.5);
+          if (!hitTrack && rollingLen >= mic.ctx.sampleRate * 6.5) {
+            const sFull = downsampleChunksTo8k(rolling, mic.ctx.sampleRate, 10.5);
             const rFull = matchHashes(extractQueryHashes(sFull), db);
             if (isConfidentHit(rFull, 'deep')) {
               hitTrack = rFull[0].track;
