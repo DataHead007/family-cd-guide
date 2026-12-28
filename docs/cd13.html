@@ -349,10 +349,13 @@
 <body>
 <div class="topbar">
   <a class="nav-back" href="./index.html">‹ 全部 CD 目录</a>
-  <div class="font-switcher" aria-label="字体大小">
-    <button data-sz="md">标准</button>
-    <button data-sz="lg">大字</button>
-    <button data-sz="xl">特大</button>
+  <div style="display:flex;align-items:center;gap:8px;">
+    <button class="shazam-btn-top" type="button" data-shazam-trigger>🎤 听歌识曲</button>
+    <div class="font-switcher" aria-label="字体大小">
+      <button data-sz="md">标准</button>
+      <button data-sz="lg">大字</button>
+      <button data-sz="xl">特大</button>
+    </div>
   </div>
 </div>
 <div class="container">
@@ -1195,5 +1198,6 @@ Oh 终于看开 爱回不来 而你总是太晚明白
 })();
 </script>
 
+<script src="./shazam.js"></script>
 </body>
 </html>
