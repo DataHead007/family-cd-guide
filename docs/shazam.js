@@ -3,14 +3,14 @@
   const N_FFT = 1024;
   const HOP = 512;
   const BANDS = [
-    [23, 41],
-    [41, 72],
-    [72, 126],
-    [126, 215],
-    [215, 330],
-    [330, 461],
+    [20, 38],
+    [38, 68],
+    [68, 120],
+    [120, 205],
+    [205, 325],
+    [325, 461],
   ];
-  const F_MIN = 23.0;
+  const F_MIN = 20.0;
   const F_MAX = 461.0;
   const LOG_MIN = Math.log(F_MIN);
   const LOG_SPAN = Math.log(F_MAX) - LOG_MIN;
@@ -21,8 +21,8 @@
   const BIN_TO_Q = new Uint8Array(N_FFT / 2 + 1);
   for (let f = 0; f <= N_FFT / 2; f++) {
     if (f <= F_MIN) BIN_TO_Q[f] = 0;
-    else if (f >= F_MAX) BIN_TO_Q[f] = 127;
-    else BIN_TO_Q[f] = Math.min(127, Math.floor(((Math.log(f) - LOG_MIN) * 128.0) / LOG_SPAN));
+    else if (f >= F_MAX) BIN_TO_Q[f] = 63;
+    else BIN_TO_Q[f] = Math.min(63, Math.floor(((Math.log(f) - LOG_MIN) * 64.0) / LOG_SPAN));
   }
 
   const HANN = new Float32Array(N_FFT);
@@ -73,7 +73,7 @@
     }
   }
 
-  function downsampleTo8k(chunks, srcRate) {
+  function downsampleChunksTo8k(chunks, srcRate) {
     let totalLen = 0;
     for (const c of chunks) totalLen += c.length;
     const merged = new Float32Array(totalLen);
@@ -139,7 +139,7 @@
         const idx = t * nBands + b;
         const v = bandVals[idx];
         const p = bandProm[idx];
-        if (v > 0.30 && p > 0.14 && v >= bandVals[idx - nBands] && v > bandVals[idx + nBands]) {
+        if (v > 0.30 && p > 0.16 && v >= bandVals[idx - nBands] && v > bandVals[idx + nBands]) {
           cands.push([p, BIN_TO_Q[bandBins[idx]]]);
         }
       }
@@ -151,7 +151,6 @@
       }
     }
 
-    // Generate query hashes with ±1 dt_bin tolerance for room reverb robustness
     const qHashes = [];
     for (let i = 0; i < peaks.length; i++) {
       const t1 = peaks[i][0], q1 = peaks[i][1];
@@ -162,11 +161,12 @@
         if (dt < DT_MIN_F) continue;
         if (dt > DT_MAX_F) break;
         const dtBin = Math.floor((dt - DT_MIN_F) / DT_STEP);
-        qHashes.push([(q1 << 12) | (q2 << 5) | dtBin, t1]);
-        if (dtBin > 0) qHashes.push([(q1 << 12) | (q2 << 5) | (dtBin - 1), t1]);
-        if (dtBin < 31) qHashes.push([(q1 << 12) | (q2 << 5) | (dtBin + 1), t1]);
+        const base = (q1 << 11) | (q2 << 5);
+        qHashes.push([base | dtBin, t1]);
+        if (dtBin > 0) qHashes.push([base | (dtBin - 1), t1]);
+        if (dtBin < 31) qHashes.push([base | (dtBin + 1), t1]);
         paired++;
-        if (paired >= 5) break;
+        if (paired >= 4) break;
       }
     }
     return qHashes;
@@ -179,20 +179,20 @@
     if (dbCache) return dbCache;
     if (dbLoading) return dbLoading;
     dbLoading = (async () => {
-      if (onProgress) onProgress('正在首次加载家里 17 张 CD 声纹库（约 3 MB）…');
+      if (onProgress) onProgress('正在首次加载家里 17 张 CD 声纹库…');
       const [metaRes, binRes] = await Promise.all([
-        fetch('./fp_meta.json?v=2'),
-        fetch('./fingerprints.bin?v=2')
+        fetch('./fp_meta.json?v=3'),
+        fetch('./fingerprints.bin?v=3')
       ]);
       if (!metaRes.ok || !binRes.ok) throw new Error('声纹库加载失败，请检查网络');
       const meta = await metaRes.json();
       const buf = await binRes.arrayBuffer();
       const dv = new DataView(buf);
       const magic = String.fromCharCode(dv.getUint8(0), dv.getUint8(1), dv.getUint8(2), dv.getUint8(3));
-      if (magic !== 'FCD2') throw new Error('声纹库版本更新中，请刷新页面重试');
+      if (magic !== 'FCD3') throw new Error('声纹库正在更新，请刷新页面后重试');
       const numBuckets = dv.getUint32(4, true);
       const totalEntries = dv.getUint32(8, true);
-      const counts = new Uint8Array(buf, 12, numBuckets);
+      const counts = new Uint16Array(buf, 12, numBuckets);
       const offsets = new Uint32Array(numBuckets + 1);
       let acc = 0;
       for (let i = 0; i < numBuckets; i++) {
@@ -200,7 +200,7 @@
         acc += counts[i];
       }
       offsets[numBuckets] = acc;
-      const postings = new Uint8Array(buf, 12 + numBuckets, totalEntries * 3);
+      const postings = new Uint8Array(buf, 12 + numBuckets * 2, totalEntries * 3);
       dbCache = { meta, offsets, postings, numBuckets };
       return dbCache;
     })();
@@ -245,12 +245,60 @@
     return ranked.slice(0, 3);
   }
 
+  // Seamless cross-CD page swap (keeps mic alive during continuous auto-follow!)
+  const pageHtmlCache = {};
+  let currentSlug = (function () {
+    const m = window.location.pathname.match(/\/(cd\d+)\.html$/);
+    return m ? m[1] : 'index';
+  })();
+
+  async function navigateSeamless(slug, trackNum) {
+    const targetId = `track-${trackNum}`;
+    if (currentSlug !== slug) {
+      let docHtml = pageHtmlCache[slug];
+      if (!docHtml) {
+        const r = await fetch(`./${slug}.html`);
+        if (!r.ok) { window.location.href = `./${slug}.html#${targetId}`; return; }
+        docHtml = await r.text();
+        pageHtmlCache[slug] = docHtml;
+      }
+      const parser = new DOMParser();
+      const parsed = parser.parseFromString(docHtml, 'text/html');
+      const newContainer = parsed.querySelector('.container');
+      const curContainer = document.querySelector('.container');
+      if (newContainer && curContainer) {
+        curContainer.replaceWith(newContainer);
+        document.title = parsed.title || document.title;
+        const navBack = document.querySelector('.topbar .nav-back');
+        if (navBack && navBack.tagName !== 'A') {
+          const a = document.createElement('a');
+          a.className = 'nav-back';
+          a.href = './index.html';
+          a.textContent = '‹ 全部 CD 目录';
+          navBack.replaceWith(a);
+        }
+        currentSlug = slug;
+        try {
+          window.history.replaceState(null, '', `./${slug}.html#${targetId}`);
+        } catch (_) {}
+      }
+    } else {
+      try { window.location.hash = targetId; } catch (_) {}
+    }
+    document.querySelectorAll('.track-card.af-highlight').forEach(el => el.classList.remove('af-highlight'));
+    const el = document.getElementById(targetId);
+    if (el) {
+      el.classList.add('af-highlight');
+      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+  }
+
   const STYLE_CSS = `
     .shazam-btn-top {
       border: none;
       background: #8c3b2b;
       color: #fff;
-      padding: 6px 12px;
+      padding: 6px 11px;
       border-radius: 99px;
       font-size: 13px;
       font-weight: 700;
@@ -261,31 +309,73 @@
       white-space: nowrap;
       box-shadow: 0 2px 8px rgba(140, 59, 43, 0.25);
     }
+    .shazam-btn-top.af-on {
+      background: #1f8b4c;
+      box-shadow: 0 2px 10px rgba(31, 139, 76, 0.35);
+    }
     .shazam-btn-top:active { transform: scale(0.96); }
+    .shazam-banner-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
     .shazam-banner {
-      width: 100%;
       border: none;
       background: linear-gradient(135deg, #8c3b2b, #c85a32);
       color: #fff;
       border-radius: 16px;
-      padding: 15px 18px;
-      margin-bottom: 14px;
+      padding: 14px 15px;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 8px;
       text-align: left;
-      box-shadow: 0 6px 18px rgba(140, 59, 43, 0.22);
+      box-shadow: 0 6px 18px rgba(140, 59, 43, 0.2);
     }
-    .shazam-banner:active { transform: scale(0.99); }
-    .shazam-banner-title { font-size: 1.04em; font-weight: 700; }
-    .shazam-banner-sub { font-size: 0.78em; opacity: 0.9; margin-top: 2px; }
+    .shazam-banner.af-banner {
+      background: linear-gradient(135deg, #1f7a4c, #2f9e66);
+      box-shadow: 0 6px 18px rgba(31, 122, 76, 0.2);
+    }
+    .shazam-banner:active { transform: scale(0.98); }
+    .shazam-banner-title { font-size: 0.98em; font-weight: 700; }
+    .shazam-banner-sub { font-size: 0.74em; opacity: 0.92; margin-top: 2px; line-height: 1.35; }
     .shazam-banner-ico {
-      width: 44px; height: 44px; border-radius: 50%;
+      width: 38px; height: 38px; border-radius: 50%;
       background: rgba(255,255,255,0.22);
       display: flex; align-items: center; justify-content: center;
-      font-size: 22px; flex-shrink: 0;
+      font-size: 19px; flex-shrink: 0;
+    }
+    .track-card.af-highlight {
+      border-color: #1f8b4c !important;
+      box-shadow: 0 0 0 3px rgba(31, 139, 76, 0.24) !important;
+      background: #f5fbf7 !important;
+    }
+    .af-dock {
+      position: fixed; left: 12px; right: 12px; bottom: 14px; z-index: 950;
+      max-width: 660px; margin: 0 auto;
+      background: rgba(24, 34, 28, 0.94);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      color: #fff;
+      border-radius: 16px;
+      padding: 11px 14px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.28);
+      display: none; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .af-dock.show { display: flex; }
+    .af-dot {
+      width: 10px; height: 10px; border-radius: 50%; background: #4ade80;
+      flex-shrink: 0; animation: afBlink 1.4s infinite ease-in-out;
+    }
+    @keyframes afBlink { 0%,100% { opacity: 1; } 50% { opacity: 0.35; } }
+    .af-info { flex: 1; min-width: 0; font-size: 13.5px; line-height: 1.35; }
+    .af-sub { font-size: 11.5px; opacity: 0.78; margin-top: 2px; }
+    .af-stop {
+      border: none; background: rgba(255,255,255,0.18); color: #fff;
+      padding: 6px 12px; border-radius: 99px; font-size: 12.5px; font-weight: 700;
+      cursor: pointer; flex-shrink: 0;
     }
     .shazam-mask {
       position: fixed; inset: 0; z-index: 999;
@@ -355,6 +445,7 @@
     st.textContent = STYLE_CSS;
     document.head.appendChild(st);
 
+    // Modal for one-shot recognition
     const mask = document.createElement('div');
     mask.className = 'shazam-mask';
     mask.id = 'shazamMask';
@@ -373,42 +464,96 @@
     `;
     document.body.appendChild(mask);
 
+    // Floating dock for continuous auto-follow mode
+    const afDock = document.createElement('div');
+    afDock.className = 'af-dock';
+    afDock.id = 'afDock';
+    afDock.innerHTML = `
+      <span class="af-dot"></span>
+      <div class="af-info">
+        <div id="afStatus">自动跟歌监听中…</div>
+        <div id="afSub" class="af-sub">保持亮屏，换歌后自动跳转并高亮曲目</div>
+      </div>
+      <button id="afStopBtn" class="af-stop" type="button">停止</button>
+    `;
+    document.body.appendChild(afDock);
+
     let activeStream = null;
     let activeCtx = null;
     let activeProc = null;
+    let activeGain = null;
     let activeTimer = null;
     let jumpTimer = null;
-    let stopped = false;
+    let wakeLock = null;
+    let mode = 'idle'; // idle | once | autofollow
+    let lastAutoKey = null;
 
-    function stopCapture() {
-      stopped = true;
+    async function acquireWakeLock() {
+      try {
+        if ('wakeLock' in navigator && !wakeLock) {
+          wakeLock = await navigator.wakeLock.request('screen');
+        }
+      } catch (_) {}
+    }
+
+    function releaseWakeLock() {
+      try { if (wakeLock) { wakeLock.release(); wakeLock = null; } } catch (_) {}
+    }
+
+    function stopAllAudio() {
+      mode = 'idle';
       if (activeTimer) { clearInterval(activeTimer); activeTimer = null; }
       if (jumpTimer) { clearTimeout(jumpTimer); jumpTimer = null; }
       try { if (activeProc) activeProc.disconnect(); } catch (_) {}
+      try { if (activeGain) activeGain.disconnect(); } catch (_) {}
       try { if (activeCtx) activeCtx.close(); } catch (_) {}
       try { if (activeStream) activeStream.getTracks().forEach(t => t.stop()); } catch (_) {}
-      activeProc = null; activeCtx = null; activeStream = null;
+      activeProc = null; activeGain = null; activeCtx = null; activeStream = null;
+      releaseWakeLock();
       document.getElementById('szOrb').classList.remove('listening');
+      afDock.classList.remove('show');
+      document.querySelectorAll('[data-autofollow-trigger]').forEach(b => b.classList.remove('af-on'));
     }
 
     function closeModal() {
-      stopCapture();
+      if (mode === 'once') stopAllAudio();
       mask.classList.remove('open');
     }
 
     document.getElementById('szClose').onclick = closeModal;
     mask.onclick = (e) => { if (e.target === mask) closeModal(); };
-    document.getElementById('szRetry').onclick = () => startRecognize();
+    document.getElementById('szRetry').onclick = () => startOnce();
+    document.getElementById('afStopBtn').onclick = () => stopAllAudio();
 
-    function showResult(ranked, isFinal) {
+    async function openMicStream() {
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        throw new Error('当前浏览器不支持麦克风，请用 Safari 或微信打开本网页');
+      }
+      const stream = await navigator.mediaDevices.getUserMedia({
+        audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false }
+      });
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      const ctx = new AudioCtx();
+      if (ctx.state === 'suspended') await ctx.resume();
+      const src = ctx.createMediaStreamSource(stream);
+      const proc = ctx.createScriptProcessor(4096, 1, 1);
+      const gain = ctx.createGain();
+      gain.gain.value = 0; // Zero output to prevent feedback
+      src.connect(proc);
+      proc.connect(gain);
+      gain.connect(ctx.destination);
+      return { stream, ctx, proc, gain };
+    }
+
+    function showOnceResult(ranked, isFinal) {
       if (!ranked || ranked.length === 0) return false;
       const top = ranked[0];
       const second = ranked[1];
-      const confident = top.score >= 28 && (!second || top.score >= second.score * 1.85);
-      const acceptable = isFinal && top.score >= 16 && (!second || top.score >= second.score * 1.35);
+      const confident = top.score >= 28 && (!second || top.score >= second.score * 1.65);
+      const acceptable = isFinal && top.score >= 16 && (!second || top.score >= second.score * 1.3);
       if (!confident && !acceptable) return false;
 
-      stopCapture();
+      stopAllAudio();
       const t = top.track;
       const targetUrl = `./${t.slug}.html#track-${t.num}`;
       document.getElementById('szOrb').textContent = '🎵';
@@ -416,7 +561,7 @@
       document.getElementById('szMsg').textContent = '1 秒后自动跳转并定位到这首歌…';
       document.getElementById('szMeter').style.width = '100%';
       let altHtml = '';
-      if (second && second.score >= 6 && (second.track.slug !== t.slug || second.track.num !== t.num)) {
+      if (second && second.score >= 14 && (second.track.slug !== t.slug || second.track.num !== t.num)) {
         const s2 = second.track;
         altHtml = `<div class="shazam-alt">如果放的是另一版本：<a href="./${s2.slug}.html#track-${s2.num}">${s2.cd_num} · 第 ${s2.num} 首《${s2.cn}》</a></div>`;
       }
@@ -430,20 +575,14 @@
       document.getElementById('szRetry').style.display = '';
       jumpTimer = setTimeout(() => {
         closeModal();
-        if (window.location.pathname.endsWith(`/${t.slug}.html`)) {
-          window.location.hash = `track-${t.num}`;
-          const el = document.getElementById(`track-${t.num}`);
-          if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        } else {
-          window.location.href = targetUrl;
-        }
-      }, 1100);
+        navigateSeamless(t.slug, t.num);
+      }, 1000);
       return true;
     }
 
-    async function startRecognize() {
-      stopCapture();
-      stopped = false;
+    async function startOnce() {
+      stopAllAudio();
+      mode = 'once';
       mask.classList.add('open');
       const orb = document.getElementById('szOrb');
       const title = document.getElementById('szTitle');
@@ -453,93 +592,73 @@
       const retryBtn = document.getElementById('szRetry');
       orb.textContent = '🎤';
       title.textContent = '准备听歌识曲…';
-      msg.textContent = '正在准备麦克风与声纹库…';
+      msg.textContent = '正在准备麦克风与 V3 声纹库…';
       meter.style.width = '5%';
       resBox.innerHTML = '';
       retryBtn.style.display = 'none';
 
       try {
-        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-          throw new Error('当前浏览器不支持麦克风，请用 Safari 或微信打开本网页');
-        }
-        const [db, stream] = await Promise.all([
+        const [db, mic] = await Promise.all([
           loadDB((txt) => { msg.textContent = txt; }),
-          navigator.mediaDevices.getUserMedia({
-            audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: true }
-          })
+          openMicStream()
         ]);
-        if (stopped) {
-          stream.getTracks().forEach(t => t.stop());
+        if (mode !== 'once') {
+          mic.stream.getTracks().forEach(t => t.stop());
+          mic.ctx.close();
           return;
         }
-        activeStream = stream;
-        const AudioCtx = window.AudioContext || window.webkitAudioContext;
-        const ctx = new AudioCtx();
-        if (ctx.state === 'suspended') await ctx.resume();
-        activeCtx = ctx;
-        const src = ctx.createMediaStreamSource(stream);
-        const proc = ctx.createScriptProcessor(4096, 1, 1);
-        activeProc = proc;
+        activeStream = mic.stream; activeCtx = mic.ctx; activeProc = mic.proc; activeGain = mic.gain;
 
         const chunks = [];
         let latestRms = 0;
-        proc.onaudioprocess = (ev) => {
-          if (stopped) return;
+        mic.proc.onaudioprocess = (ev) => {
+          if (mode !== 'once') return;
           const inp = ev.inputBuffer.getChannelData(0);
           chunks.push(new Float32Array(inp));
           let s = 0;
           for (let i = 0; i < inp.length; i += 8) s += inp[i] * inp[i];
           latestRms = Math.sqrt(s / (inp.length / 8));
         };
-        src.connect(proc);
-        proc.connect(ctx.destination);
 
         orb.classList.add('listening');
         title.textContent = '正在聆听音乐…';
-        msg.textContent = '请把手机靠近音箱，保持安静约 6～9 秒';
         const startTime = Date.now();
         const MAX_MS = 9500;
         let checked5 = false;
         let checked7 = false;
 
         activeTimer = setInterval(() => {
-          if (stopped) return;
+          if (mode !== 'once') return;
           const elapsed = Date.now() - startTime;
-          const pct = Math.min(98, Math.round((elapsed / MAX_MS) * 100));
-          meter.style.width = pct + '%';
-          if (elapsed > 1200 && latestRms < 0.002) {
-            msg.textContent = '声音有点小，可以把手机再靠近音箱一点…';
-          } else {
-            msg.textContent = `正在识别家里 17 张 CD（${Math.ceil((MAX_MS - elapsed) / 1000)} 秒）…`;
-          }
+          meter.style.width = Math.min(98, Math.round((elapsed / MAX_MS) * 100)) + '%';
+          msg.textContent = (elapsed > 1200 && latestRms < 0.002)
+            ? '声音偏小，可以把手机再靠近音箱一点…'
+            : `正在识别家里 17 张 CD（${Math.ceil((MAX_MS - elapsed) / 1000)} 秒）…`;
 
           if (!checked5 && elapsed >= 5000) {
             checked5 = true;
-            const s8 = downsampleTo8k(chunks, ctx.sampleRate);
-            const ranked = matchHashes(extractQueryHashes(s8), db);
-            if (showResult(ranked, false)) return;
+            const s8 = downsampleChunksTo8k(chunks, mic.ctx.sampleRate);
+            if (showOnceResult(matchHashes(extractQueryHashes(s8), db), false)) return;
           }
           if (!checked7 && elapsed >= 7200) {
             checked7 = true;
-            const s8 = downsampleTo8k(chunks, ctx.sampleRate);
-            const ranked = matchHashes(extractQueryHashes(s8), db);
-            if (showResult(ranked, false)) return;
+            const s8 = downsampleChunksTo8k(chunks, mic.ctx.sampleRate);
+            if (showOnceResult(matchHashes(extractQueryHashes(s8), db), false)) return;
           }
           if (elapsed >= MAX_MS) {
-            const s8 = downsampleTo8k(chunks, ctx.sampleRate);
-            const ranked = matchHashes(extractQueryHashes(s8), db);
-            if (!showResult(ranked, true)) {
-              stopCapture();
+            const s8 = downsampleChunksTo8k(chunks, mic.ctx.sampleRate);
+            if (!showOnceResult(matchHashes(extractQueryHashes(s8), db), true)) {
+              stopAllAudio();
               orb.textContent = '🤔';
               title.textContent = '暂时没听清楚这首歌';
-              msg.textContent = '请把手机靠近音箱一点、避开人声再重试（仅支持家里收藏的 17 张 CD）';
+              msg.textContent = '请把手机靠近音箱一点、避开说话声再重试（仅支持家里收藏的 17 张 CD）';
               meter.style.width = '0%';
               retryBtn.style.display = '';
             }
           }
         }, 250);
       } catch (err) {
-        stopCapture();
+        stopAllAudio();
         orb.textContent = '⚠️';
         title.textContent = '无法启动听歌识曲';
         msg.textContent = (err && err.name === 'NotAllowedError')
@@ -549,8 +668,92 @@
       }
     }
 
-    document.querySelectorAll('[data-shazam-trigger]').forEach(btn => {
-      btn.addEventListener('click', startRecognize);
+    async function toggleAutoFollow() {
+      if (mode === 'autofollow') {
+        stopAllAudio();
+        return;
+      }
+      stopAllAudio();
+      mode = 'autofollow';
+      lastAutoKey = null;
+      afDock.classList.add('show');
+      document.querySelectorAll('[data-autofollow-trigger]').forEach(b => b.classList.add('af-on'));
+      const statusEl = document.getElementById('afStatus');
+      const subEl = document.getElementById('afSub');
+      statusEl.textContent = '正在启动自动跟歌模式…';
+      subEl.textContent = '首次加载声纹库并打开麦克风…';
+
+      try {
+        const [db, mic] = await Promise.all([
+          loadDB((txt) => { subEl.textContent = txt; }),
+          openMicStream()
+        ]);
+        if (mode !== 'autofollow') {
+          mic.stream.getTracks().forEach(t => t.stop());
+          mic.ctx.close();
+          return;
+        }
+        activeStream = mic.stream; activeCtx = mic.ctx; activeProc = mic.proc; activeGain = mic.gain;
+        acquireWakeLock();
+
+        // Maintain rolling 8.5-second buffer of chunks
+        const rolling = [];
+        const maxSamples = Math.ceil(mic.ctx.sampleRate * 8.5);
+        let rollingLen = 0;
+        let latestRms = 0;
+
+        mic.proc.onaudioprocess = (ev) => {
+          if (mode !== 'autofollow') return;
+          const inp = ev.inputBuffer.getChannelData(0);
+          const copy = new Float32Array(inp);
+          rolling.push(copy);
+          rollingLen += copy.length;
+          while (rollingLen > maxSamples && rolling.length > 1) {
+            rollingLen -= rolling.shift().length;
+          }
+          let s = 0;
+          for (let i = 0; i < inp.length; i += 16) s += inp[i] * inp[i];
+          latestRms = Math.sqrt(s / (inp.length / 16));
+        };
+
+        statusEl.textContent = '🔄 自动跟歌监听中…';
+        subEl.textContent = '把手机亮屏放在音箱旁，换歌后自动跳转定位';
+
+        activeTimer = setInterval(async () => {
+          if (mode !== 'autofollow') return;
+          if (rollingLen < mic.ctx.sampleRate * 5.0) return;
+          if (latestRms < 0.0015) return; // Skip FFT during silence to save battery
+          const s8 = downsampleChunksTo8k(rolling, mic.ctx.sampleRate);
+          const ranked = matchHashes(extractQueryHashes(s8), db);
+          if (!ranked.length) return;
+          const top = ranked[0];
+          const second = ranked[1];
+          const hit = top.score >= 24 && (!second || top.score >= second.score * 1.6);
+          if (hit) {
+            const t = top.track;
+            const key = `${t.slug}#${t.num}`;
+            statusEl.textContent = `🎵 ${t.cd_num} · 第 ${t.num} 首《${t.cn}》`;
+            subEl.textContent = '自动跟歌监听中 · 换歌后将自动切换页面';
+            if (key !== lastAutoKey) {
+              lastAutoKey = key;
+              await navigateSeamless(t.slug, t.num);
+            }
+          }
+        }, 4000);
+      } catch (err) {
+        stopAllAudio();
+        alert((err && err.name === 'NotAllowedError')
+          ? '请允许浏览器使用麦克风权限后再开启自动跟歌。'
+          : ('无法启动自动跟歌：' + (err && err.message ? err.message : err)));
+      }
+    }
+
+    document.addEventListener('click', (e) => {
+      if (e.target.closest('[data-shazam-trigger]')) {
+        startOnce();
+      } else if (e.target.closest('[data-autofollow-trigger]')) {
+        toggleAutoFollow();
+      }
     });
   }
 

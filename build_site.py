@@ -492,8 +492,9 @@ def render_disc_page(cd):
 <body>
 <div class="topbar">
   <a class="nav-back" href="./index.html">‹ 全部 CD 目录</a>
-  <div style="display:flex;align-items:center;gap:8px;">
-    <button class="shazam-btn-top" type="button" data-shazam-trigger>🎤 听歌识曲</button>
+  <div style="display:flex;align-items:center;gap:6px;">
+    <button class="shazam-btn-top" type="button" data-shazam-trigger>🎤 识曲</button>
+    <button class="shazam-btn-top" type="button" data-autofollow-trigger>🔄 跟歌</button>
     <div class="font-switcher" aria-label="字体大小">
       <button data-sz="md">标准</button>
       <button data-sz="lg">大字</button>
@@ -534,7 +535,7 @@ def render_disc_page(cd):
   </div>
 </div>
 {FONT_JS}
-<script src="./shazam.js?v=2"></script>
+<script src="./shazam.js?v=3"></script>
 </body>
 </html>
 """
@@ -671,8 +672,9 @@ def render_index():
 <body>
 <div class="topbar">
   <span class="nav-back">家庭 CD 收藏导览</span>
-  <div style="display:flex;align-items:center;gap:8px;">
+  <div style="display:flex;align-items:center;gap:6px;">
     <button class="shazam-btn-top" type="button" data-shazam-trigger>🎤 识曲</button>
+    <button class="shazam-btn-top" type="button" data-autofollow-trigger>🔄 跟歌</button>
     <div class="font-switcher" aria-label="字体大小">
       <button data-sz="md">标准</button>
       <button data-sz="lg">大字</button>
@@ -681,13 +683,22 @@ def render_index():
   </div>
 </div>
 <div class="container">
-  <button class="shazam-banner" type="button" data-shazam-trigger>
-    <div>
-      <div class="shazam-banner-title">🎤 听歌识曲 · 一键定位当前播放</div>
-      <div class="shazam-banner-sub">对着客厅音箱听 5～8 秒，自动跳到对应 CD 和这首歌的简介/歌词</div>
-    </div>
-    <span class="shazam-banner-ico" aria-hidden="true">🎵</span>
-  </button>
+  <div class="shazam-banner-row">
+    <button class="shazam-banner" type="button" data-shazam-trigger>
+      <div>
+        <div class="shazam-banner-title">🎤 单次识曲</div>
+        <div class="shazam-banner-sub">听 5～8 秒，立刻定位当前曲目与歌词</div>
+      </div>
+      <span class="shazam-banner-ico" aria-hidden="true">🎵</span>
+    </button>
+    <button class="shazam-banner af-banner" type="button" data-autofollow-trigger>
+      <div>
+        <div class="shazam-banner-title">🔄 自动跟歌</div>
+        <div class="shazam-banner-sub">常驻持续监听，换歌自动跳转不中断</div>
+      </div>
+      <span class="shazam-banner-ico" aria-hidden="true">📡</span>
+    </button>
+  </div>
   <div class="intro-card" style="margin-bottom:16px; --accent-c:#8c3b2b;">
     <div class="intro-label">使用说明</div>
     <p class="intro-text">点击下方任意一张 CD，即可查看详细的唱片背景故事、聆听小贴士以及每一首曲目的中文赏析；曲目编号与客厅 CD 机屏幕显示完全一致。也可以直接在下方搜索框里找某首歌在第几张盘。</p>
@@ -709,7 +720,7 @@ def render_index():
 </div>
 {FONT_JS}
 {search_js}
-<script src="./shazam.js?v=2"></script>
+<script src="./shazam.js?v=3"></script>
 </body>
 </html>
 """
