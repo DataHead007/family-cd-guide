@@ -31,10 +31,10 @@ STAGE = Path("/Users/zk.he/Desktop/CD 收藏/_待刻录准备区")
 BEATLES_DIR = Path("/Users/zk.he/Desktop/CD 收藏/The Beatles - 1 (Rip)")
 OUT_DIR = Path("/Users/zk.he/.gemini/antigravity/scratch/family-cd-guide/docs")
 
-# V3 DSP constants — MUST match browser shazam.js identically!
+# V4 Ultra-Fast DSP constants — MUST match browser shazam.js identically!
 SR = 8000
 N_FFT = 1024
-HOP = 512  # 64ms per frame
+HOP = 256  # 32ms per frame (31.25 fps, 2x finer time resolution for 1-3s recognition!)
 BANDS = [
     (20, 38),    # 156 - 297 Hz
     (38, 68),    # 297 - 531 Hz
@@ -49,13 +49,13 @@ LOG_MIN = float(np.log(F_MIN))
 LOG_SPAN = float(np.log(F_MAX) - np.log(F_MIN))
 
 Q_BITS = 6       # 0..63 log-frequency bins
-DT_STEP = 2      # 2 frames = 128ms per dt bin
-DT_MIN_F = 4     # 0.256s
-DT_MAX_F = 67    # 4.288s -> (67 - 4) // 2 = 31 -> 5 bits (0..31)
-NUM_BUCKETS = 1 << (Q_BITS + Q_BITS + 5)  # 131,072 buckets (uint16 counts = 256 KB!)
+DT_STEP = 2      # 2 frames = 64ms per dt bin
+DT_MIN_F = 3     # 0.096s
+DT_MAX_F = 66    # 2.112s -> (66 - 3) // 2 = 31 -> 5 bits (0..31); most pairs fall within 0.1..0.5s!
+NUM_BUCKETS = 1 << (Q_BITS + Q_BITS + 5)  # 131,072 buckets (uint16 counts = 256 KB)
 
 DB_MAX_PEAKS_PER_FRAME = 2
-DB_FAN_OUT = 2   # ~1.5M total hashes -> keeps >98% with uint16 cap!
+DB_FAN_OUT = 3   # High-density short-window hashes (~17 MB, cached in browser Cache API)
 
 HANN = (0.5 * (1.0 - np.cos(2.0 * np.pi * np.arange(N_FFT) / (N_FFT - 1)))).astype(np.float32)
 
@@ -235,13 +235,13 @@ def main():
                 bucket_entries[h].append(packed)
             total_hashes += len(hs)
 
-    # uint16 counts with high cap (1500) -> keeps >98% of all hashes!
+    # uint16 counts with high cap (4000) -> keeps high-density short-window hashes!
     counts = np.zeros(NUM_BUCKETS, dtype=np.uint16)
     postings_bytes = bytearray()
     kept_hashes = 0
     for h in range(NUM_BUCKETS):
         entries = bucket_entries[h]
-        if not entries or len(entries) > 1500:
+        if not entries or len(entries) > 4000:
             continue
         counts[h] = len(entries)
         kept_hashes += len(entries)
@@ -252,7 +252,7 @@ def main():
 
     bin_path = OUT_DIR / "fingerprints.bin"
     with bin_path.open("wb") as f:
-        f.write(b"FCD3")  # V3 Magic
+        f.write(b"FCD4")  # V4 Ultra-Fast Magic
         f.write(struct.pack("<II", NUM_BUCKETS, kept_hashes))
         f.write(counts.tobytes())
         f.write(postings_bytes)
@@ -261,7 +261,7 @@ def main():
     meta_path.write_text(json.dumps(meta_tracks, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 
     elapsed = time.time() - t0
-    print(f"V3 DONE in {elapsed:.1f}s! Tracks: {len(meta_tracks)}, Hashes kept: {kept_hashes}/{total_hashes} ({kept_hashes*100/max(1,total_hashes):.1f}%), "
+    print(f"V4 DONE in {elapsed:.1f}s! Tracks: {len(meta_tracks)}, Hashes kept: {kept_hashes}/{total_hashes} ({kept_hashes*100/max(1,total_hashes):.1f}%), "
           f"fingerprints.bin: {bin_path.stat().st_size / 1024 / 1024:.2f} MB")
 
 if __name__ == "__main__":

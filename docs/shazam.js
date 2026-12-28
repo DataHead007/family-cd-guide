@@ -1,7 +1,7 @@
 (function () {
   const SR = 8000;
   const N_FFT = 1024;
-  const HOP = 512;
+  const HOP = 256; // V4: 32ms per frame (31.25 fps) for 1-3s recognition
   const BANDS = [
     [20, 38],
     [38, 68],
@@ -15,8 +15,14 @@
   const LOG_MIN = Math.log(F_MIN);
   const LOG_SPAN = Math.log(F_MAX) - LOG_MIN;
   const DT_STEP = 2;
-  const DT_MIN_F = 4;
-  const DT_MAX_F = 67;
+  const DT_MIN_F = 3;
+  const DT_MAX_F = 66;
+
+  // Precomputed IDF weight table (rare hashes weigh much more than dense buckets)
+  const IDF_TBL = new Float32Array(4096);
+  for (let c = 1; c < 4096; c++) {
+    IDF_TBL[c] = 10.0 / Math.log2(c + 4.0);
+  }
 
   const BIN_TO_Q = new Uint8Array(N_FFT / 2 + 1);
   for (let f = 0; f <= N_FFT / 2; f++) {
@@ -173,9 +179,9 @@
         if (dt > DT_MAX_F) break;
         const dtBin = Math.floor((dt - DT_MIN_F) / DT_STEP);
         const base = (q1 << 11) | (q2 << 5);
-        qHashes.push([base | dtBin, t1]);
-        if (dtBin > 0) qHashes.push([base | (dtBin - 1), t1]);
-        if (dtBin < 31) qHashes.push([base | (dtBin + 1), t1]);
+        qHashes.push([base | dtBin, t1, 1.0]);
+        if (dtBin > 0) qHashes.push([base | (dtBin - 1), t1, 0.55]);
+        if (dtBin < 31) qHashes.push([base | (dtBin + 1), t1, 0.55]);
         paired++;
         if (paired >= 5) break;
       }
@@ -186,21 +192,44 @@
   let dbCache = null;
   let dbLoading = null;
 
+  async function fetchCached(url) {
+    const CACHE_NAME = 'family-cd-fp-v4';
+    if ('caches' in window) {
+      try {
+        const cache = await caches.open(CACHE_NAME);
+        const hit = await cache.match(url);
+        if (hit && hit.ok) return hit;
+        const res = await fetch(url);
+        if (res.ok) {
+          cache.put(url, res.clone()).catch(() => {});
+          // Clean up older cache versions
+          caches.keys().then(keys => keys.forEach(k => {
+            if (k.startsWith('family-cd-fp-') && k !== CACHE_NAME) caches.delete(k);
+          })).catch(() => {});
+        }
+        return res;
+      } catch (_) {
+        // Fallback to normal fetch if Cache API is restricted
+      }
+    }
+    return fetch(url);
+  }
+
   async function loadDB(onProgress) {
     if (dbCache) return dbCache;
     if (dbLoading) return dbLoading;
     dbLoading = (async () => {
-      if (onProgress) onProgress('正在首次加载家里 17 张 CD 声纹库…');
+      if (onProgress) onProgress('正在加载 V4 极速声纹库（首次下载后将永久缓存在本机）…');
       const [metaRes, binRes] = await Promise.all([
-        fetch('./fp_meta.json?v=3'),
-        fetch('./fingerprints.bin?v=3')
+        fetchCached('./fp_meta.json?v=4'),
+        fetchCached('./fingerprints.bin?v=4')
       ]);
       if (!metaRes.ok || !binRes.ok) throw new Error('声纹库加载失败，请检查网络');
       const meta = await metaRes.json();
       const buf = await binRes.arrayBuffer();
       const dv = new DataView(buf);
       const magic = String.fromCharCode(dv.getUint8(0), dv.getUint8(1), dv.getUint8(2), dv.getUint8(3));
-      if (magic !== 'FCD3') throw new Error('声纹库正在更新，请刷新页面后重试');
+      if (magic !== 'FCD4') throw new Error('声纹库正在更新，请刷新页面后重试');
       const numBuckets = dv.getUint32(4, true);
       const totalEntries = dv.getUint32(8, true);
       const counts = new Uint16Array(buf, 12, numBuckets);
@@ -226,21 +255,25 @@
   function matchHashes(qHashes, db) {
     const { meta, offsets, postings } = db;
     const votes = new Map();
-    const bestPerTrack = new Int32Array(meta.length);
+    const bestPerTrack = new Float32Array(meta.length);
 
     for (let i = 0; i < qHashes.length; i++) {
       const h = qHashes[i][0];
       const tq = qHashes[i][1];
+      const mult = qHashes[i][2];
       const s = offsets[h];
       const e = offsets[h + 1];
+      const cnt = e - s;
+      if (cnt === 0) continue;
+      const w = IDF_TBL[cnt < 4096 ? cnt : 4095] * mult;
       for (let p = s; p < e; p++) {
         const b = p * 3;
         const packed = postings[b] | (postings[b + 1] << 8) | (postings[b + 2] << 16);
         const trackId = packed >>> 15;
         const tdb = packed & 0x7FFF;
-        const deltaBin = Math.round((tdb - tq) / 3);
+        const deltaBin = Math.round((tdb - tq) / 4);
         const key = trackId * 65536 + (deltaBin + 32768);
-        const nv = (votes.get(key) || 0) + 1;
+        const nv = (votes.get(key) || 0) + w;
         votes.set(key, nv);
         if (nv > bestPerTrack[trackId]) bestPerTrack[trackId] = nv;
       }
@@ -254,6 +287,28 @@
     }
     ranked.sort((a, b) => b.score - a.score);
     return ranked.slice(0, 3);
+  }
+
+  function isConfidentHit(ranked, modeHint) {
+    if (!ranked || !ranked.length) return false;
+    const top = ranked[0];
+    const second = ranked[1];
+    const ratio = second ? (top.score / (second.score + 1e-6)) : 99;
+    const sameCd = (currentSlug !== 'index' && top.track.slug === currentSlug);
+
+    if (modeHint === 'final') {
+      return (top.score >= 22 && ratio >= 1.25) || (sameCd && top.score >= 16 && ratio >= 1.18);
+    }
+    if (modeHint === 'fast') {
+      // 1.4s - 2.5s ultra-fast lock
+      return (top.score >= 22 && ratio >= 1.55)
+        || (top.score >= 30 && ratio >= 1.42)
+        || (sameCd && top.score >= 17 && ratio >= 1.32);
+    }
+    // Medium/deep window (3s - 8s)
+    return (top.score >= 28 && ratio >= 1.48)
+      || (top.score >= 42 && ratio >= 1.36)
+      || (sameCd && top.score >= 22 && ratio >= 1.26);
   }
 
   // Seamless cross-CD page swap (keeps mic alive during continuous auto-follow!)
@@ -556,24 +611,20 @@
       return { stream, ctx, proc, gain };
     }
 
-    function showOnceResult(ranked, isFinal) {
-      if (!ranked || ranked.length === 0) return false;
+    function showOnceResult(ranked, modeHint) {
+      if (!isConfidentHit(ranked, modeHint)) return false;
       const top = ranked[0];
       const second = ranked[1];
-      const confident = (top.score >= 17 && (!second || top.score >= second.score * 1.75))
-        || (top.score >= 24 && (!second || top.score >= second.score * 1.55));
-      const acceptable = isFinal && top.score >= 14 && (!second || top.score >= second.score * 1.3);
-      if (!confident && !acceptable) return false;
 
       stopAllAudio();
       const t = top.track;
       const targetUrl = `./${t.slug}.html#track-${t.num}`;
       document.getElementById('szOrb').textContent = '🎵';
-      document.getElementById('szTitle').textContent = '找到这首歌了！';
-      document.getElementById('szMsg').textContent = '马上定位到这首歌…';
+      document.getElementById('szTitle').textContent = '秒速命中！';
+      document.getElementById('szMsg').textContent = `${t.cd_num} · 第 ${t.num} 首《${t.cn}》`;
       document.getElementById('szMeter').style.width = '100%';
       let altHtml = '';
-      if (second && second.score >= 14 && (second.track.slug !== t.slug || second.track.num !== t.num)) {
+      if (second && second.score >= 20 && (second.track.slug !== t.slug || second.track.num !== t.num)) {
         const s2 = second.track;
         altHtml = `<div class="shazam-alt">如果放的是另一版本：<a href="./${s2.slug}.html#track-${s2.num}">${s2.cd_num} · 第 ${s2.num} 首《${s2.cn}》</a></div>`;
       }
@@ -588,7 +639,7 @@
       jumpTimer = setTimeout(() => {
         closeModal();
         navigateSeamless(t.slug, t.num);
-      }, 450);
+      }, 150);
       return true;
     }
 
@@ -633,28 +684,30 @@
         };
 
         orb.classList.add('listening');
-        title.textContent = '正在聆听音乐…';
+        title.textContent = '正在极速听歌识曲…';
         const startTime = Date.now();
-        const MAX_MS = 8800;
-        const checkpoints = [3000, 4200, 5500, 7000];
+        const MAX_MS = 8000;
+        const checkpoints = [1400, 1900, 2400, 3000, 3800, 4800, 6200];
         let nextCp = 0;
 
         activeTimer = setInterval(() => {
           if (mode !== 'once') return;
           const elapsed = Date.now() - startTime;
           meter.style.width = Math.min(98, Math.round((elapsed / MAX_MS) * 100)) + '%';
-          msg.textContent = (elapsed > 1200 && latestRms < 0.002)
+          msg.textContent = (elapsed > 1000 && latestRms < 0.002)
             ? '声音偏小，可以把手机再靠近音箱一点…'
-            : `正在极速识别（${Math.max(1, Math.ceil((MAX_MS - elapsed) / 1000))} 秒）…`;
+            : `V4 极速识别中（已听 ${(elapsed / 1000).toFixed(1)} 秒）…`;
 
           if (nextCp < checkpoints.length && elapsed >= checkpoints[nextCp]) {
+            const cpMs = checkpoints[nextCp];
             nextCp++;
             const s8 = downsampleChunksTo8k(chunks, mic.ctx.sampleRate);
-            if (showOnceResult(matchHashes(extractQueryHashes(s8), db), false)) return;
+            const hint = cpMs <= 2500 ? 'fast' : 'deep';
+            if (showOnceResult(matchHashes(extractQueryHashes(s8), db), hint)) return;
           }
           if (elapsed >= MAX_MS) {
             const s8 = downsampleChunksTo8k(chunks, mic.ctx.sampleRate);
-            if (!showOnceResult(matchHashes(extractQueryHashes(s8), db), true)) {
+            if (!showOnceResult(matchHashes(extractQueryHashes(s8), db), 'final')) {
               stopAllAudio();
               orb.textContent = '🤔';
               title.textContent = '暂时没听清楚这首歌';
@@ -663,7 +716,7 @@
               retryBtn.style.display = '';
             }
           }
-        }, 200);
+        }, 150);
       } catch (err) {
         stopAllAudio();
         orb.textContent = '⚠️';
@@ -728,39 +781,40 @@
 
         activeTimer = setInterval(async () => {
           if (mode !== 'autofollow') return;
-          if (rollingLen < mic.ctx.sampleRate * 3.0) return;
+          if (rollingLen < mic.ctx.sampleRate * 1.6) return;
           if (latestRms < 0.0015) return; // Skip FFT during silence to save battery
 
-          // Dual-window: try fast 4.0s tail first (3-5s lock on song change!), fallback to full 8.0s
+          // Triple-window: 2.2s ultra-fast tail -> 4.2s medium -> 7.5s deep fallback
           let hitTrack = null;
-          const sFast = downsampleChunksTo8k(rolling, mic.ctx.sampleRate, 4.0);
-          const rFast = matchHashes(extractQueryHashes(sFast), db);
-          if (rFast.length) {
-            const t1 = rFast[0], t2 = rFast[1];
-            if (t1.score >= 17 && (!t2 || t1.score >= t2.score * 1.75)) {
-              hitTrack = t1.track;
+          const sUltra = downsampleChunksTo8k(rolling, mic.ctx.sampleRate, 2.2);
+          const rUltra = matchHashes(extractQueryHashes(sUltra), db);
+          if (isConfidentHit(rUltra, 'fast')) {
+            hitTrack = rUltra[0].track;
+          }
+          if (!hitTrack && rollingLen >= mic.ctx.sampleRate * 3.5) {
+            const sMed = downsampleChunksTo8k(rolling, mic.ctx.sampleRate, 4.2);
+            const rMed = matchHashes(extractQueryHashes(sMed), db);
+            if (isConfidentHit(rMed, 'deep')) {
+              hitTrack = rMed[0].track;
             }
           }
-          if (!hitTrack && rollingLen >= mic.ctx.sampleRate * 5.2) {
-            const sFull = downsampleChunksTo8k(rolling, mic.ctx.sampleRate, 8.0);
+          if (!hitTrack && rollingLen >= mic.ctx.sampleRate * 6.0) {
+            const sFull = downsampleChunksTo8k(rolling, mic.ctx.sampleRate, 7.5);
             const rFull = matchHashes(extractQueryHashes(sFull), db);
-            if (rFull.length) {
-              const t1 = rFull[0], t2 = rFull[1];
-              if (t1.score >= 22 && (!t2 || t1.score >= t2.score * 1.55)) {
-                hitTrack = t1.track;
-              }
+            if (isConfidentHit(rFull, 'deep')) {
+              hitTrack = rFull[0].track;
             }
           }
           if (hitTrack) {
             const key = `${hitTrack.slug}#${hitTrack.num}`;
             statusEl.textContent = `🎵 ${hitTrack.cd_num} · 第 ${hitTrack.num} 首《${hitTrack.cn}》`;
-            subEl.textContent = '自动跟歌监听中 · 换歌后约 3～5 秒自动切换';
+            subEl.textContent = 'V4 极速跟歌监听中 · 换歌约 1.5～3 秒自动切页';
             if (key !== lastAutoKey) {
               lastAutoKey = key;
               await navigateSeamless(hitTrack.slug, hitTrack.num);
             }
           }
-        }, 1800);
+        }, 900);
       } catch (err) {
         stopAllAudio();
         alert((err && err.name === 'NotAllowedError')
@@ -776,8 +830,8 @@
         toggleAutoFollow();
       }
     });
-    // Silently pre-warm fingerprint DB in the background so first tap is instant
-    setTimeout(() => { loadDB().catch(() => {}); }, 1200);
+    // Silently pre-warm V4 fingerprint DB in the background so first tap is instant
+    setTimeout(() => { loadDB().catch(() => {}); }, 800);
   }
 
   if (document.readyState === 'loading') {
