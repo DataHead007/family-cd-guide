@@ -17,23 +17,25 @@ OUT_DIR.mkdir(parents=True, exist_ok=True)
 CONFIG_FILE = DATA_DIR / "config.json"
 CDS_FILE = DATA_DIR / "cds.json"
 LYRICS_FILE = DATA_DIR / "lyrics.json"
+SYNCED_LYRICS_FILE = DATA_DIR / "synced_lyrics.json"
 
 SITE_CFG = json.loads(CONFIG_FILE.read_text(encoding="utf-8")) if CONFIG_FILE.exists() else {}
 SITE_TITLE = SITE_CFG.get("site_title", "家庭 CD 收藏导览")
 SITE_SUBTITLE = SITE_CFG.get("site_subtitle", "家里收藏 CD 导览 · 扫码即看")
 CDS = json.loads(CDS_FILE.read_text(encoding="utf-8")) if CDS_FILE.exists() else []
 
-def load_full_lyrics():
+def load_lyrics_map(path: Path):
     result = {}
-    if LYRICS_FILE.exists():
-        raw = json.loads(LYRICS_FILE.read_text(encoding="utf-8"))
+    if path.exists():
+        raw = json.loads(path.read_text(encoding="utf-8"))
         for k, v in raw.items():
             if "#" in k and isinstance(v, str) and v.strip():
                 s, n = k.split("#", 1)
                 result[(s.strip(), n.strip())] = v.strip()
     return result
 
-FULL_LYRICS = load_full_lyrics()
+FULL_LYRICS = load_lyrics_map(LYRICS_FILE)
+SYNCED_LYRICS = load_lyrics_map(SYNCED_LYRICS_FILE)
 
 COMMON_CSS = """
   :root {
@@ -454,6 +456,8 @@ def render_disc_page(cd):
             tracks_html.append(f'<div class="group-banner" style="--accent-c:{cd["color"]}">{html.escape(group_banner)}</div>')
         lyric_block = render_lyric_html(lyrics, cd["color"])
         full_lyric_block = render_full_lyric_html(FULL_LYRICS.get((cd["slug"], num)), cd["color"])
+        lrc_raw = SYNCED_LYRICS.get((cd["slug"], num))
+        lrc_block = f'\n          <template class="lrc-data">{html.escape(lrc_raw)}</template>' if lrc_raw else ""
         tracks_html.append(f"""
         <div class="track-card" id="track-{num}">
           <div class="track-head">
@@ -462,7 +466,7 @@ def render_disc_page(cd):
             <span class="track-dur">{dur}</span>
           </div>
           <div class="track-en">{html.escape(en)}</div>
-          <p class="track-desc">{html.escape(desc)}</p>{lyric_block}{full_lyric_block}
+          <p class="track-desc">{html.escape(desc)}</p>{lyric_block}{full_lyric_block}{lrc_block}
         </div>""")
 
     return f"""<!DOCTYPE html>
@@ -524,7 +528,7 @@ def render_disc_page(cd):
   </div>
 </div>
 {FONT_JS}
-<script src="./shazam.js?v=11"></script>
+<script src="./shazam.js?v=12"></script>
 </body>
 </html>
 """
@@ -721,7 +725,7 @@ def render_index():
 </div>
 {FONT_JS}
 {search_js}
-<script src="./shazam.js?v=11"></script>
+<script src="./shazam.js?v=12"></script>
 </body>
 </html>
 """

@@ -679,10 +679,19 @@
       width: 96px; height: 96px; border-radius: 50%; flex-shrink: 0;
       background:
         radial-gradient(circle at center, #111318 0 11%, var(--lr-accent) 11% 36%, #1e2028 36% 38%, #14161c 38% 100%);
-      box-shadow: 0 14px 38px rgba(0,0,0,0.6), inset 0 0 0 2px rgba(255,255,255,0.14);
+      box-shadow: 0 14px 38px rgba(0,0,0,0.6), 0 0 calc(20px + var(--lr-glow, 0px)) color-mix(in srgb, var(--lr-accent) 45%, transparent), inset 0 0 0 2px rgba(255,255,255,0.14);
       position: relative; display: flex; align-items: center; justify-content: center;
       overflow: hidden;
       animation: lrSpin 20s linear infinite;
+    }
+    .lr-viz {
+      display: flex; align-items: flex-end; gap: 4px; height: 24px;
+      margin-top: 12px; opacity: 0.9;
+    }
+    .lr-viz-bar {
+      flex: 1; min-height: 3px; height: 4px; border-radius: 99px;
+      background: linear-gradient(to top, color-mix(in srgb, var(--lr-accent) 75%, #fff), rgba(255,255,255,0.92));
+      transition: height 0.09s ease-out;
     }
     @media (min-width: 820px) {
       .lr-disc { width: 224px; height: 224px; }
@@ -859,6 +868,7 @@
             <div class="lr-desc-label">曲目赏析</div>
             <div id="lrDescTxt"></div>
           </div>
+          <div id="lrViz" class="lr-viz" aria-hidden="true">${'<span class="lr-viz-bar"></span>'.repeat(18)}</div>
           <div id="lrProgWrap" class="lr-prog-wrap">
             <div class="lr-prog-bg"><div id="lrProgFill" class="lr-prog-fill"></div></div>
             <div class="lr-prog-times"><span id="lrTimeCur">00:00</span><span id="lrTimeTot">00:00</span></div>
@@ -899,11 +909,42 @@
     let lrPlaySec = 0;
     let lrPlayDur = 0;
     let lrPlaySyncedAt = 0;
+    let lrHasExactLrc = false;
     let lrLyricLines = [];
     let lrLyricTimes = []; // Per-line start timestamp in seconds (LRC exact OR character-weighted estimate)
     let lrActiveLineIdx = -1;
     let lrManualScrollUntil = 0;
     let lrClockTimer = null;
+
+    // Live audio-reactive Hi-Fi spectrum bars (18 bars)
+    const lrVizBars = Array.from(document.querySelectorAll('#lrViz .lr-viz-bar'));
+    const lrVizSmooth = new Float32Array(18);
+    let lrLastVizTs = 0;
+
+    function updateLrVisualizer(pcmFloat) {
+      if (!lrStage.classList.contains('open') || !lrVizBars.length) return;
+      const now = Date.now();
+      if (now - lrLastVizTs < 70) return;
+      lrLastVizTs = now;
+      const len = pcmFloat.length;
+      const step = Math.max(1, Math.floor(len / 18));
+      let totalE = 0;
+      for (let b = 0; b < 18; b++) {
+        let sum = 0;
+        const s = b * step;
+        const e = Math.min(len, s + step);
+        for (let i = s; i < e; i += 4) sum += Math.abs(pcmFloat[i]);
+        const avg = sum / Math.max(1, (e - s) / 4);
+        // Log-scaled boost so quiet night playback still breathes gracefully
+        const level = Math.min(1, Math.log1p(avg * 90) / Math.log1p(14));
+        const shaped = level * (0.65 + 0.35 * Math.sin((b + 1) / 19 * Math.PI));
+        lrVizSmooth[b] = lrVizSmooth[b] * 0.45 + shaped * 0.55;
+        totalE += lrVizSmooth[b];
+        lrVizBars[b].style.height = Math.max(3, Math.round(lrVizSmooth[b] * 24)) + 'px';
+      }
+      const glowPx = Math.round((totalE / 18) * 34);
+      lrStage.style.setProperty('--lr-glow', glowPx + 'px');
+    }
 
     document.getElementById('lrRight').addEventListener('touchstart', () => { lrManualScrollUntil = Date.now() + 7000; }, { passive: true });
     document.getElementById('lrRight').addEventListener('wheel', () => { lrManualScrollUntil = Date.now() + 7000; }, { passive: true });
@@ -925,8 +966,8 @@
       document.getElementById('lrProgFill').style.width = Math.min(100, (nowSec / Math.max(1, lrPlayDur)) * 100).toFixed(1) + '%';
 
       if (lrLyricLines.length > 0 && lrLyricTimes.length === lrLyricLines.length) {
-        // +2.2s visual/buffer lead compensation so lyrics stay right on the beat (not 1 line behind!)
-        const effSec = nowSec + 2.2;
+        // Exact LRC needs only +0.45s mic/scroll lead; plain-text estimate uses +2.2s
+        const effSec = nowSec + (lrHasExactLrc ? 0.45 : 2.2);
         let idx = 0;
         for (let i = 0; i < lrLyricTimes.length; i++) {
           if (effSec >= lrLyricTimes[i]) idx = i;
@@ -951,12 +992,19 @@
       }
     }
 
-    function updateLrPlaybackPos(posSec) {
+    function updateLrPlaybackPos(posSec, snap) {
       if (typeof posSec !== 'number' || isNaN(posSec)) return;
-      lrPlaySec = posSec;
+      if (!snap && lrPlaySyncedAt > 0) {
+        const curEst = lrPlaySec + (Date.now() - lrPlaySyncedAt) / 1000;
+        const diff = posSec - curEst;
+        // Blend small ±1.5s jitter smoothly so active lyric line never stutters backwards; snap on real CD seek!
+        lrPlaySec = (Math.abs(diff) <= 1.5) ? (curEst + diff * 0.45) : posSec;
+      } else {
+        lrPlaySec = posSec;
+      }
       lrPlaySyncedAt = Date.now();
       if (!lrClockTimer) {
-        lrClockTimer = setInterval(updateLrSyncUI, 400);
+        lrClockTimer = setInterval(updateLrSyncUI, 250);
       }
       updateLrSyncUI();
     }
@@ -1007,19 +1055,22 @@
         qBox.innerHTML = '';
       }
 
+      const lrcTpl = card ? card.querySelector('template.lrc-data') : null;
       const fullLyrEl = card ? card.querySelector('.full-lyric-text') : null;
+      const lyrSourceText = (lrcTpl && lrcTpl.content && lrcTpl.content.textContent.trim())
+        ? lrcTpl.content.textContent.trim()
+        : (fullLyrEl ? fullLyrEl.textContent.trim() : '');
       const lyrEl = document.getElementById('lrLyricText');
       const rLabel = document.getElementById('lrRightLabel');
       const rightPanel = document.getElementById('lrRight');
       lrLyricLines = [];
       lrLyricTimes = [];
+      lrHasExactLrc = false;
       lrActiveLineIdx = -1;
-      if (fullLyrEl && fullLyrEl.textContent.trim()) {
-        rLabel.textContent = '🎵 完整歌词（无线实时跟随 CD 机进度）';
+      if (lyrSourceText) {
         lyrEl.innerHTML = '';
-        const rawLines = fullLyrEl.textContent.trim().split('\n');
+        const rawLines = lyrSourceText.split('\n');
         const lrcRe = /^\[(\d{1,2}):(\d{2})(?:\.(\d{1,3}))?\]\s*(.*)$/;
-        let hasLrc = false;
         const weights = [];
         for (const ln of rawLines) {
           const trimmed = ln.trim();
@@ -1029,32 +1080,41 @@
             lyrEl.appendChild(sp);
             continue;
           }
-          const div = document.createElement('div');
-          div.className = 'lr-line';
           const m = trimmed.match(lrcRe);
           if (m) {
-            hasLrc = true;
+            const lineTxt = (m[4] || '').trim();
+            if (!lineTxt) continue;
+            lrHasExactLrc = true;
             const ts = parseInt(m[1], 10) * 60 + parseInt(m[2], 10) + (m[3] ? parseInt(m[3].padEnd(3, '0'), 10) / 1000 : 0);
-            div.textContent = m[4] || '';
+            const div = document.createElement('div');
+            div.className = 'lr-line';
+            div.textContent = lineTxt;
             lrLyricLines.push(div);
             lrLyricTimes.push(ts);
+            lyrEl.appendChild(div);
           } else {
+            const div = document.createElement('div');
+            div.className = 'lr-line';
             div.textContent = trimmed;
             lrLyricLines.push(div);
-            // Weight each line by syllable/character length (short exclamations like "Why?" take less time!)
             weights.push(Math.max(4, Math.min(48, trimmed.length * 0.75 + 4)));
+            lyrEl.appendChild(div);
           }
-          lyrEl.appendChild(div);
         }
-        if (!hasLrc && weights.length === lrLyricLines.length) {
-          const vocalStart = Math.min(9, lrPlayDur * 0.06);
-          const vocalEnd = Math.max(vocalStart + 10, lrPlayDur - Math.min(12, lrPlayDur * 0.07));
-          const span = vocalEnd - vocalStart;
-          const totalW = weights.reduce((a, b) => a + b, 0) || 1;
-          let acc = 0;
-          for (let i = 0; i < weights.length; i++) {
-            lrLyricTimes.push(vocalStart + (acc / totalW) * span);
-            acc += weights[i];
+        if (lrHasExactLrc) {
+          rLabel.textContent = '🎵 逐句毫秒同步歌词 · 无线锁相 CD 机';
+        } else {
+          rLabel.textContent = '🎵 完整歌词（无线实时跟随 CD 机进度）';
+          if (weights.length === lrLyricLines.length) {
+            const vocalStart = Math.min(9, lrPlayDur * 0.06);
+            const vocalEnd = Math.max(vocalStart + 10, lrPlayDur - Math.min(12, lrPlayDur * 0.07));
+            const span = vocalEnd - vocalStart;
+            const totalW = weights.reduce((a, b) => a + b, 0) || 1;
+            let acc = 0;
+            for (let i = 0; i < weights.length; i++) {
+              lrLyricTimes.push(vocalStart + (acc / totalW) * span);
+              acc += weights[i];
+            }
           }
         }
       } else {
@@ -1071,7 +1131,7 @@
       rightPanel.classList.remove('lr-fade');
       void rightPanel.offsetWidth;
       rightPanel.classList.add('lr-fade');
-      updateLrPlaybackPos(posSec || 0);
+      updateLrPlaybackPos(posSec || 0, true);
     }
 
     function openLivingRoomStage() {
@@ -1324,6 +1384,7 @@
           let s = 0;
           for (let i = 0; i < inp.length; i += 16) s += inp[i] * inp[i];
           latestRms = Math.sqrt(s / (inp.length / 16));
+          updateLrVisualizer(inp);
         };
 
         statusEl.textContent = '🔄 自动跟歌监听中…';
@@ -1388,7 +1449,7 @@
               syncLivingRoomTrack(hitTrack, hit.posSec);
             } else {
               // Same song still playing: keep lyrics & progress bar wirelessly locked to CD player!
-              updateLrPlaybackPos(hit.posSec);
+              updateLrPlaybackPos(hit.posSec, false);
             }
           }
         }, 800);
