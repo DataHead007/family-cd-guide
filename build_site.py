@@ -70,15 +70,18 @@ COMMON_CSS = """
     display: flex; align-items: center; justify-content: space-between; gap: 10px;
   }
   .nav-back {
-    text-decoration: none; color: var(--text); font-size: 15px; font-weight: 600;
+    text-decoration: none; color: var(--text); font-size: 15px; font-weight: 700;
     display: inline-flex; align-items: center; gap: 4px;
+    white-space: nowrap; flex-shrink: 0;
   }
   .font-switcher {
     display: inline-flex; background: rgba(0,0,0,0.06); padding: 3px; border-radius: 99px; gap: 2px;
+    flex-shrink: 0;
   }
   .font-switcher button {
-    border: none; background: transparent; padding: 5px 11px; border-radius: 99px;
-    font-size: 13px; color: var(--sub); cursor: pointer; font-weight: 500;
+    border: none; background: transparent; padding: 5px 10px; border-radius: 99px;
+    font-size: 12.5px; color: var(--sub); cursor: pointer; font-weight: 500;
+    white-space: nowrap; line-height: 1.1;
   }
   .font-switcher button.active {
     background: #fff; color: var(--text); font-weight: 700;
@@ -261,17 +264,33 @@ COMMON_CSS = """
     color: var(--text); text-decoration: none; font-weight: 600;
   }
   .idx-card {
-    display: block; text-decoration: none; color: inherit;
+    display: flex; align-items: center; gap: 14px;
+    text-decoration: none; color: inherit;
     background: var(--card); border: 1px solid var(--border);
-    border-radius: 16px; padding: 16px 18px; margin-bottom: 12px;
+    border-radius: 16px; padding: 12px 14px; margin-bottom: 11px;
     box-shadow: 0 2px 10px rgba(0,0,0,0.03);
-    border-left: 6px solid var(--accent-c, #333);
+    border-left: 5px solid var(--accent-c, #333);
   }
-  .idx-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
-  .idx-num { font-size: 13px; font-weight: 800; color: var(--accent-c, #333); }
-  .idx-meta { font-size: 13px; color: var(--muted); }
-  .idx-title { font-size: 1.08em; font-weight: 700; margin-bottom: 4px; }
-  .idx-artist { font-size: 0.85em; color: var(--sub); }
+  .idx-cover {
+    width: 66px; height: 66px; border-radius: 10px; object-fit: cover;
+    flex-shrink: 0; background: #eee;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.12);
+  }
+  .idx-body { flex: 1; min-width: 0; }
+  .idx-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 3px; }
+  .idx-num { font-size: 12.5px; font-weight: 800; color: var(--accent-c, #333); }
+  .idx-meta { font-size: 12px; color: var(--muted); }
+  .idx-title { font-size: 1.02em; font-weight: 700; margin-bottom: 3px; line-height: 1.3; }
+  .idx-artist { font-size: 0.78em; color: var(--sub); line-height: 1.4; }
+  .hero-flex { display: flex; align-items: center; gap: 16px; }
+  .hero-cover {
+    width: 84px; height: 84px; border-radius: 12px; object-fit: cover;
+    flex-shrink: 0; box-shadow: 0 8px 22px rgba(0,0,0,0.32);
+    border: 1px solid rgba(255,255,255,0.2);
+  }
+  .home-tip {
+    font-size: 0.8em; color: var(--muted); margin: 0 4px 12px; line-height: 1.5;
+  }
   /* Search bar on front page */
   .search-wrap {
     position: relative;
@@ -484,23 +503,28 @@ def render_disc_page(cd):
 </head>
 <body>
 <div class="topbar">
-  <a class="nav-back" href="./index.html">‹ 全部 CD 目录</a>
-  <div style="display:flex;align-items:center;gap:6px;">
+  <a class="nav-back" href="./index.html">‹ 目录</a>
+  <div style="display:flex;align-items:center;gap:6px;flex-shrink:0;">
     <button class="shazam-btn-top" type="button" data-shazam-trigger>🎤 识曲</button>
-    <button class="shazam-btn-top" type="button" data-autofollow-trigger>🔄 跟歌</button>
+    <button class="shazam-btn-top" type="button" data-livingroom-trigger style="background:#1c2434;">📺 客厅屏</button>
     <div class="font-switcher" aria-label="字体大小">
-      <button data-sz="md">标准</button>
-      <button data-sz="lg">大字</button>
+      <button data-sz="md">中</button>
+      <button data-sz="lg">大</button>
       <button data-sz="xl">特大</button>
     </div>
   </div>
 </div>
 <div class="container">
   <div class="hero" style="background:linear-gradient(135deg, {cd['color']}, #1f242d);">
-    <div class="hero-badge">{html.escape(cd['num'])}</div>
-    <h1>{html.escape(cd['title_cn'])}</h1>
-    <div class="hero-en">{html.escape(cd['title_en'])}</div>
-    <div class="hero-meta">{html.escape(cd['artist'])}<br/>{html.escape(cd['meta'])}</div>
+    <div class="hero-flex">
+      <img class="hero-cover" src="./covers/{cd['slug']}.jpg" alt="" onerror="this.style.display='none'" />
+      <div style="min-width:0;flex:1;">
+        <div class="hero-badge">{html.escape(cd['num'])}</div>
+        <h1>{html.escape(cd['title_cn'])}</h1>
+        <div class="hero-en">{html.escape(cd['title_en'])}</div>
+      </div>
+    </div>
+    <div class="hero-meta" style="margin-top:10px;">{html.escape(cd['artist'])}<br/>{html.escape(cd['meta'])}</div>
     <div class="tags">{tags_html}</div>
   </div>
   <div class="intro-card" style="--accent-c:{cd['color']}">
@@ -543,12 +567,15 @@ def render_index():
         ]).lower()
         cards.append(f"""
         <a class="idx-card" data-slug="{cd['slug']}" href="./{cd['slug']}.html" style="--accent-c:{cd['color']}">
-          <div class="idx-top">
-            <span class="idx-num">{html.escape(cd['num'])}</span>
-            <span class="idx-meta">{len(cd['tracks'])} 首</span>
+          <img class="idx-cover" src="./covers/{cd['slug']}.jpg" alt="" loading="lazy" onerror="this.style.display='none'" />
+          <div class="idx-body">
+            <div class="idx-top">
+              <span class="idx-num">{html.escape(cd['num'])}</span>
+              <span class="idx-meta">{len(cd['tracks'])} 首</span>
+            </div>
+            <div class="idx-title">{html.escape(cd['title_cn'])}</div>
+            <div class="idx-artist">{html.escape(cd['artist'])} · {html.escape(' / '.join(cd['tags'][:2]))}</div>
           </div>
-          <div class="idx-title">{html.escape(cd['title_cn'])}</div>
-          <div class="idx-artist">{html.escape(cd['artist'])} · {html.escape(' / '.join(cd['tags']))}</div>
         </a>""")
         tracks_data = []
         for item in cd["tracks"]:
@@ -669,50 +696,43 @@ def render_index():
 </head>
 <body>
 <div class="topbar">
-  <span class="nav-back">家庭 CD 收藏导览</span>
-  <div style="display:flex;align-items:center;gap:6px;">
-    <button class="shazam-btn-top" type="button" data-shazam-trigger>🎤 识曲</button>
-    <button class="shazam-btn-top" type="button" data-autofollow-trigger>🔄 跟歌</button>
-    <div class="font-switcher" aria-label="字体大小">
-      <button data-sz="md">标准</button>
-      <button data-sz="lg">大字</button>
-      <button data-sz="xl">特大</button>
-    </div>
+  <span class="nav-back">家庭 CD 导览</span>
+  <div class="font-switcher" aria-label="字体大小">
+    <button data-sz="md">标准</button>
+    <button data-sz="lg">大字</button>
+    <button data-sz="xl">特大</button>
   </div>
 </div>
 <div class="container">
+  <button class="lr-banner-btn" type="button" data-livingroom-trigger>
+    <div>
+      <div class="shazam-banner-title">📺 客厅全屏跟歌歌词屏</div>
+      <div class="shazam-banner-sub">立在音箱旁 · 旋转真封面 + 逐句同步歌词 + 换歌自动切页</div>
+    </div>
+    <span class="shazam-banner-ico" aria-hidden="true">💿</span>
+  </button>
   <div class="shazam-banner-row">
     <button class="shazam-banner" type="button" data-shazam-trigger>
       <div>
         <div class="shazam-banner-title">🎤 单次识曲</div>
-        <div class="shazam-banner-sub">听 5～8 秒，立刻定位当前曲目与歌词</div>
+        <div class="shazam-banner-sub">2～4 秒定位曲目</div>
       </div>
       <span class="shazam-banner-ico" aria-hidden="true">🎵</span>
     </button>
     <button class="shazam-banner af-banner" type="button" data-autofollow-trigger>
       <div>
-        <div class="shazam-banner-title">🔄 自动跟歌</div>
-        <div class="shazam-banner-sub">常驻持续监听，换歌自动跳转不中断</div>
+        <div class="shazam-banner-title">🔄 列表跟歌</div>
+        <div class="shazam-banner-sub">换歌自动跳转</div>
       </div>
       <span class="shazam-banner-ico" aria-hidden="true">📡</span>
     </button>
   </div>
-  <button class="lr-banner-btn" type="button" data-livingroom-trigger>
-    <div>
-      <div class="shazam-banner-title">📺 开启「客厅全屏跟歌歌词屏」</div>
-      <div class="shazam-banner-sub">把手机或 iPad 立在 CD 机旁 · 深色护眼大字 + 自动旋转唱片 + 换歌自动翻歌词</div>
-    </div>
-    <span class="shazam-banner-ico" aria-hidden="true">💿</span>
-  </button>
-  <div class="intro-card" style="margin-bottom:16px; --accent-c:#8c3b2b;">
-    <div class="intro-label">使用说明</div>
-    <p class="intro-text">点击下方任意一张 CD，即可查看详细的唱片背景故事、聆听小贴士以及每一首曲目的中文赏析；曲目编号与客厅 CD 机屏幕显示完全一致。也可以直接在下方搜索框里找某首歌在第几张盘。</p>
-  </div>
   <div class="search-wrap">
     <span class="search-icon" aria-hidden="true">🔍</span>
-    <input id="cd-search" class="search-input" type="search" placeholder="搜专辑、歌手、歌名或场景（如：巴赫、哄睡、念故乡）" autocomplete="off" />
+    <input id="cd-search" class="search-input" type="search" placeholder="搜专辑、歌手或歌名…" autocomplete="off" />
     <button id="cd-search-clear" class="search-clear" type="button" aria-label="清空搜索">✕</button>
   </div>
+  <p class="home-tip">点击下方任意一张 CD 查看曲目中文赏析与歌词，曲号与客厅 CD 机完全一致。</p>
   <div id="search-status" class="search-status"></div>
   <div id="cd-list">
     {"".join(cards)}

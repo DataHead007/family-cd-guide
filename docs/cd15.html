@@ -42,15 +42,18 @@
     display: flex; align-items: center; justify-content: space-between; gap: 10px;
   }
   .nav-back {
-    text-decoration: none; color: var(--text); font-size: 15px; font-weight: 600;
+    text-decoration: none; color: var(--text); font-size: 15px; font-weight: 700;
     display: inline-flex; align-items: center; gap: 4px;
+    white-space: nowrap; flex-shrink: 0;
   }
   .font-switcher {
     display: inline-flex; background: rgba(0,0,0,0.06); padding: 3px; border-radius: 99px; gap: 2px;
+    flex-shrink: 0;
   }
   .font-switcher button {
-    border: none; background: transparent; padding: 5px 11px; border-radius: 99px;
-    font-size: 13px; color: var(--sub); cursor: pointer; font-weight: 500;
+    border: none; background: transparent; padding: 5px 10px; border-radius: 99px;
+    font-size: 12.5px; color: var(--sub); cursor: pointer; font-weight: 500;
+    white-space: nowrap; line-height: 1.1;
   }
   .font-switcher button.active {
     background: #fff; color: var(--text); font-weight: 700;
@@ -233,17 +236,33 @@
     color: var(--text); text-decoration: none; font-weight: 600;
   }
   .idx-card {
-    display: block; text-decoration: none; color: inherit;
+    display: flex; align-items: center; gap: 14px;
+    text-decoration: none; color: inherit;
     background: var(--card); border: 1px solid var(--border);
-    border-radius: 16px; padding: 16px 18px; margin-bottom: 12px;
+    border-radius: 16px; padding: 12px 14px; margin-bottom: 11px;
     box-shadow: 0 2px 10px rgba(0,0,0,0.03);
-    border-left: 6px solid var(--accent-c, #333);
+    border-left: 5px solid var(--accent-c, #333);
   }
-  .idx-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
-  .idx-num { font-size: 13px; font-weight: 800; color: var(--accent-c, #333); }
-  .idx-meta { font-size: 13px; color: var(--muted); }
-  .idx-title { font-size: 1.08em; font-weight: 700; margin-bottom: 4px; }
-  .idx-artist { font-size: 0.85em; color: var(--sub); }
+  .idx-cover {
+    width: 66px; height: 66px; border-radius: 10px; object-fit: cover;
+    flex-shrink: 0; background: #eee;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.12);
+  }
+  .idx-body { flex: 1; min-width: 0; }
+  .idx-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 3px; }
+  .idx-num { font-size: 12.5px; font-weight: 800; color: var(--accent-c, #333); }
+  .idx-meta { font-size: 12px; color: var(--muted); }
+  .idx-title { font-size: 1.02em; font-weight: 700; margin-bottom: 3px; line-height: 1.3; }
+  .idx-artist { font-size: 0.78em; color: var(--sub); line-height: 1.4; }
+  .hero-flex { display: flex; align-items: center; gap: 16px; }
+  .hero-cover {
+    width: 84px; height: 84px; border-radius: 12px; object-fit: cover;
+    flex-shrink: 0; box-shadow: 0 8px 22px rgba(0,0,0,0.32);
+    border: 1px solid rgba(255,255,255,0.2);
+  }
+  .home-tip {
+    font-size: 0.8em; color: var(--muted); margin: 0 4px 12px; line-height: 1.5;
+  }
   /* Search bar on front page */
   .search-wrap {
     position: relative;
@@ -353,23 +372,28 @@
 </head>
 <body>
 <div class="topbar">
-  <a class="nav-back" href="./index.html">‹ 全部 CD 目录</a>
-  <div style="display:flex;align-items:center;gap:6px;">
+  <a class="nav-back" href="./index.html">‹ 目录</a>
+  <div style="display:flex;align-items:center;gap:6px;flex-shrink:0;">
     <button class="shazam-btn-top" type="button" data-shazam-trigger>🎤 识曲</button>
-    <button class="shazam-btn-top" type="button" data-autofollow-trigger>🔄 跟歌</button>
+    <button class="shazam-btn-top" type="button" data-livingroom-trigger style="background:#1c2434;">📺 客厅屏</button>
     <div class="font-switcher" aria-label="字体大小">
-      <button data-sz="md">标准</button>
-      <button data-sz="lg">大字</button>
+      <button data-sz="md">中</button>
+      <button data-sz="lg">大</button>
       <button data-sz="xl">特大</button>
     </div>
   </div>
 </div>
 <div class="container">
   <div class="hero" style="background:linear-gradient(135deg, #9b2c2c, #1f242d);">
-    <div class="hero-badge">CD 15</div>
-    <h1>Jay二首歌（周杰伦纯录音室精选 II）</h1>
-    <div class="hero-en">Jay Chou - Studio Essentials Vol. 2 (2002–2005)</div>
-    <div class="hero-meta">周杰伦（Jay Chou · 录音室原版母带）<br/>14 首 · 62 分钟 · 2002–2005 巅峰黄金期</div>
+    <div class="hero-flex">
+      <img class="hero-cover" src="./covers/cd15.jpg" alt="" onerror="this.style.display='none'" />
+      <div style="min-width:0;flex:1;">
+        <div class="hero-badge">CD 15</div>
+        <h1>Jay二首歌（周杰伦纯录音室精选 II）</h1>
+        <div class="hero-en">Jay Chou - Studio Essentials Vol. 2 (2002–2005)</div>
+      </div>
+    </div>
+    <div class="hero-meta" style="margin-top:10px;">周杰伦（Jay Chou · 录音室原版母带）<br/>14 首 · 62 分钟 · 2002–2005 巅峰黄金期</div>
     <div class="tags"><span class="tag">纯录音室母带</span><span class="tag">首首封神</span><span class="tag">专属定制</span></div>
   </div>
   <div class="intro-card" style="--accent-c:#9b2c2c">
