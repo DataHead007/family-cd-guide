@@ -377,17 +377,23 @@
     return ranked.slice(0, 3);
   }
 
-  function isConfidentHit(ranked, modeHint, prevCand) {
+  function isConfidentHit(ranked, modeHint, prevCand, nextExpectedKey) {
     if (!ranked || !ranked.length) return false;
     const top = ranked[0];
     const second = ranked[1];
     const ratio = second ? (top.score / (second.score + 1e-6)) : 99;
+    const topKey = `${top.track.slug}#${top.track.num}`;
     const sameCd = (currentSlug !== 'index' && top.track.slug === currentSlug);
 
+    // Sequential Next-Track Turbo Lock:
+    // When previous song on this CD just finished and next physical track matches near start (0..28s),
+    // switch in 3-4s even during quiet/repetitive synth intros (e.g. Radio Ga Ga)!
+    if (nextExpectedKey && topKey === nextExpectedKey && top.posSec >= 0 && top.posSec <= 28) {
+      if (top.score >= 12 && ratio >= 1.15) return true;
+    }
+
     // Temporal Time-Consistent Consensus:
-    // If two consecutive ticks (~0.8s apart) agree on the exact same song AND the matched
-    // playback position advances naturally (+0.1s..+2.8s), false-positive rate is < 1/100,000!
-    if (prevCand && prevCand.key === `${top.track.slug}#${top.track.num}`) {
+    if (prevCand && prevCand.key === topKey) {
       const dtPos = top.posSec - prevCand.posSec;
       const dtWall = (Date.now() - prevCand.ts) / 1000;
       if (dtWall >= 0.4 && dtWall <= 3.0 && dtPos >= -0.3 && dtPos <= dtWall + 1.8) {
@@ -625,7 +631,7 @@
     .lr-stage.open { display: flex; }
     .lr-top {
       display: flex; align-items: center; justify-content: space-between; gap: 10px;
-      padding: max(14px, env(safe-area-inset-top)) 20px 12px;
+      padding: max(26px, calc(env(safe-area-inset-top) + 12px)) 20px 12px;
       border-bottom: 1px solid rgba(255,255,255,0.08);
       flex-shrink: 0;
     }
@@ -874,6 +880,7 @@
     let lrPlayDur = 0;
     let lrPlaySyncedAt = 0;
     let lrLyricLines = [];
+    let lrLyricTimes = []; // Per-line start timestamp in seconds (LRC exact OR character-weighted estimate)
     let lrActiveLineIdx = -1;
     let lrManualScrollUntil = 0;
     let lrClockTimer = null;
@@ -897,12 +904,14 @@
       document.getElementById('lrTimeTot').textContent = fmtMMSS(lrPlayDur);
       document.getElementById('lrProgFill').style.width = Math.min(100, (nowSec / Math.max(1, lrPlayDur)) * 100).toFixed(1) + '%';
 
-      if (lrLyricLines.length > 0) {
-        // Estimate active lyric line from real-time CD playback progress (with ~10s intro & ~12s outro margin)
-        const vocalStart = Math.min(12, lrPlayDur * 0.08);
-        const vocalEnd = Math.max(vocalStart + 10, lrPlayDur - Math.min(14, lrPlayDur * 0.08));
-        const frac = Math.max(0, Math.min(1, (nowSec - vocalStart) / Math.max(1, vocalEnd - vocalStart)));
-        const idx = Math.min(lrLyricLines.length - 1, Math.floor(frac * lrLyricLines.length));
+      if (lrLyricLines.length > 0 && lrLyricTimes.length === lrLyricLines.length) {
+        // +2.2s visual/buffer lead compensation so lyrics stay right on the beat (not 1 line behind!)
+        const effSec = nowSec + 2.2;
+        let idx = 0;
+        for (let i = 0; i < lrLyricTimes.length; i++) {
+          if (effSec >= lrLyricTimes[i]) idx = i;
+          else break;
+        }
         if (idx !== lrActiveLineIdx) {
           lrActiveLineIdx = idx;
           for (let i = 0; i < lrLyricLines.length; i++) {
@@ -976,22 +985,50 @@
       const rLabel = document.getElementById('lrRightLabel');
       const rightPanel = document.getElementById('lrRight');
       lrLyricLines = [];
+      lrLyricTimes = [];
       lrActiveLineIdx = -1;
       if (fullLyrEl && fullLyrEl.textContent.trim()) {
         rLabel.textContent = '🎵 完整歌词（无线实时跟随 CD 机进度）';
         lyrEl.innerHTML = '';
         const rawLines = fullLyrEl.textContent.trim().split('\n');
+        const lrcRe = /^\[(\d{1,2}):(\d{2})(?:\.(\d{1,3}))?\]\s*(.*)$/;
+        let hasLrc = false;
+        const weights = [];
         for (const ln of rawLines) {
-          const div = document.createElement('div');
           const trimmed = ln.trim();
           if (!trimmed) {
-            div.style.height = '10px';
+            const sp = document.createElement('div');
+            sp.style.height = '10px';
+            lyrEl.appendChild(sp);
+            continue;
+          }
+          const div = document.createElement('div');
+          div.className = 'lr-line';
+          const m = trimmed.match(lrcRe);
+          if (m) {
+            hasLrc = true;
+            const ts = parseInt(m[1], 10) * 60 + parseInt(m[2], 10) + (m[3] ? parseInt(m[3].padEnd(3, '0'), 10) / 1000 : 0);
+            div.textContent = m[4] || '';
+            lrLyricLines.push(div);
+            lrLyricTimes.push(ts);
           } else {
-            div.className = 'lr-line';
             div.textContent = trimmed;
             lrLyricLines.push(div);
+            // Weight each line by syllable/character length (short exclamations like "Why?" take less time!)
+            weights.push(Math.max(4, Math.min(48, trimmed.length * 0.75 + 4)));
           }
           lyrEl.appendChild(div);
+        }
+        if (!hasLrc && weights.length === lrLyricLines.length) {
+          const vocalStart = Math.min(9, lrPlayDur * 0.06);
+          const vocalEnd = Math.max(vocalStart + 10, lrPlayDur - Math.min(12, lrPlayDur * 0.07));
+          const span = vocalEnd - vocalStart;
+          const totalW = weights.reduce((a, b) => a + b, 0) || 1;
+          let acc = 0;
+          for (let i = 0; i < weights.length; i++) {
+            lrLyricTimes.push(vocalStart + (acc / totalW) * span);
+            acc += weights[i];
+          }
         }
       } else {
         const introTexts = Array.from(document.querySelectorAll('.intro-card .intro-block'))
@@ -1275,17 +1312,28 @@
           if (latestRms < 0.0002) return; // Only skip dead silence; allow quiet night playback!
           afTickCount++;
 
-          // Fast 2.2s tail with temporal time-consistent consensus (locks in ~1.8-2.8s!)
+          // Compute expected next track key if current song is near/past its end
+          let nextExpectedKey = null;
+          if (lastAutoKey && lrPlayDur > 0 && lrPlaySyncedAt > 0) {
+            const estNow = lrPlaySec + (Date.now() - lrPlaySyncedAt) / 1000;
+            if (estNow >= lrPlayDur - 6) {
+              const [cSlug, cNum] = lastAutoKey.split('#');
+              const nxtNum = String(parseInt(cNum, 10) + 1).padStart(2, '0');
+              nextExpectedKey = `${cSlug}#${nxtNum}`;
+            }
+          }
+
+          // Fast 2.2s tail with temporal time-consistent consensus + next-track turbo lock
           let hit = null;
           const sUltra = downsampleChunksTo8k(rolling, mic.ctx.sampleRate, 2.2);
           const rUltra = matchHashes(extractQueryHashes(sUltra), db, sUltra.length / SR);
-          if (isConfidentHit(rUltra, 'fast', afPrevCand)) {
+          if (isConfidentHit(rUltra, 'fast', afPrevCand, nextExpectedKey)) {
             hit = rUltra[0];
           }
           if (!hit && rollingLen >= mic.ctx.sampleRate * 3.5) {
             const sMed = downsampleChunksTo8k(rolling, mic.ctx.sampleRate, 4.5);
             const rMed = matchHashes(extractQueryHashes(sMed), db, sMed.length / SR);
-            if (isConfidentHit(rMed, 'deep', afPrevCand)) {
+            if (isConfidentHit(rMed, 'deep', afPrevCand, nextExpectedKey)) {
               hit = rMed[0];
             } else if (rMed.length) {
               afPrevCand = { key: `${rMed[0].track.slug}#${rMed[0].track.num}`, posSec: rMed[0].posSec, ts: Date.now() };
@@ -1297,7 +1345,7 @@
           if (!hit && (afTickCount % 2 === 0) && rollingLen >= mic.ctx.sampleRate * 6.5) {
             const sFull = downsampleChunksTo8k(rolling, mic.ctx.sampleRate, 10.5);
             const rFull = matchHashes(extractQueryHashes(sFull), db, sFull.length / SR);
-            if (isConfidentHit(rFull, 'deep', afPrevCand)) {
+            if (isConfidentHit(rFull, 'deep', afPrevCand, nextExpectedKey)) {
               hit = rFull[0];
             }
           }
