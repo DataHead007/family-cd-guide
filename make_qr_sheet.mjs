@@ -1,9 +1,14 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import QRCode from 'qrcode';
 
-const BASE_URL = 'https://cd.cyberhistor.com';
-const ROOT_DIR = '/Users/zk.he/.gemini/antigravity/scratch/family-cd-guide';
+const ROOT_DIR = path.dirname(fileURLToPath(import.meta.url));
+const DATA_DIR = process.env.CD_GUIDE_DATA_DIR || path.join(ROOT_DIR, 'data');
+const CONFIG = fs.existsSync(path.join(DATA_DIR, 'config.json'))
+  ? JSON.parse(fs.readFileSync(path.join(DATA_DIR, 'config.json'), 'utf8'))
+  : {};
+const BASE_URL = (CONFIG.public_url || 'https://cd.cyberhistor.com').replace(/\/+$/, '');
 
 function loadCards() {
   const catalogPath = path.join(ROOT_DIR, 'docs', 'catalog.json');
@@ -253,9 +258,8 @@ async function main() {
 </html>
 `;
 
-  const rootDir = '/Users/zk.he/.gemini/antigravity/scratch/family-cd-guide';
-  fs.writeFileSync(path.join(rootDir, 'printable_qr_stickers.html'), html, 'utf8');
-  fs.writeFileSync(path.join(rootDir, 'docs', 'qr.html'), html, 'utf8');
+  fs.writeFileSync(path.join(ROOT_DIR, 'printable_qr_stickers.html'), html, 'utf8');
+  fs.writeFileSync(path.join(ROOT_DIR, 'docs', 'qr.html'), html, 'utf8');
   console.log('Generated printable_qr_stickers.html and docs/qr.html with', CARDS.length, 'SVG QR codes.');
 }
 

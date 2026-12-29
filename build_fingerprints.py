@@ -13,38 +13,24 @@ Key V3 upgrades:
 import gzip
 import json
 import math
+import os
 import re
 import struct
 import subprocess
-import sys
 import time
 from pathlib import Path
 import numpy as np
 
-sys.path.insert(0, "/Users/zk.he/.gemini/antigravity/scratch/family-cd-guide")
-from cd_data_part1 import CDS_PART1
-from cd_data_part2 import CDS_PART2
-from cd_data_part3 import CDS_PART3
-from cd_data_part4 import CDS_PART4
-from cd_data_part5 import CDS_PART5
-
-GUIDE_DIR = Path("/Users/zk.he/.gemini/antigravity/scratch/family-cd-guide")
-STAGE = Path("/Users/zk.he/Desktop/CD 收藏/_待刻录准备区")
-BEATLES_DIR = Path("/Users/zk.he/Desktop/CD 收藏/The Beatles - 1 (Rip)")
+GUIDE_DIR = Path(__file__).resolve().parent
+DATA_DIR = Path(os.environ.get("CD_GUIDE_DATA_DIR", str(GUIDE_DIR / "data")))
 OUT_DIR = GUIDE_DIR / "docs"
-FP_CACHE_DIR = GUIDE_DIR / "fp_cache"
-CUSTOM_CDS_FILE = GUIDE_DIR / "custom_cds.json"
+FP_CACHE_DIR = DATA_DIR / "fp_cache"
+CDS_FILE = DATA_DIR / "cds.json"
 
 def load_all_cds():
-    cds = list(CDS_PART1 + CDS_PART2 + CDS_PART3 + CDS_PART4 + CDS_PART5)
-    if CUSTOM_CDS_FILE.exists():
-        try:
-            extra = json.loads(CUSTOM_CDS_FILE.read_text(encoding="utf-8"))
-            if isinstance(extra, list):
-                cds.extend(extra)
-        except Exception as e:
-            print(f"Warning: failed to load custom_cds.json: {e}", flush=True)
-    return cds
+    if not CDS_FILE.exists():
+        return []
+    return json.loads(CDS_FILE.read_text(encoding="utf-8"))
 
 ALL_CDS = load_all_cds()
 
@@ -85,25 +71,7 @@ for f in range(N_FFT // 2 + 1):
     else:
         BIN_TO_Q[f] = min(63, int((np.log(f) - LOG_MIN) * 64.0 / LOG_SPAN))
 
-SOURCE_MAP = {
-    "cd1": ("cue", STAGE / "CD01_马友友_Hush" / "disc.cue"),
-    "cd2": ("cue", STAGE / "CD02_马友友_巴赫大提琴_CD1" / "disc.cue"),
-    "cd3": ("cue", STAGE / "CD03_马友友_巴赫大提琴_CD2" / "disc.cue"),
-    "cd4": ("wavs", STAGE / "CD04_最舒缓古典_CD1"),
-    "cd5": ("wavs", STAGE / "CD05_最舒缓古典_CD2"),
-    "cd6": ("wavs", STAGE / "CD06_世界名曲温柔精选_无惊吓定制版"),
-    "cd7": ("toc", BEATLES_DIR / "beatles_1.toc"),
-    "cd8": ("wavs", STAGE / "CD07_TimeLife_AM_Pop_Classics_1"),
-    "cd9": ("cue", STAGE / "CD09_Queen_Greatest_Hits_I" / "queen_gh1.cue"),
-    "cd10": ("cue", STAGE / "CD10_Queen_Greatest_Hits_II" / "queen_gh2.cue"),
-    "cd11": ("cue", STAGE / "CD11_Queen_Greatest_Hits_III" / "queen_gh3.cue"),
-    "cd12": ("cue", STAGE / "CD12_JayChou_Incomparable_CD1" / "jay_incomparable_cd1.cue"),
-    "cd13": ("cue", STAGE / "CD13_JayChou_Incomparable_CD2" / "jay_incomparable_cd2.cue"),
-    "cd14": ("wavs", STAGE / "CUSTOM_我的自定义精选CD CD 1"),
-    "cd15": ("wavs", STAGE / "CUSTOM_我的自定义精选CD CD 2"),
-    "cd16": ("wavs", STAGE / "CUSTOM_我的自定义精选CD CD 3"),
-    "cd17": ("wavs", STAGE / "CUSTOM_我的自定义精选CD CD 4"),
-}
+# Audio sources are stored per-CD in data/cds.json under "audio_source".
 
 def mmssff_to_sec(s: str) -> float:
     m, sec, f = s.strip().split(":")
@@ -204,12 +172,9 @@ def extract_hashes(samples: np.ndarray, max_peaks_per_frame=DB_MAX_PEAKS_PER_FRA
 def build_cd_cache(cd):
     slug = cd["slug"]
     cd_tracks = cd["tracks"]
-    if slug in SOURCE_MAP:
-        kind, src = SOURCE_MAP[slug]
-    else:
-        asrc = cd.get("audio_source") or {}
-        kind = asrc.get("kind", "wavs")
-        src = Path(asrc.get("path", ""))
+    asrc = cd.get("audio_source") or {}
+    kind = asrc.get("kind", "wavs")
+    src = Path(asrc.get("path", ""))
     if not src.exists():
         raise FileNotFoundError(f"Audio source not found for {slug}: {src}")
 

@@ -1,72 +1,36 @@
 #!/usr/bin/env python3
+"""
+Pure data-driven static site generator for Family CD Guide.
+Reads ONLY from DATA_DIR (data/config.json, data/cds.json, data/lyrics.json) -> outputs to OUT_DIR (docs/).
+Zero hardcoded user data or machine-specific paths.
+"""
 import html
 import json
-import re
+import os
 from pathlib import Path
-from cd_data_part1 import CDS_PART1
-from cd_data_part2 import CDS_PART2
-from cd_data_part3 import CDS_PART3
-from cd_data_part4 import CDS_PART4
-from cd_data_part5 import CDS_PART5
 
-GUIDE_DIR = Path("/Users/zk.he/.gemini/antigravity/scratch/family-cd-guide")
+GUIDE_DIR = Path(__file__).resolve().parent
+DATA_DIR = Path(os.environ.get("CD_GUIDE_DATA_DIR", str(GUIDE_DIR / "data")))
 OUT_DIR = GUIDE_DIR / "docs"
 OUT_DIR.mkdir(parents=True, exist_ok=True)
-LYRICS_MD = GUIDE_DIR / "user_lyrics.md"
-CUSTOM_CDS_FILE = GUIDE_DIR / "custom_cds.json"
-CUSTOM_LYRICS_FILE = GUIDE_DIR / "custom_lyrics.json"
 
-CDS = list(CDS_PART1 + CDS_PART2 + CDS_PART3 + CDS_PART4 + CDS_PART5)
-if CUSTOM_CDS_FILE.exists():
-    try:
-        _extra_cds = json.loads(CUSTOM_CDS_FILE.read_text(encoding="utf-8"))
-        if isinstance(_extra_cds, list):
-            CDS.extend(_extra_cds)
-    except Exception as _e:
-        print(f"Warning: failed to read custom_cds.json: {_e}")
+CONFIG_FILE = DATA_DIR / "config.json"
+CDS_FILE = DATA_DIR / "cds.json"
+LYRICS_FILE = DATA_DIR / "lyrics.json"
+
+SITE_CFG = json.loads(CONFIG_FILE.read_text(encoding="utf-8")) if CONFIG_FILE.exists() else {}
+SITE_TITLE = SITE_CFG.get("site_title", "家庭 CD 收藏导览")
+SITE_SUBTITLE = SITE_CFG.get("site_subtitle", "家里收藏 CD 导览 · 扫码即看")
+CDS = json.loads(CDS_FILE.read_text(encoding="utf-8")) if CDS_FILE.exists() else []
 
 def load_full_lyrics():
     result = {}
-    if not LYRICS_MD.exists():
-        return result
-    md = LYRICS_MD.read_text(encoding="utf-8")
-    sections = re.split(r"^## ", md, flags=re.MULTILINE)[1:]
-    junk_patterns = (
-        re.compile(r"^.*made by cih99.*$", re.IGNORECASE),
-        re.compile(r"^无左无右[:：]\s*\d+\s*$"),
-        re.compile(r"^By\s+José\s+Antônio/Uirapuru\s*$", re.IGNORECASE),
-        re.compile(r"^搁浅\(live04\)\s*$", re.IGNORECASE),
-    )
-    for idx, sec in enumerate(sections, 7):
-        slug = f"cd{idx}"
-        parts = re.split(r"^### (\d{2})\. [^\n]+\n", sec, flags=re.MULTILINE)
-        # parts = [header, num1, body1, num2, body2, ...]
-        for j in range(1, len(parts), 2):
-            t_num = parts[j].strip()
-            body = parts[j + 1].strip()
-            # Drop the leading "> English Title" blockquote line
-            body = re.sub(r"^>\s*[^\n]+\n+", "", body).strip()
-            if not body or "纯音乐，无歌词" in body:
-                continue
-            cleaned_lines = []
-            for ln in body.splitlines():
-                if any(pat.match(ln.strip()) for pat in junk_patterns):
-                    continue
-                cleaned_lines.append(ln.rstrip())
-            text = "\n".join(cleaned_lines).strip()
-            text = re.sub(r"\n{3,}", "\n\n", text)
-            if text:
-                result[(slug, t_num)] = text
-    if CUSTOM_LYRICS_FILE.exists():
-        try:
-            _extra_lyr = json.loads(CUSTOM_LYRICS_FILE.read_text(encoding="utf-8"))
-            if isinstance(_extra_lyr, dict):
-                for k, v in _extra_lyr.items():
-                    if "#" in k and isinstance(v, str) and v.strip():
-                        s, n = k.split("#", 1)
-                        result[(s.strip(), n.strip())] = v.strip()
-        except Exception as _e:
-            print(f"Warning: failed to read custom_lyrics.json: {_e}")
+    if LYRICS_FILE.exists():
+        raw = json.loads(LYRICS_FILE.read_text(encoding="utf-8"))
+        for k, v in raw.items():
+            if "#" in k and isinstance(v, str) and v.strip():
+                s, n = k.split("#", 1)
+                result[(s.strip(), n.strip())] = v.strip()
     return result
 
 FULL_LYRICS = load_full_lyrics()

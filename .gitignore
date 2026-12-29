@@ -1,5 +1,6 @@
 node_modules/
 __pycache__/
 fp_cache/
+data/fp_cache/
 *.pyc
 .DS_Store
