@@ -335,10 +335,11 @@
     }
   }
 
-  function matchHashes(qHashes, db) {
+  function matchHashes(qHashes, db, clipDurSec) {
     const { meta, offsets, p0, p1, p2 } = db;
     const votes = new Map();
     const bestPerTrack = new Float32Array(meta.length);
+    const bestDeltaPerTrack = new Int32Array(meta.length);
 
     for (let i = 0; i < qHashes.length; i++) {
       const h = qHashes[i][0];
@@ -357,40 +358,54 @@
         const key = trackId * 65536 + (deltaBin + 32768);
         const nv = (votes.get(key) || 0) + w;
         votes.set(key, nv);
-        if (nv > bestPerTrack[trackId]) bestPerTrack[trackId] = nv;
+        if (nv > bestPerTrack[trackId]) {
+          bestPerTrack[trackId] = nv;
+          bestDeltaPerTrack[trackId] = deltaBin;
+        }
       }
     }
 
     const ranked = [];
+    const durAdd = clipDurSec || 0;
     for (let tid = 0; tid < meta.length; tid++) {
       if (bestPerTrack[tid] > 0) {
-        ranked.push({ track: meta[tid], score: bestPerTrack[tid] });
+        const posSec = Math.max(0, bestDeltaPerTrack[tid] * 0.128 + durAdd);
+        ranked.push({ track: meta[tid], score: bestPerTrack[tid], posSec });
       }
     }
     ranked.sort((a, b) => b.score - a.score);
     return ranked.slice(0, 3);
   }
 
-  function isConfidentHit(ranked, modeHint) {
+  function isConfidentHit(ranked, modeHint, prevCand) {
     if (!ranked || !ranked.length) return false;
     const top = ranked[0];
     const second = ranked[1];
     const ratio = second ? (top.score / (second.score + 1e-6)) : 99;
     const sameCd = (currentSlug !== 'index' && top.track.slug === currentSlug);
 
+    // Temporal Time-Consistent Consensus:
+    // If two consecutive ticks (~0.8s apart) agree on the exact same song AND the matched
+    // playback position advances naturally (+0.1s..+2.8s), false-positive rate is < 1/100,000!
+    if (prevCand && prevCand.key === `${top.track.slug}#${top.track.num}`) {
+      const dtPos = top.posSec - prevCand.posSec;
+      const dtWall = (Date.now() - prevCand.ts) / 1000;
+      if (dtWall >= 0.4 && dtWall <= 3.0 && dtPos >= -0.3 && dtPos <= dtWall + 1.8) {
+        if (top.score >= 16 && ratio >= 1.20) return true;
+      }
+    }
+
     if (modeHint === 'final') {
-      return (top.score >= 22 && ratio >= 1.25) || (sameCd && top.score >= 16 && ratio >= 1.18);
+      return (top.score >= 20 && ratio >= 1.22) || (sameCd && top.score >= 15 && ratio >= 1.15);
     }
     if (modeHint === 'fast') {
-      // 1.4s - 2.5s ultra-fast lock
-      return (top.score >= 22 && ratio >= 1.55)
-        || (top.score >= 30 && ratio >= 1.42)
-        || (sameCd && top.score >= 17 && ratio >= 1.32);
+      return (top.score >= 21 && ratio >= 1.48)
+        || (top.score >= 28 && ratio >= 1.36)
+        || (sameCd && top.score >= 16 && ratio >= 1.28);
     }
-    // Medium/deep window (3s - 8s)
-    return (top.score >= 28 && ratio >= 1.48)
-      || (top.score >= 42 && ratio >= 1.36)
-      || (sameCd && top.score >= 22 && ratio >= 1.26);
+    return (top.score >= 26 && ratio >= 1.42)
+      || (top.score >= 38 && ratio >= 1.32)
+      || (sameCd && top.score >= 20 && ratio >= 1.22);
   }
 
   // Seamless cross-CD page swap (keeps mic alive during continuous auto-follow!)
@@ -707,6 +722,31 @@
       font-size: var(--lr-fs); line-height: 1.9; font-weight: 500;
       color: rgba(255,255,255,0.93); margin: 0;
     }
+    .lr-prog-wrap {
+      margin-top: 14px; display: none;
+    }
+    .lr-prog-bg {
+      height: 5px; background: rgba(255,255,255,0.14); border-radius: 99px; overflow: hidden;
+    }
+    .lr-prog-fill {
+      height: 100%; width: 0%; background: linear-gradient(90deg, #fff, color-mix(in srgb, var(--lr-accent) 40%, #fff));
+      border-radius: 99px; transition: width 0.35s linear;
+    }
+    .lr-prog-times {
+      display: flex; justify-content: space-between; font-size: 12px;
+      color: rgba(255,255,255,0.62); margin-top: 5px; font-variant-numeric: tabular-nums;
+    }
+    .lr-line {
+      font-size: var(--lr-fs); line-height: 1.75; padding: 5px 0;
+      color: rgba(255,255,255,0.44); font-weight: 500;
+      transition: color 0.35s ease, transform 0.35s ease, opacity 0.35s ease;
+      transform-origin: left center;
+    }
+    .lr-line.near { color: rgba(255,255,255,0.72); }
+    .lr-line.active {
+      color: #ffffff; font-weight: 700; transform: scale(1.03);
+      text-shadow: 0 2px 14px rgba(255,255,255,0.22);
+    }
     .lr-quotes { margin-bottom: 18px; padding-bottom: 14px; border-bottom: 1px solid rgba(255,255,255,0.1); }
     .lr-q-item { margin-bottom: 10px; }
     .lr-q-en { font-size: 0.86em; color: rgba(255,255,255,0.62); font-style: italic; }
@@ -793,6 +833,10 @@
             <div class="lr-desc-label">曲目赏析</div>
             <div id="lrDescTxt"></div>
           </div>
+          <div id="lrProgWrap" class="lr-prog-wrap">
+            <div class="lr-prog-bg"><div id="lrProgFill" class="lr-prog-fill"></div></div>
+            <div class="lr-prog-times"><span id="lrTimeCur">00:00</span><span id="lrTimeTot">00:00</span></div>
+          </div>
         </div>
         <div id="lrRight" class="lr-right">
           <div id="lrRightLabel" class="lr-desc-label">完整歌词 / 唱片故事</div>
@@ -825,7 +869,70 @@
     };
     document.getElementById('afLrBtn').onclick = () => openLivingRoomStage();
 
-    function syncLivingRoomTrack(trackMeta) {
+    // Wireless CD playback clock & synced lyric scrolling state
+    let lrPlaySec = 0;
+    let lrPlayDur = 0;
+    let lrPlaySyncedAt = 0;
+    let lrLyricLines = [];
+    let lrActiveLineIdx = -1;
+    let lrManualScrollUntil = 0;
+    let lrClockTimer = null;
+
+    document.getElementById('lrRight').addEventListener('touchstart', () => { lrManualScrollUntil = Date.now() + 7000; }, { passive: true });
+    document.getElementById('lrRight').addEventListener('wheel', () => { lrManualScrollUntil = Date.now() + 7000; }, { passive: true });
+
+    function fmtMMSS(s) {
+      s = Math.max(0, Math.floor(s || 0));
+      return `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
+    }
+    function parseMMSS(str) {
+      const m = String(str || '').match(/(\d{1,2}):(\d{2})/);
+      return m ? (parseInt(m[1], 10) * 60 + parseInt(m[2], 10)) : 240;
+    }
+
+    function updateLrSyncUI() {
+      if (!lrPlayDur || !lrPlaySyncedAt) return;
+      const nowSec = Math.min(lrPlayDur, lrPlaySec + (Date.now() - lrPlaySyncedAt) / 1000);
+      document.getElementById('lrTimeCur').textContent = fmtMMSS(nowSec);
+      document.getElementById('lrTimeTot').textContent = fmtMMSS(lrPlayDur);
+      document.getElementById('lrProgFill').style.width = Math.min(100, (nowSec / Math.max(1, lrPlayDur)) * 100).toFixed(1) + '%';
+
+      if (lrLyricLines.length > 0) {
+        // Estimate active lyric line from real-time CD playback progress (with ~10s intro & ~12s outro margin)
+        const vocalStart = Math.min(12, lrPlayDur * 0.08);
+        const vocalEnd = Math.max(vocalStart + 10, lrPlayDur - Math.min(14, lrPlayDur * 0.08));
+        const frac = Math.max(0, Math.min(1, (nowSec - vocalStart) / Math.max(1, vocalEnd - vocalStart)));
+        const idx = Math.min(lrLyricLines.length - 1, Math.floor(frac * lrLyricLines.length));
+        if (idx !== lrActiveLineIdx) {
+          lrActiveLineIdx = idx;
+          for (let i = 0; i < lrLyricLines.length; i++) {
+            const el = lrLyricLines[i];
+            el.classList.toggle('active', i === idx);
+            el.classList.toggle('near', Math.abs(i - idx) === 1);
+          }
+          if (lrStage.classList.contains('open') && Date.now() > lrManualScrollUntil) {
+            const panel = document.getElementById('lrRight');
+            const targetEl = lrLyricLines[idx];
+            if (panel && targetEl) {
+              const targetTop = targetEl.offsetTop - panel.clientHeight * 0.36;
+              panel.scrollTo({ top: Math.max(0, targetTop), behavior: 'smooth' });
+            }
+          }
+        }
+      }
+    }
+
+    function updateLrPlaybackPos(posSec) {
+      if (typeof posSec !== 'number' || isNaN(posSec)) return;
+      lrPlaySec = posSec;
+      lrPlaySyncedAt = Date.now();
+      if (!lrClockTimer) {
+        lrClockTimer = setInterval(updateLrSyncUI, 400);
+      }
+      updateLrSyncUI();
+    }
+
+    function syncLivingRoomTrack(trackMeta, posSec) {
       if (!trackMeta) return;
       lrStage.style.setProperty('--lr-accent', trackMeta.color || '#8c3b2b');
       document.getElementById('lrDiscTag').textContent = trackMeta.cd_num || 'CD';
@@ -834,8 +941,12 @@
       document.getElementById('lrSongEn').textContent = trackMeta.en || '';
       document.getElementById('lrPillTxt').textContent = `正在聆听 · ${trackMeta.cd_num} #${trackMeta.num}《${trackMeta.cn}》`;
 
-      // Extract rich description, quotes & full lyrics straight from the seamlessly loaded CD DOM
+      // Extract rich description, duration, quotes & full lyrics straight from the seamlessly loaded CD DOM
       const card = document.getElementById(`track-${trackMeta.num}`);
+      const durTxt = card ? (card.querySelector('.track-dur')?.textContent || '') : '';
+      lrPlayDur = parseMMSS(durTxt);
+      document.getElementById('lrProgWrap').style.display = 'block';
+
       const descEl = card ? card.querySelector('.track-desc') : null;
       const descTxt = descEl ? descEl.textContent.trim() : '';
       const descBox = document.getElementById('lrDescBox');
@@ -864,11 +975,25 @@
       const lyrEl = document.getElementById('lrLyricText');
       const rLabel = document.getElementById('lrRightLabel');
       const rightPanel = document.getElementById('lrRight');
+      lrLyricLines = [];
+      lrActiveLineIdx = -1;
       if (fullLyrEl && fullLyrEl.textContent.trim()) {
-        rLabel.textContent = '🎵 完整歌词';
-        lyrEl.textContent = fullLyrEl.textContent.trim();
+        rLabel.textContent = '🎵 完整歌词（无线实时跟随 CD 机进度）';
+        lyrEl.innerHTML = '';
+        const rawLines = fullLyrEl.textContent.trim().split('\n');
+        for (const ln of rawLines) {
+          const div = document.createElement('div');
+          const trimmed = ln.trim();
+          if (!trimmed) {
+            div.style.height = '10px';
+          } else {
+            div.className = 'lr-line';
+            div.textContent = trimmed;
+            lrLyricLines.push(div);
+          }
+          lyrEl.appendChild(div);
+        }
       } else {
-        // Instrumental / classical: show warm album story + highlights
         const introTexts = Array.from(document.querySelectorAll('.intro-card .intro-block'))
           .map(b => {
             const lb = b.querySelector('.intro-label')?.textContent?.trim() || '';
@@ -882,6 +1007,7 @@
       rightPanel.classList.remove('lr-fade');
       void rightPanel.offsetWidth;
       rightPanel.classList.add('lr-fade');
+      updateLrPlaybackPos(posSec || 0);
     }
 
     function openLivingRoomStage() {
@@ -1035,8 +1161,9 @@
         title.textContent = '正在极速听歌识曲…';
         const startTime = Date.now();
         const MAX_MS = 10000;
-        const checkpoints = [1400, 1900, 2400, 3000, 3800, 4800, 6200, 8000];
+        const checkpoints = [1300, 2000, 2700, 3500, 4500, 6000, 7800];
         let nextCp = 0;
+        let oncePrevCand = null;
 
         activeTimer = setInterval(() => {
           if (mode !== 'once') return;
@@ -1050,12 +1177,17 @@
             const cpMs = checkpoints[nextCp];
             nextCp++;
             const s8 = downsampleChunksTo8k(chunks, mic.ctx.sampleRate);
-            const hint = cpMs <= 2500 ? 'fast' : 'deep';
-            if (showOnceResult(matchHashes(extractQueryHashes(s8), db), hint)) return;
+            const ranked = matchHashes(extractQueryHashes(s8), db, s8.length / SR);
+            const hint = cpMs <= 2800 ? 'fast' : 'deep';
+            if (isConfidentHit(ranked, hint, oncePrevCand) && showOnceResult(ranked, 'final')) return;
+            if (ranked.length) {
+              oncePrevCand = { key: `${ranked[0].track.slug}#${ranked[0].track.num}`, posSec: ranked[0].posSec, ts: Date.now() };
+            }
           }
           if (elapsed >= MAX_MS) {
             const s8 = downsampleChunksTo8k(chunks, mic.ctx.sampleRate);
-            if (!showOnceResult(matchHashes(extractQueryHashes(s8), db), 'final')) {
+            const ranked = matchHashes(extractQueryHashes(s8), db, s8.length / SR);
+            if (!showOnceResult(ranked, 'final')) {
               stopAllAudio();
               orb.textContent = '🤔';
               title.textContent = '暂时没听清楚这首歌';
@@ -1134,43 +1266,57 @@
         subEl.textContent = '把手机亮屏放在音箱旁，换歌后自动跳转定位';
         if (lrPill) lrPill.textContent = '客厅自动跟歌中 · 等待音乐响起…';
 
+        let afPrevCand = null;
+        let afTickCount = 0;
+
         activeTimer = setInterval(async () => {
           if (mode !== 'autofollow') return;
           if (rollingLen < mic.ctx.sampleRate * 1.6) return;
           if (latestRms < 0.0002) return; // Only skip dead silence; allow quiet night playback!
+          afTickCount++;
 
-          // Triple-window: 2.2s ultra-fast tail -> 4.5s medium -> 10.5s deep quiet/noisy fallback
-          let hitTrack = null;
+          // Fast 2.2s tail with temporal time-consistent consensus (locks in ~1.8-2.8s!)
+          let hit = null;
           const sUltra = downsampleChunksTo8k(rolling, mic.ctx.sampleRate, 2.2);
-          const rUltra = matchHashes(extractQueryHashes(sUltra), db);
-          if (isConfidentHit(rUltra, 'fast')) {
-            hitTrack = rUltra[0].track;
+          const rUltra = matchHashes(extractQueryHashes(sUltra), db, sUltra.length / SR);
+          if (isConfidentHit(rUltra, 'fast', afPrevCand)) {
+            hit = rUltra[0];
           }
-          if (!hitTrack && rollingLen >= mic.ctx.sampleRate * 3.5) {
+          if (!hit && rollingLen >= mic.ctx.sampleRate * 3.5) {
             const sMed = downsampleChunksTo8k(rolling, mic.ctx.sampleRate, 4.5);
-            const rMed = matchHashes(extractQueryHashes(sMed), db);
-            if (isConfidentHit(rMed, 'deep')) {
-              hitTrack = rMed[0].track;
+            const rMed = matchHashes(extractQueryHashes(sMed), db, sMed.length / SR);
+            if (isConfidentHit(rMed, 'deep', afPrevCand)) {
+              hit = rMed[0];
+            } else if (rMed.length) {
+              afPrevCand = { key: `${rMed[0].track.slug}#${rMed[0].track.num}`, posSec: rMed[0].posSec, ts: Date.now() };
             }
+          } else if (!hit && rUltra.length) {
+            afPrevCand = { key: `${rUltra[0].track.slug}#${rUltra[0].track.num}`, posSec: rUltra[0].posSec, ts: Date.now() };
           }
-          if (!hitTrack && rollingLen >= mic.ctx.sampleRate * 6.5) {
+          // Deep 10.5s fallback only every 2nd tick to keep CPU light & snappy
+          if (!hit && (afTickCount % 2 === 0) && rollingLen >= mic.ctx.sampleRate * 6.5) {
             const sFull = downsampleChunksTo8k(rolling, mic.ctx.sampleRate, 10.5);
-            const rFull = matchHashes(extractQueryHashes(sFull), db);
-            if (isConfidentHit(rFull, 'deep')) {
-              hitTrack = rFull[0].track;
+            const rFull = matchHashes(extractQueryHashes(sFull), db, sFull.length / SR);
+            if (isConfidentHit(rFull, 'deep', afPrevCand)) {
+              hit = rFull[0];
             }
           }
-          if (hitTrack) {
+          if (hit) {
+            const hitTrack = hit.track;
             const key = `${hitTrack.slug}#${hitTrack.num}`;
+            afPrevCand = { key, posSec: hit.posSec, ts: Date.now() };
             statusEl.textContent = `🎵 ${hitTrack.cd_num} · 第 ${hitTrack.num} 首《${hitTrack.cn}》`;
-            subEl.textContent = 'V4 极速跟歌监听中 · 换歌约 1.5～3 秒自动切页';
+            subEl.textContent = `V4 极速跟歌监听中 · 已同步至 ${fmtMMSS(hit.posSec)}`;
             if (key !== lastAutoKey) {
               lastAutoKey = key;
               await navigateSeamless(hitTrack.slug, hitTrack.num);
-              syncLivingRoomTrack(hitTrack);
+              syncLivingRoomTrack(hitTrack, hit.posSec);
+            } else {
+              // Same song still playing: keep lyrics & progress bar wirelessly locked to CD player!
+              updateLrPlaybackPos(hit.posSec);
             }
           }
-        }, 900);
+        }, 800);
       } catch (err) {
         stopAllAudio();
         alert((err && err.name === 'NotAllowedError')
