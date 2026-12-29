@@ -9,11 +9,21 @@ from cd_data_part3 import CDS_PART3
 from cd_data_part4 import CDS_PART4
 from cd_data_part5 import CDS_PART5
 
-OUT_DIR = Path("/Users/zk.he/.gemini/antigravity/scratch/family-cd-guide/docs")
+GUIDE_DIR = Path("/Users/zk.he/.gemini/antigravity/scratch/family-cd-guide")
+OUT_DIR = GUIDE_DIR / "docs"
 OUT_DIR.mkdir(parents=True, exist_ok=True)
-LYRICS_MD = Path("/Users/zk.he/.gemini/antigravity/scratch/family-cd-guide/user_lyrics.md")
+LYRICS_MD = GUIDE_DIR / "user_lyrics.md"
+CUSTOM_CDS_FILE = GUIDE_DIR / "custom_cds.json"
+CUSTOM_LYRICS_FILE = GUIDE_DIR / "custom_lyrics.json"
 
-CDS = CDS_PART1 + CDS_PART2 + CDS_PART3 + CDS_PART4 + CDS_PART5
+CDS = list(CDS_PART1 + CDS_PART2 + CDS_PART3 + CDS_PART4 + CDS_PART5)
+if CUSTOM_CDS_FILE.exists():
+    try:
+        _extra_cds = json.loads(CUSTOM_CDS_FILE.read_text(encoding="utf-8"))
+        if isinstance(_extra_cds, list):
+            CDS.extend(_extra_cds)
+    except Exception as _e:
+        print(f"Warning: failed to read custom_cds.json: {_e}")
 
 def load_full_lyrics():
     result = {}
@@ -47,6 +57,16 @@ def load_full_lyrics():
             text = re.sub(r"\n{3,}", "\n\n", text)
             if text:
                 result[(slug, t_num)] = text
+    if CUSTOM_LYRICS_FILE.exists():
+        try:
+            _extra_lyr = json.loads(CUSTOM_LYRICS_FILE.read_text(encoding="utf-8"))
+            if isinstance(_extra_lyr, dict):
+                for k, v in _extra_lyr.items():
+                    if "#" in k and isinstance(v, str) and v.strip():
+                        s, n = k.split("#", 1)
+                        result[(s.strip(), n.strip())] = v.strip()
+        except Exception as _e:
+            print(f"Warning: failed to read custom_lyrics.json: {_e}")
     return result
 
 FULL_LYRICS = load_full_lyrics()
@@ -728,5 +748,33 @@ def render_index():
 (OUT_DIR / "index.html").write_text(render_index(), encoding="utf-8")
 for cd in CDS:
     (OUT_DIR / f"{cd['slug']}.html").write_text(render_disc_page(cd), encoding="utf-8")
+
+# Export machine-readable catalog.json for make_qr_sheet.mjs & cd-picker integration
+catalog_out = []
+for cd in CDS:
+    tr_list = []
+    for item in cd["tracks"]:
+        num, cn, en, dur, desc = item[:5]
+        tr_list.append({
+            "num": num,
+            "cn": cn,
+            "en": en,
+            "dur": dur,
+            "desc": desc,
+            "has_lyric": (cd["slug"], num) in FULL_LYRICS,
+        })
+    catalog_out.append({
+        "slug": cd["slug"],
+        "num": cd["num"],
+        "title_cn": cd["title_cn"],
+        "title_en": cd["title_en"],
+        "artist": cd["artist"],
+        "meta": cd.get("meta", ""),
+        "color": cd["color"],
+        "tags": cd.get("tags", []),
+        "custom": bool(cd.get("custom", False)),
+        "tracks": tr_list,
+    })
+(OUT_DIR / "catalog.json").write_text(json.dumps(catalog_out, ensure_ascii=False, indent=2), encoding="utf-8")
 
 print(f"Built index.html + {len(CDS)} CD pages ({sum(len(c['tracks']) for c in CDS)} tracks, {len(FULL_LYRICS)} full lyrics embedded) in {OUT_DIR}")

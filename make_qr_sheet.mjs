@@ -2,139 +2,37 @@ import fs from 'node:fs';
 import path from 'node:path';
 import QRCode from 'qrcode';
 
-const BASE_URL = 'https://datahead007.github.io/family-cd-guide';
+const BASE_URL = 'https://cd.cyberhistor.com';
+const ROOT_DIR = '/Users/zk.he/.gemini/antigravity/scratch/family-cd-guide';
 
-const CARDS = [
-  {
-    badge: '总目录',
-    badgeClass: 'badge-master',
-    title: '家里 CD 听歌导览',
-    sub: '全部 8 张唱片一览 · 随时切换',
-    url: `${BASE_URL}/`,
-    hint: '贴在 CD 收纳包封面'
-  },
-  {
-    badge: 'CD 01',
-    title: '马友友《Hush》',
-    sub: '大提琴与人声即兴 · 13 首',
-    url: `${BASE_URL}/cd1.html`,
-    hint: '微信扫码看曲目讲解'
-  },
-  {
-    badge: 'CD 02',
-    title: '巴赫大提琴组曲（上）',
-    sub: '马友友 · 第 1–3 号 · 18 首',
-    url: `${BASE_URL}/cd2.html`,
-    hint: '微信扫码看曲目讲解'
-  },
-  {
-    badge: 'CD 03',
-    title: '巴赫大提琴组曲（下）',
-    sub: '马友友 · 第 4–6 号 · 18 首',
-    url: `${BASE_URL}/cd3.html`,
-    hint: '微信扫码看曲目讲解'
-  },
-  {
-    badge: 'CD 04',
-    title: '最令人放松的古典（上）',
-    sub: '世界名曲舒缓精选 · 18 首',
-    url: `${BASE_URL}/cd4.html`,
-    hint: '微信扫码看曲目讲解'
-  },
-  {
-    badge: 'CD 05',
-    title: '最令人放松的古典（下）',
-    sub: '世界名曲舒缓精选 · 18 首',
-    url: `${BASE_URL}/cd5.html`,
-    hint: '微信扫码看曲目讲解'
-  },
-  {
-    badge: 'CD 06',
-    title: '宝宝与父母舒缓古典',
-    sub: '专属定制精选 · 14 首',
-    url: `${BASE_URL}/cd6.html`,
-    hint: '微信扫码看曲目讲解'
-  },
-  {
-    badge: 'CD 07',
-    title: '披头士《1》冠军全集',
-    sub: '27 首英美冠军金曲',
-    url: `${BASE_URL}/cd7.html`,
-    hint: '微信扫码看曲目讲解'
-  },
-  {
-    badge: 'CD 08',
-    title: '70 年代欧美怀旧金曲',
-    sub: 'Time-Life 时代生活 · 22 首',
-    url: `${BASE_URL}/cd8.html`,
-    hint: '微信扫码看曲目讲解'
-  },
-  {
-    badge: 'CD 09',
-    title: '皇后乐队《白金精选 I》',
-    sub: 'Greatest Hits 日版 · 18 首',
-    url: `${BASE_URL}/cd9.html`,
-    hint: '微信扫码看曲目与歌词'
-  },
-  {
-    badge: 'CD 10',
-    title: '皇后乐队《白金精选 II》',
-    sub: 'Greatest Hits II 日版 · 18 首',
-    url: `${BASE_URL}/cd10.html`,
-    hint: '微信扫码看曲目与歌词'
-  },
-  {
-    badge: 'CD 11',
-    title: '皇后乐队《白金精选 III》',
-    sub: 'Greatest Hits III 含弗雷迪独唱 · 17 首',
-    url: `${BASE_URL}/cd11.html`,
-    hint: '微信扫码看曲目与歌词'
-  },
-  {
-    badge: 'CD 12',
-    title: '周杰伦《无与伦比》上',
-    sub: '2004 台北巅峰演唱会 · 13 首',
-    url: `${BASE_URL}/cd12.html`,
-    hint: '微信扫码看曲目讲解'
-  },
-  {
-    badge: 'CD 13',
-    title: '周杰伦《无与伦比》下',
-    sub: '2004 台北巅峰演唱会 · 12 首',
-    url: `${BASE_URL}/cd13.html`,
-    hint: '微信扫码看曲目讲解'
-  },
-  {
-    badge: 'CD 14',
-    title: 'Jay一首歌',
-    sub: '周杰伦纯录音室精选 I · 14 首',
-    url: `${BASE_URL}/cd14.html`,
-    hint: '微信扫码看曲目讲解'
-  },
-  {
-    badge: 'CD 15',
-    title: 'Jay二首歌',
-    sub: '周杰伦纯录音室精选 II · 14 首',
-    url: `${BASE_URL}/cd15.html`,
-    hint: '微信扫码看曲目讲解'
-  },
-  {
-    badge: 'CD 16',
-    title: 'Jay三首歌',
-    sub: '周杰伦纯录音室精选 III · 16 首',
-    url: `${BASE_URL}/cd16.html`,
-    hint: '微信扫码看曲目讲解'
-  },
-  {
-    badge: 'CD 17',
-    title: 'Jay四首歌',
-    sub: '周杰伦纯录音室精选 IV · 14 首',
-    url: `${BASE_URL}/cd17.html`,
-    hint: '微信扫码看曲目讲解'
+function loadCards() {
+  const catalogPath = path.join(ROOT_DIR, 'docs', 'catalog.json');
+  const catalog = JSON.parse(fs.readFileSync(catalogPath, 'utf8'));
+  const cards = [
+    {
+      badge: '总目录',
+      badgeClass: 'badge-master',
+      title: '家里 CD 听歌导览',
+      sub: `全部 ${catalog.length} 张唱片一览 · 随时切换与跟歌`,
+      url: `${BASE_URL}/`,
+      hint: '贴在 CD 收纳包封面'
+    }
+  ];
+  for (const cd of catalog) {
+    const hasAnyLyric = cd.tracks.some(t => t.has_lyric);
+    cards.push({
+      badge: cd.num,
+      title: cd.title_cn,
+      sub: `${cd.artist} · ${cd.tracks.length} 首`,
+      url: `${BASE_URL}/${cd.slug}.html`,
+      hint: hasAnyLyric ? '微信扫码看曲目与歌词' : '微信扫码看曲目讲解'
+    });
   }
-];
+  return cards;
+}
 
 async function main() {
+  const CARDS = loadCards();
   const cardHtmlList = [];
   for (const card of CARDS) {
     const svg = await QRCode.toString(card.url, {

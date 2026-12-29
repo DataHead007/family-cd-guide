@@ -28,10 +28,25 @@ from cd_data_part3 import CDS_PART3
 from cd_data_part4 import CDS_PART4
 from cd_data_part5 import CDS_PART5
 
-ALL_CDS = CDS_PART1 + CDS_PART2 + CDS_PART3 + CDS_PART4 + CDS_PART5
+GUIDE_DIR = Path("/Users/zk.he/.gemini/antigravity/scratch/family-cd-guide")
 STAGE = Path("/Users/zk.he/Desktop/CD 收藏/_待刻录准备区")
 BEATLES_DIR = Path("/Users/zk.he/Desktop/CD 收藏/The Beatles - 1 (Rip)")
-OUT_DIR = Path("/Users/zk.he/.gemini/antigravity/scratch/family-cd-guide/docs")
+OUT_DIR = GUIDE_DIR / "docs"
+FP_CACHE_DIR = GUIDE_DIR / "fp_cache"
+CUSTOM_CDS_FILE = GUIDE_DIR / "custom_cds.json"
+
+def load_all_cds():
+    cds = list(CDS_PART1 + CDS_PART2 + CDS_PART3 + CDS_PART4 + CDS_PART5)
+    if CUSTOM_CDS_FILE.exists():
+        try:
+            extra = json.loads(CUSTOM_CDS_FILE.read_text(encoding="utf-8"))
+            if isinstance(extra, list):
+                cds.extend(extra)
+        except Exception as e:
+            print(f"Warning: failed to load custom_cds.json: {e}", flush=True)
+    return cds
+
+ALL_CDS = load_all_cds()
 
 # V4 Ultra-Fast DSP constants — MUST match browser shazam.js identically!
 SR = 8000
@@ -186,41 +201,73 @@ def extract_hashes(samples: np.ndarray, max_peaks_per_frame=DB_MAX_PEAKS_PER_FRA
                 break
     return hashes, times
 
-def main():
+def build_cd_cache(cd):
+    slug = cd["slug"]
+    cd_tracks = cd["tracks"]
+    if slug in SOURCE_MAP:
+        kind, src = SOURCE_MAP[slug]
+    else:
+        asrc = cd.get("audio_source") or {}
+        kind = asrc.get("kind", "wavs")
+        src = Path(asrc.get("path", ""))
+    if not src.exists():
+        raise FileNotFoundError(f"Audio source not found for {slug}: {src}")
+
+    print(f"Extracting V4 fingerprints for {cd['num']} ({slug}, {len(cd_tracks)} tracks)...", flush=True)
+    track_audios = []
+    if kind == "wavs":
+        wavs = sorted(src.glob("*.wav"))
+        assert len(wavs) == len(cd_tracks), f"{slug}: {len(wavs)} wavs vs {len(cd_tracks)} tracks"
+        for w in wavs:
+            track_audios.append(decode_audio_8k(w))
+    elif kind == "cue":
+        audio_path, starts = parse_cue_tracks(src)
+        assert len(starts) == len(cd_tracks)
+        full = decode_audio_8k(audio_path)
+        for i, st in enumerate(starts):
+            s_idx = int(st * SR)
+            e_idx = int(starts[i + 1] * SR) if i + 1 < len(starts) else len(full)
+            track_audios.append(full[s_idx:e_idx])
+    elif kind == "toc":
+        bin_path, ranges = parse_toc_tracks(src)
+        assert len(ranges) == len(cd_tracks)
+        full = decode_audio_8k(bin_path, raw_fmt="s16be")
+        for st, en in ranges:
+            track_audios.append(full[int(st * SR):int(en * SR)])
+
+    all_h, all_lt, all_t = [], [], []
+    for lt, samples in enumerate(track_audios):
+        hs, ts = extract_hashes(samples)
+        if hs:
+            all_h.extend(hs)
+            all_lt.extend([lt] * len(hs))
+            all_t.extend(ts)
+
+    FP_CACHE_DIR.mkdir(parents=True, exist_ok=True)
+    cache_path = FP_CACHE_DIR / f"{slug}.npz"
+    h_arr = np.array(all_h, dtype=np.uint32)
+    lt_arr = np.array(all_lt, dtype=np.uint16)
+    t_arr = np.array(all_t, dtype=np.uint16)
+    np.savez_compressed(cache_path, hashes=h_arr, local_tids=lt_arr, times=t_arr)
+    print(f"Cached {cache_path.name}: {len(h_arr)} hashes", flush=True)
+    return h_arr, lt_arr, t_arr
+
+def main(force_slugs=None):
     t0 = time.time()
+    force_set = set(force_slugs or [])
+    cds = load_all_cds()
+    FP_CACHE_DIR.mkdir(parents=True, exist_ok=True)
+
     meta_tracks = []
-    bucket_entries = [[] for _ in range(NUM_BUCKETS)]
+    all_h_parts = []
+    all_packed_parts = []
     total_hashes = 0
 
-    for cd in ALL_CDS:
+    for cd in cds:
         slug = cd["slug"]
-        kind, src = SOURCE_MAP[slug]
         cd_tracks = cd["tracks"]
-        print(f"Processing {cd['num']} ({slug}, {len(cd_tracks)} tracks)...", flush=True)
-
-        track_audios = []
-        if kind == "wavs":
-            wavs = sorted(src.glob("*.wav"))
-            assert len(wavs) == len(cd_tracks)
-            for w in wavs:
-                track_audios.append(decode_audio_8k(w))
-        elif kind == "cue":
-            audio_path, starts = parse_cue_tracks(src)
-            assert len(starts) == len(cd_tracks)
-            full = decode_audio_8k(audio_path)
-            for i, st in enumerate(starts):
-                s_idx = int(st * SR)
-                e_idx = int(starts[i + 1] * SR) if i + 1 < len(starts) else len(full)
-                track_audios.append(full[s_idx:e_idx])
-        elif kind == "toc":
-            bin_path, ranges = parse_toc_tracks(src)
-            assert len(ranges) == len(cd_tracks)
-            full = decode_audio_8k(bin_path, raw_fmt="s16be")
-            for st, en in ranges:
-                track_audios.append(full[int(st * SR):int(en * SR)])
-
-        for item, samples in zip(cd_tracks, track_audios):
-            track_id = len(meta_tracks)
+        base_tid = len(meta_tracks)
+        for item in cd_tracks:
             num, cn, en = item[0], item[1], item[2]
             meta_tracks.append({
                 "slug": slug,
@@ -231,30 +278,43 @@ def main():
                 "en": en,
                 "color": cd["color"],
             })
-            hs, ts = extract_hashes(samples)
-            for h, t1 in zip(hs, ts):
-                packed = (track_id << 15) | (t1 & 0x7FFF)
-                bucket_entries[h].append(packed)
-            total_hashes += len(hs)
 
-    # Byte-plane planar layout + gzip + 4 parallel chunks (~11 MB total, 4x faster download!)
-    p0 = bytearray()
-    p1 = bytearray()
-    p2 = bytearray()
-    counts = np.zeros(NUM_BUCKETS, dtype=np.uint16)
-    kept_hashes = 0
-    for h in range(NUM_BUCKETS):
-        entries = bucket_entries[h]
-        if not entries or len(entries) > 4000:
-            continue
-        counts[h] = len(entries)
-        kept_hashes += len(entries)
-        for packed in entries:
-            p0.append(packed & 0xFF)
-            p1.append((packed >> 8) & 0xFF)
-            p2.append((packed >> 16) & 0xFF)
+        cache_path = FP_CACHE_DIR / f"{slug}.npz"
+        if cache_path.exists() and slug not in force_set:
+            z = np.load(cache_path)
+            h_arr = z["hashes"].astype(np.uint32)
+            lt_arr = z["local_tids"].astype(np.uint32)
+            t_arr = z["times"].astype(np.uint32)
+        else:
+            h_arr, lt_arr, t_arr = build_cd_cache(cd)
+            lt_arr = lt_arr.astype(np.uint32)
+            t_arr = t_arr.astype(np.uint32)
 
-    planar = b"FCP4" + struct.pack("<II", NUM_BUCKETS, kept_hashes) + counts.tobytes() + bytes(p0) + bytes(p1) + bytes(p2)
+        global_tids = base_tid + lt_arr
+        packed = (global_tids << 15) | (t_arr & 0x7FFF)
+        all_h_parts.append(h_arr)
+        all_packed_parts.append(packed)
+        total_hashes += len(h_arr)
+
+    # Vectorized bucket sort & cap at 4000 per bucket (blazing fast: ~1.5s for 6M hashes!)
+    all_h = np.concatenate(all_h_parts)
+    all_packed = np.concatenate(all_packed_parts)
+    order = np.argsort(all_h, kind="mergesort")
+    sh = all_h[order]
+    sp = all_packed[order]
+
+    raw_counts = np.bincount(sh, minlength=NUM_BUCKETS)
+    keep_bucket = (raw_counts > 0) & (raw_counts <= 4000)
+    counts = np.where(keep_bucket, raw_counts, 0).astype(np.uint16)
+    keep_mask = keep_bucket[sh]
+    kp = sp[keep_mask]
+    kept_hashes = len(kp)
+
+    p0 = (kp & 0xFF).astype(np.uint8).tobytes()
+    p1 = ((kp >> 8) & 0xFF).astype(np.uint8).tobytes()
+    p2 = ((kp >> 16) & 0xFF).astype(np.uint8).tobytes()
+
+    planar = b"FCP4" + struct.pack("<II", NUM_BUCKETS, kept_hashes) + counts.tobytes() + p0 + p1 + p2
     gz = gzip.compress(planar, compresslevel=6)
     n_chunks = 4
     chunk_sz = math.ceil(len(gz) / n_chunks)
@@ -265,8 +325,9 @@ def main():
     meta_path.write_text(json.dumps(meta_tracks, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 
     elapsed = time.time() - t0
-    print(f"V4 DONE in {elapsed:.1f}s! Tracks: {len(meta_tracks)}, Hashes kept: {kept_hashes}/{total_hashes} ({kept_hashes*100/max(1,total_hashes):.1f}%), "
-          f"4x gzipped chunks total: {len(gz) / 1024 / 1024:.2f} MB")
+    print(f"V4 INCREMENTAL DONE in {elapsed:.1f}s! CDs: {len(cds)}, Tracks: {len(meta_tracks)}, "
+          f"Hashes kept: {kept_hashes}/{total_hashes} ({kept_hashes*100/max(1,total_hashes):.1f}%), "
+          f"4x gzipped chunks total: {len(gz) / 1024 / 1024:.2f} MB", flush=True)
 
 if __name__ == "__main__":
     main()
