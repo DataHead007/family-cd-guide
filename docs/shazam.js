@@ -586,6 +586,141 @@
     }
     .shazam-act-primary { background: #8c3b2b; color: #fff; }
     .shazam-act-sec { background: #f0ece6; color: #333; }
+    .af-lr-btn {
+      border: none; background: rgba(74, 222, 128, 0.22); color: #bbf7d0;
+      padding: 6px 11px; border-radius: 99px; font-size: 12.5px; font-weight: 700;
+      cursor: pointer; flex-shrink: 0; white-space: nowrap;
+    }
+
+    /* Full-Screen Living Room Hi-Fi Companion Stage */
+    .lr-stage {
+      position: fixed; inset: 0; z-index: 1200;
+      --lr-accent: #8c3b2b;
+      --lr-fs: 21px;
+      background:
+        radial-gradient(circle at 18% 22%, color-mix(in srgb, var(--lr-accent) 42%, transparent), transparent 55%),
+        radial-gradient(circle at 82% 78%, color-mix(in srgb, var(--lr-accent) 26%, transparent), transparent 55%),
+        #0d0f14;
+      color: #f5f5f7;
+      display: none; flex-direction: column;
+      overflow: hidden;
+      transition: background 0.8s ease;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", sans-serif;
+    }
+    .lr-stage.open { display: flex; }
+    .lr-top {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: max(14px, env(safe-area-inset-top)) 20px 12px;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      flex-shrink: 0;
+    }
+    .lr-pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.1);
+      padding: 6px 13px; border-radius: 99px; font-size: 13px; font-weight: 600;
+      color: rgba(255,255,255,0.92); min-width: 0;
+    }
+    .lr-pill-txt { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .lr-ctrls { display: flex; align-items: center; gap: 7px; flex-shrink: 0; }
+    .lr-btn {
+      border: 1px solid rgba(255,255,255,0.16); background: rgba(255,255,255,0.08);
+      color: #fff; padding: 6px 11px; border-radius: 99px;
+      font-size: 12.5px; font-weight: 600; cursor: pointer;
+    }
+    .lr-btn:active { transform: scale(0.95); }
+    .lr-btn.exit { background: rgba(255, 90, 90, 0.22); border-color: rgba(255, 110, 110, 0.35); }
+    .lr-body {
+      flex: 1; min-height: 0;
+      display: grid; grid-template-columns: 1fr;
+      gap: 20px; padding: 20px 22px max(22px, env(safe-area-inset-bottom));
+      overflow-y: auto; -webkit-overflow-scrolling: touch;
+      max-width: 1280px; width: 100%; margin: 0 auto;
+    }
+    @media (min-width: 820px) {
+      .lr-body {
+        grid-template-columns: minmax(300px, 40%) 1fr;
+        gap: 36px; padding: 28px 40px 32px;
+        overflow: hidden;
+      }
+      .lr-left { display: flex; flex-direction: column; justify-content: center; overflow-y: auto; }
+      .lr-right { overflow-y: auto; padding-right: 10px; }
+    }
+    .lr-disc-wrap {
+      display: flex; align-items: center; gap: 18px; margin-bottom: 16px;
+    }
+    @media (min-width: 820px) {
+      .lr-disc-wrap { flex-direction: column; align-items: flex-start; gap: 20px; }
+    }
+    .lr-disc {
+      width: 92px; height: 92px; border-radius: 50%; flex-shrink: 0;
+      background:
+        radial-gradient(circle at center, #111318 0 11%, var(--lr-accent) 11% 34%, #1e2028 34% 36%, #14161c 36% 100%);
+      box-shadow: 0 12px 34px rgba(0,0,0,0.55), inset 0 0 0 2px rgba(255,255,255,0.12);
+      position: relative; display: flex; align-items: center; justify-content: center;
+      animation: lrSpin 18s linear infinite;
+    }
+    @media (min-width: 820px) {
+      .lr-disc { width: 210px; height: 210px; }
+    }
+    .lr-disc::after {
+      content: ""; position: absolute; inset: 4px; border-radius: 50%;
+      background: conic-gradient(from 30deg, transparent 0 40deg, rgba(255,255,255,0.12) 65deg, transparent 95deg 220deg, rgba(255,255,255,0.09) 245deg, transparent 275deg);
+      pointer-events: none;
+    }
+    .lr-disc-tag {
+      position: relative; z-index: 2; font-size: 11px; font-weight: 800;
+      color: rgba(255,255,255,0.92); letter-spacing: 0.04em;
+      text-shadow: 0 1px 4px rgba(0,0,0,0.6);
+    }
+    @media (min-width: 820px) { .lr-disc-tag { font-size: 16px; } }
+    @keyframes lrSpin { to { transform: rotate(360deg); } }
+    .lr-meta-col { min-width: 0; }
+    .lr-cd-badge {
+      display: inline-block; font-size: 12.5px; font-weight: 700;
+      color: rgba(255,255,255,0.88);
+      background: color-mix(in srgb, var(--lr-accent) 55%, rgba(255,255,255,0.12));
+      padding: 4px 11px; border-radius: 99px; margin-bottom: 8px;
+    }
+    .lr-song-cn {
+      font-size: clamp(24px, 4.4vw, 42px); font-weight: 800; line-height: 1.22;
+      letter-spacing: -0.02em; color: #fff; margin: 0;
+    }
+    .lr-song-en {
+      font-size: clamp(13px, 1.8vw, 17px); color: rgba(255,255,255,0.62);
+      margin-top: 4px;
+    }
+    .lr-desc-box {
+      background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.09);
+      border-radius: 16px; padding: 14px 16px; margin-top: 14px;
+      font-size: 15px; line-height: 1.7; color: rgba(255,255,255,0.86);
+    }
+    .lr-desc-label {
+      font-size: 11.5px; font-weight: 700; letter-spacing: 0.06em;
+      color: rgba(255,255,255,0.5); margin-bottom: 6px; text-transform: uppercase;
+    }
+    .lr-right {
+      background: rgba(255,255,255,0.045); border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 20px; padding: 20px 22px;
+    }
+    .lr-lyric-text {
+      white-space: pre-wrap; word-break: break-word;
+      font-size: var(--lr-fs); line-height: 1.9; font-weight: 500;
+      color: rgba(255,255,255,0.93); margin: 0;
+    }
+    .lr-quotes { margin-bottom: 18px; padding-bottom: 14px; border-bottom: 1px solid rgba(255,255,255,0.1); }
+    .lr-q-item { margin-bottom: 10px; }
+    .lr-q-en { font-size: 0.86em; color: rgba(255,255,255,0.62); font-style: italic; }
+    .lr-q-cn { font-size: 0.96em; color: #fff; font-weight: 600; margin-top: 2px; }
+    .lr-fade { animation: lrFadeIn 0.45s ease; }
+    @keyframes lrFadeIn { from { opacity: 0.15; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+    .lr-banner-btn {
+      width: 100%; border: none; margin-bottom: 14px;
+      background: linear-gradient(135deg, #161923, #2b2129);
+      color: #fff; border-radius: 16px; padding: 13px 16px;
+      cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      text-align: left; box-shadow: 0 6px 20px rgba(15, 18, 28, 0.22);
+    }
+    .lr-banner-btn:active { transform: scale(0.985); }
   `;
 
   function injectUI() {
@@ -622,9 +757,140 @@
         <div id="afStatus">自动跟歌监听中…</div>
         <div id="afSub" class="af-sub">保持亮屏，换歌后自动跳转并高亮曲目</div>
       </div>
+      <button id="afLrBtn" class="af-lr-btn" type="button">📺 客厅屏</button>
       <button id="afStopBtn" class="af-stop" type="button">停止</button>
     `;
     document.body.appendChild(afDock);
+
+    // Full-screen Living Room Companion Stage
+    const lrStage = document.createElement('div');
+    lrStage.className = 'lr-stage';
+    lrStage.id = 'lrStage';
+    lrStage.innerHTML = `
+      <div class="lr-top">
+        <div class="lr-pill">
+          <span class="af-dot"></span>
+          <span id="lrPillTxt" class="lr-pill-txt">客厅自动跟歌中 · 换歌自动切页</span>
+        </div>
+        <div class="lr-ctrls">
+          <button id="lrFsDown" class="lr-btn" type="button" title="缩小歌词">A-</button>
+          <button id="lrFsUp" class="lr-btn" type="button" title="放大歌词">A+</button>
+          <button id="lrFullBtn" class="lr-btn" type="button">全屏</button>
+          <button id="lrExitBtn" class="lr-btn exit" type="button">退出</button>
+        </div>
+      </div>
+      <div class="lr-body">
+        <div class="lr-left">
+          <div class="lr-disc-wrap">
+            <div class="lr-disc"><span id="lrDiscTag" class="lr-disc-tag">CD</span></div>
+            <div class="lr-meta-col">
+              <div id="lrCdBadge" class="lr-cd-badge">等待音乐响起…</div>
+              <h2 id="lrSongCn" class="lr-song-cn">客厅 CD 伴侣屏</h2>
+              <div id="lrSongEn" class="lr-song-en">将手机或 iPad 立在音箱旁，播放 CD 后 1.5～3 秒自动显示曲目与歌词</div>
+            </div>
+          </div>
+          <div id="lrDescBox" class="lr-desc-box" style="display:none;">
+            <div class="lr-desc-label">曲目赏析</div>
+            <div id="lrDescTxt"></div>
+          </div>
+        </div>
+        <div id="lrRight" class="lr-right">
+          <div id="lrRightLabel" class="lr-desc-label">完整歌词 / 唱片故事</div>
+          <div id="lrQuotes" class="lr-quotes" style="display:none;"></div>
+          <div id="lrLyricText" class="lr-lyric-text">正在聆听客厅音响……\n\n• 保持手机/iPad 亮屏，换歌后约 1.5～3 秒自动切换曲目与歌词\n• 支持夜间极小音量与嘈杂客厅环境\n• 点击右上角 A- / A+ 可随时调节大字号</div>
+        </div>
+      </div>
+    `;
+    document.body.appendChild(lrStage);
+
+    let lrFontSize = parseInt(localStorage.getItem('cd_lr_fs') || '21', 10);
+    function applyLrFs() {
+      lrFontSize = Math.max(15, Math.min(34, lrFontSize));
+      lrStage.style.setProperty('--lr-fs', lrFontSize + 'px');
+      localStorage.setItem('cd_lr_fs', String(lrFontSize));
+    }
+    applyLrFs();
+    document.getElementById('lrFsDown').onclick = () => { lrFontSize -= 2; applyLrFs(); };
+    document.getElementById('lrFsUp').onclick = () => { lrFontSize += 2; applyLrFs(); };
+    document.getElementById('lrFullBtn').onclick = () => {
+      try {
+        if (!document.fullscreenElement && lrStage.requestFullscreen) lrStage.requestFullscreen();
+        else if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen();
+      } catch (_) {}
+    };
+    document.getElementById('lrExitBtn').onclick = () => {
+      try { if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen(); } catch (_) {}
+      lrStage.classList.remove('open');
+      document.body.style.overflow = '';
+    };
+    document.getElementById('afLrBtn').onclick = () => openLivingRoomStage();
+
+    function syncLivingRoomTrack(trackMeta) {
+      if (!trackMeta) return;
+      lrStage.style.setProperty('--lr-accent', trackMeta.color || '#8c3b2b');
+      document.getElementById('lrDiscTag').textContent = trackMeta.cd_num || 'CD';
+      document.getElementById('lrCdBadge').textContent = `${trackMeta.cd_num} · 第 ${trackMeta.num} 首 · ${trackMeta.cd_title}`;
+      document.getElementById('lrSongCn').textContent = trackMeta.cn;
+      document.getElementById('lrSongEn').textContent = trackMeta.en || '';
+      document.getElementById('lrPillTxt').textContent = `正在聆听 · ${trackMeta.cd_num} #${trackMeta.num}《${trackMeta.cn}》`;
+
+      // Extract rich description, quotes & full lyrics straight from the seamlessly loaded CD DOM
+      const card = document.getElementById(`track-${trackMeta.num}`);
+      const descEl = card ? card.querySelector('.track-desc') : null;
+      const descTxt = descEl ? descEl.textContent.trim() : '';
+      const descBox = document.getElementById('lrDescBox');
+      if (descTxt) {
+        descBox.style.display = '';
+        document.getElementById('lrDescTxt').textContent = descTxt;
+      } else {
+        descBox.style.display = 'none';
+      }
+
+      const qBox = document.getElementById('lrQuotes');
+      const quoteItems = card ? Array.from(card.querySelectorAll('.quote-item')) : [];
+      if (quoteItems.length) {
+        qBox.style.display = '';
+        qBox.innerHTML = quoteItems.map(qi => {
+          const en = qi.querySelector('.quote-en')?.textContent || '';
+          const cn = qi.querySelector('.quote-cn')?.textContent || '';
+          return `<div class="lr-q-item"><div class="lr-q-en">${en}</div><div class="lr-q-cn">${cn}</div></div>`;
+        }).join('');
+      } else {
+        qBox.style.display = 'none';
+        qBox.innerHTML = '';
+      }
+
+      const fullLyrEl = card ? card.querySelector('.full-lyric-text') : null;
+      const lyrEl = document.getElementById('lrLyricText');
+      const rLabel = document.getElementById('lrRightLabel');
+      const rightPanel = document.getElementById('lrRight');
+      if (fullLyrEl && fullLyrEl.textContent.trim()) {
+        rLabel.textContent = '🎵 完整歌词';
+        lyrEl.textContent = fullLyrEl.textContent.trim();
+      } else {
+        // Instrumental / classical: show warm album story + highlights
+        const introTexts = Array.from(document.querySelectorAll('.intro-card .intro-block'))
+          .map(b => {
+            const lb = b.querySelector('.intro-label')?.textContent?.trim() || '';
+            const tx = b.querySelector('.intro-text')?.textContent?.trim() || '';
+            return lb && tx ? `【${lb}】\n${tx}` : tx;
+          }).filter(Boolean);
+        rLabel.textContent = '🎻 唱片背景与聆听赏析（纯音乐）';
+        lyrEl.textContent = introTexts.length ? introTexts.join('\n\n') : (descTxt || '请静静享受这段无损音乐。');
+      }
+      rightPanel.scrollTop = 0;
+      rightPanel.classList.remove('lr-fade');
+      void rightPanel.offsetWidth;
+      rightPanel.classList.add('lr-fade');
+    }
+
+    function openLivingRoomStage() {
+      lrStage.classList.add('open');
+      document.body.style.overflow = 'hidden';
+      if (mode !== 'autofollow') {
+        toggleAutoFollow(true);
+      }
+    }
 
     let activeStream = null;
     let activeCtx = null;
@@ -810,11 +1076,12 @@
       }
     }
 
-    async function toggleAutoFollow() {
-      if (mode === 'autofollow') {
+    async function toggleAutoFollow(forceStart) {
+      if (mode === 'autofollow' && !forceStart) {
         stopAllAudio();
         return;
       }
+      if (mode === 'autofollow' && forceStart) return;
       stopAllAudio();
       mode = 'autofollow';
       lastAutoKey = null;
@@ -822,12 +1089,17 @@
       document.querySelectorAll('[data-autofollow-trigger]').forEach(b => b.classList.add('af-on'));
       const statusEl = document.getElementById('afStatus');
       const subEl = document.getElementById('afSub');
+      const lrPill = document.getElementById('lrPillTxt');
       statusEl.textContent = '正在启动自动跟歌模式…';
       subEl.textContent = '首次加载声纹库并打开麦克风…';
+      if (lrPill) lrPill.textContent = '正在启动客厅自动跟歌…';
 
       try {
         const [db, mic] = await Promise.all([
-          loadDB((txt) => { subEl.textContent = txt; }),
+          loadDB((txt) => {
+            subEl.textContent = txt;
+            if (lrPill) lrPill.textContent = txt;
+          }),
           openMicStream()
         ]);
         if (mode !== 'autofollow') {
@@ -860,6 +1132,7 @@
 
         statusEl.textContent = '🔄 自动跟歌监听中…';
         subEl.textContent = '把手机亮屏放在音箱旁，换歌后自动跳转定位';
+        if (lrPill) lrPill.textContent = '客厅自动跟歌中 · 等待音乐响起…';
 
         activeTimer = setInterval(async () => {
           if (mode !== 'autofollow') return;
@@ -894,6 +1167,7 @@
             if (key !== lastAutoKey) {
               lastAutoKey = key;
               await navigateSeamless(hitTrack.slug, hitTrack.num);
+              syncLivingRoomTrack(hitTrack);
             }
           }
         }, 900);
@@ -908,8 +1182,10 @@
     document.addEventListener('click', (e) => {
       if (e.target.closest('[data-shazam-trigger]')) {
         startOnce();
+      } else if (e.target.closest('[data-livingroom-trigger]')) {
+        openLivingRoomStage();
       } else if (e.target.closest('[data-autofollow-trigger]')) {
-        toggleAutoFollow();
+        toggleAutoFollow(false);
       }
     });
     // Silently pre-warm V4 fingerprint DB in the background so first tap is instant

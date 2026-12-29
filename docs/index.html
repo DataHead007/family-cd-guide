@@ -2,7 +2,12 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<link rel="manifest" href="./manifest.json" />
+<link rel="apple-touch-icon" href="./icon-192.png" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="theme-color" content="#12141a" />
 <title>家庭 CD 收藏导览</title>
 <style>
   :root {
@@ -376,6 +381,13 @@
       <span class="shazam-banner-ico" aria-hidden="true">📡</span>
     </button>
   </div>
+  <button class="lr-banner-btn" type="button" data-livingroom-trigger>
+    <div>
+      <div class="shazam-banner-title">📺 开启「客厅全屏跟歌歌词屏」</div>
+      <div class="shazam-banner-sub">把手机或 iPad 立在 CD 机旁 · 深色护眼大字 + 自动旋转唱片 + 换歌自动翻歌词</div>
+    </div>
+    <span class="shazam-banner-ico" aria-hidden="true">💿</span>
+  </button>
   <div class="intro-card" style="margin-bottom:16px; --accent-c:#8c3b2b;">
     <div class="intro-label">使用说明</div>
     <p class="intro-text">点击下方任意一张 CD，即可查看详细的唱片背景故事、聆听小贴士以及每一首曲目的中文赏析；曲目编号与客厅 CD 机屏幕显示完全一致。也可以直接在下方搜索框里找某首歌在第几张盘。</p>
@@ -633,6 +645,6 @@
 })();
 </script>
 
-<script src="./shazam.js?v=7"></script>
+<script src="./shazam.js?v=8"></script>
 </body>
 </html>
