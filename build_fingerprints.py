@@ -108,7 +108,7 @@ def parse_toc_tracks(toc_path: Path):
         tracks.append((st, st + ln))
     return toc_path.parent / bin_name, tracks
 
-def extract_hashes(samples: np.ndarray, max_peaks_per_frame=DB_MAX_PEAKS_PER_FRAME, fan_out=DB_FAN_OUT):
+def _extract_from_samples(samples: np.ndarray, max_peaks_per_frame: int, fan_out: int, v_thr: float, p_thr: float):
     n = len(samples)
     if n < N_FFT * 3:
         return [], []
@@ -139,7 +139,7 @@ def extract_hashes(samples: np.ndarray, max_peaks_per_frame=DB_MAX_PEAKS_PER_FRA
         for b in range(n_bands):
             v = band_vals[t, b]
             p = band_prom[t, b]
-            if v > 0.35 and p > 0.22 and v >= band_vals[t - 1, b] and v > band_vals[t + 1, b]:
+            if v > v_thr and p > p_thr and v >= band_vals[t - 1, b] and v > band_vals[t + 1, b]:
                 cands.append((p, int(BIN_TO_Q[band_bins[t, b]])))
         if not cands:
             continue
@@ -168,6 +168,22 @@ def extract_hashes(samples: np.ndarray, max_peaks_per_frame=DB_MAX_PEAKS_PER_FRA
             if paired >= fan_out:
                 break
     return hashes, times
+
+def extract_hashes(samples: np.ndarray, max_peaks_per_frame=DB_MAX_PEAKS_PER_FRAME, fan_out=DB_FAN_OUT, intro_boost=True):
+    """Extract V4 hashes across full track + high-density Intro Boost on the first 25 seconds!"""
+    hs, ts = _extract_from_samples(samples, max_peaks_per_frame, fan_out, v_thr=0.35, p_thr=0.22)
+    if intro_boost and len(samples) > SR * 8:
+        # First 25s: separate full-scale normalization + sensitive peak gates + 3x density
+        intro_seg = samples[:SR * 25]
+        ihs, its = _extract_from_samples(intro_seg, max_peaks_per_frame=3, fan_out=5, v_thr=0.20, p_thr=0.14)
+        # Deduplicate (h, t1) pairs so we only add genuinely new intro hashes
+        seen = set(zip(hs, ts))
+        for h, t1 in zip(ihs, its):
+            if (h, t1) not in seen:
+                seen.add((h, t1))
+                hs.append(h)
+                ts.append(t1)
+    return hs, ts
 
 def build_cd_cache(cd):
     slug = cd["slug"]
@@ -295,4 +311,8 @@ def main(force_slugs=None):
           f"4x gzipped chunks total: {len(gz) / 1024 / 1024:.2f} MB", flush=True)
 
 if __name__ == "__main__":
-    main()
+    import sys as _sys
+    force = [a for a in _sys.argv[1:] if a != "--force-all"]
+    if "--force-all" in _sys.argv[1:]:
+        force = [c["slug"] for c in load_all_cds()]
+    main(force_slugs=force)

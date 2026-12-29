@@ -264,20 +264,20 @@
     if (onProgress) dbProgressListeners.push(onProgress);
     if (dbLoading) return dbLoading;
     dbLoading = (async () => {
-      const CACHE_NAME = 'family-cd-fp-v4-gz';
+      const CACHE_NAME = 'family-cd-fp-v4-intro';
       const CHUNK_URLS = [
-        './fp_v4_0.dat?v=4',
-        './fp_v4_1.dat?v=4',
-        './fp_v4_2.dat?v=4',
-        './fp_v4_3.dat?v=4',
+        './fp_v4_0.dat?v=5',
+        './fp_v4_1.dat?v=5',
+        './fp_v4_2.dat?v=5',
+        './fp_v4_3.dat?v=5',
       ];
-      emitDbProgress('正在 4 通道加速下载声纹库（共 11 MB，首次下载后永久缓存）…');
+      emitDbProgress('正在 4 通道加速下载高精前奏版声纹库（首次下载后永久缓存）…');
 
       const chunkGot = [0, 0, 0, 0];
-      const chunkTot = [2880000, 2880000, 2880000, 2880000];
+      const chunkTot = [3200000, 3200000, 3200000, 3200000];
       let lastEmit = 0;
 
-      const metaPromise = fetchCachedBytes('./fp_meta.json?v=4', null, CACHE_NAME)
+      const metaPromise = fetchCachedBytes('./fp_meta.json?v=5', null, CACHE_NAME)
         .then(u8 => JSON.parse(new TextDecoder().decode(u8)));
 
       const chunkPromises = CHUNK_URLS.map((url, idx) =>
@@ -635,6 +635,9 @@
       border-bottom: 1px solid rgba(255,255,255,0.08);
       flex-shrink: 0;
     }
+    @media (min-width: 820px) {
+      .lr-top { padding: max(38px, calc(env(safe-area-inset-top) + 22px)) 28px 14px; }
+    }
     .lr-pill {
       display: inline-flex; align-items: center; gap: 8px;
       background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.1);
@@ -673,15 +676,28 @@
       .lr-disc-wrap { flex-direction: column; align-items: flex-start; gap: 20px; }
     }
     .lr-disc {
-      width: 92px; height: 92px; border-radius: 50%; flex-shrink: 0;
+      width: 96px; height: 96px; border-radius: 50%; flex-shrink: 0;
       background:
-        radial-gradient(circle at center, #111318 0 11%, var(--lr-accent) 11% 34%, #1e2028 34% 36%, #14161c 36% 100%);
-      box-shadow: 0 12px 34px rgba(0,0,0,0.55), inset 0 0 0 2px rgba(255,255,255,0.12);
+        radial-gradient(circle at center, #111318 0 11%, var(--lr-accent) 11% 36%, #1e2028 36% 38%, #14161c 38% 100%);
+      box-shadow: 0 14px 38px rgba(0,0,0,0.6), inset 0 0 0 2px rgba(255,255,255,0.14);
       position: relative; display: flex; align-items: center; justify-content: center;
-      animation: lrSpin 18s linear infinite;
+      overflow: hidden;
+      animation: lrSpin 20s linear infinite;
     }
     @media (min-width: 820px) {
-      .lr-disc { width: 210px; height: 210px; }
+      .lr-disc { width: 224px; height: 224px; }
+    }
+    .lr-disc-art {
+      position: absolute; inset: 14%; width: 72%; height: 72%;
+      border-radius: 50%; object-fit: cover; z-index: 1;
+      box-shadow: 0 0 0 3px rgba(17,19,24,0.85), 0 0 0 5px rgba(255,255,255,0.12);
+      display: none;
+    }
+    .lr-disc-art.show { display: block; }
+    .lr-disc-hole {
+      position: absolute; width: 14%; height: 14%; border-radius: 50%;
+      background: #101218; z-index: 3;
+      box-shadow: 0 0 0 2px rgba(255,255,255,0.22);
     }
     .lr-disc::after {
       content: ""; position: absolute; inset: 4px; border-radius: 50%;
@@ -828,7 +844,11 @@
       <div class="lr-body">
         <div class="lr-left">
           <div class="lr-disc-wrap">
-            <div class="lr-disc"><span id="lrDiscTag" class="lr-disc-tag">CD</span></div>
+            <div class="lr-disc">
+              <img id="lrDiscArt" class="lr-disc-art" alt="" />
+              <span id="lrDiscTag" class="lr-disc-tag">CD</span>
+              <span class="lr-disc-hole"></span>
+            </div>
             <div class="lr-meta-col">
               <div id="lrCdBadge" class="lr-cd-badge">等待音乐响起…</div>
               <h2 id="lrSongCn" class="lr-song-cn">客厅 CD 伴侣屏</h2>
@@ -944,7 +964,14 @@
     function syncLivingRoomTrack(trackMeta, posSec) {
       if (!trackMeta) return;
       lrStage.style.setProperty('--lr-accent', trackMeta.color || '#8c3b2b');
-      document.getElementById('lrDiscTag').textContent = trackMeta.cd_num || 'CD';
+      const discArt = document.getElementById('lrDiscArt');
+      const discTag = document.getElementById('lrDiscTag');
+      if (discArt) {
+        discArt.onload = () => { discArt.classList.add('show'); if (discTag) discTag.style.display = 'none'; };
+        discArt.onerror = () => { discArt.classList.remove('show'); if (discTag) discTag.style.display = ''; };
+        discArt.src = `./covers/${trackMeta.slug}.jpg`;
+      }
+      if (discTag) discTag.textContent = trackMeta.cd_num || 'CD';
       document.getElementById('lrCdBadge').textContent = `${trackMeta.cd_num} · 第 ${trackMeta.num} 首 · ${trackMeta.cd_title}`;
       document.getElementById('lrSongCn').textContent = trackMeta.cn;
       document.getElementById('lrSongEn').textContent = trackMeta.en || '';
