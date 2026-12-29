@@ -10,7 +10,9 @@ Key V3 upgrades:
   keeping >98% of all hashes (zero loss of Jay Chou vocal/piano/rap peaks!).
 - Compact binary CSR: uint16 counts (512 KB) + 3-byte postings (~4.5 MB).
 """
+import gzip
 import json
+import math
 import re
 import struct
 import subprocess
@@ -235,9 +237,11 @@ def main():
                 bucket_entries[h].append(packed)
             total_hashes += len(hs)
 
-    # uint16 counts with high cap (4000) -> keeps high-density short-window hashes!
+    # Byte-plane planar layout + gzip + 4 parallel chunks (~11 MB total, 4x faster download!)
+    p0 = bytearray()
+    p1 = bytearray()
+    p2 = bytearray()
     counts = np.zeros(NUM_BUCKETS, dtype=np.uint16)
-    postings_bytes = bytearray()
     kept_hashes = 0
     for h in range(NUM_BUCKETS):
         entries = bucket_entries[h]
@@ -246,23 +250,23 @@ def main():
         counts[h] = len(entries)
         kept_hashes += len(entries)
         for packed in entries:
-            postings_bytes.append(packed & 0xFF)
-            postings_bytes.append((packed >> 8) & 0xFF)
-            postings_bytes.append((packed >> 16) & 0xFF)
+            p0.append(packed & 0xFF)
+            p1.append((packed >> 8) & 0xFF)
+            p2.append((packed >> 16) & 0xFF)
 
-    bin_path = OUT_DIR / "fingerprints.bin"
-    with bin_path.open("wb") as f:
-        f.write(b"FCD4")  # V4 Ultra-Fast Magic
-        f.write(struct.pack("<II", NUM_BUCKETS, kept_hashes))
-        f.write(counts.tobytes())
-        f.write(postings_bytes)
+    planar = b"FCP4" + struct.pack("<II", NUM_BUCKETS, kept_hashes) + counts.tobytes() + bytes(p0) + bytes(p1) + bytes(p2)
+    gz = gzip.compress(planar, compresslevel=6)
+    n_chunks = 4
+    chunk_sz = math.ceil(len(gz) / n_chunks)
+    for idx in range(n_chunks):
+        (OUT_DIR / f"fp_v4_{idx}.dat").write_bytes(gz[idx * chunk_sz : (idx + 1) * chunk_sz])
 
     meta_path = OUT_DIR / "fp_meta.json"
     meta_path.write_text(json.dumps(meta_tracks, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 
     elapsed = time.time() - t0
     print(f"V4 DONE in {elapsed:.1f}s! Tracks: {len(meta_tracks)}, Hashes kept: {kept_hashes}/{total_hashes} ({kept_hashes*100/max(1,total_hashes):.1f}%), "
-          f"fingerprints.bin: {bin_path.stat().st_size / 1024 / 1024:.2f} MB")
+          f"4x gzipped chunks total: {len(gz) / 1024 / 1024:.2f} MB")
 
 if __name__ == "__main__":
     main()

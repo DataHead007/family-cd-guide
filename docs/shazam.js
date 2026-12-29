@@ -204,57 +204,59 @@
     }
   }
 
-  async function readBufferWithProgress(res, label) {
-    const total = parseInt(res.headers.get('content-length') || '0', 10);
-    if (!res.body || !res.body.getReader) {
-      return res.arrayBuffer();
-    }
-    const reader = res.body.getReader();
-    const parts = [];
-    let received = 0;
-    let lastEmit = 0;
-    while (true) {
-      const { done, value } = await reader.read();
-      if (done) break;
-      parts.push(value);
-      received += value.byteLength;
-      const now = Date.now();
-      if (now - lastEmit > 250) {
-        lastEmit = now;
-        const mb = (received / 1048576).toFixed(1);
-        if (total > 0) {
-          const pct = Math.min(99, Math.round((received / total) * 100));
-          const totMb = (total / 1048576).toFixed(1);
-          emitDbProgress(`${label} ${pct}%（${mb} / ${totMb} MB，首次下载后永久缓存）`);
-        } else {
-          emitDbProgress(`${label} ${mb} MB（首次下载后永久缓存）`);
-        }
-      }
-    }
-    const merged = new Uint8Array(received);
-    let pos = 0;
-    for (const p of parts) { merged.set(p, pos); pos += p.byteLength; }
-    return merged.buffer;
-  }
-
-  async function fetchCached(url) {
-    const CACHE_NAME = 'family-cd-fp-v4';
+  async function fetchCachedBytes(url, onBytes, cacheName) {
     if ('caches' in window) {
       try {
-        const cache = await caches.open(CACHE_NAME);
+        const cache = await caches.open(cacheName);
         const hit = await cache.match(url);
-        if (hit && hit.ok) return { res: hit, fromCache: true };
-        const res = await fetch(url);
-        if (res.ok) {
-          cache.put(url, res.clone()).catch(() => {});
-          caches.keys().then(keys => keys.forEach(k => {
-            if (k.startsWith('family-cd-fp-') && k !== CACHE_NAME) caches.delete(k);
-          })).catch(() => {});
+        if (hit && hit.ok) {
+          const buf = new Uint8Array(await hit.arrayBuffer());
+          if (onBytes) onBytes(buf.byteLength, buf.byteLength, true);
+          return buf;
         }
-        return { res, fromCache: false };
+        const res = await fetch(url);
+        if (!res.ok) throw new Error('声纹库加载失败，请检查网络');
+        const total = parseInt(res.headers.get('content-length') || '0', 10);
+        let bytes;
+        if (res.body && res.body.getReader) {
+          const reader = res.body.getReader();
+          const parts = [];
+          let got = 0;
+          while (true) {
+            const { done, value } = await reader.read();
+            if (done) break;
+            parts.push(value);
+            got += value.byteLength;
+            if (onBytes) onBytes(got, total || got, false);
+          }
+          bytes = new Uint8Array(got);
+          let pos = 0;
+          for (const p of parts) { bytes.set(p, pos); pos += p.byteLength; }
+        } else {
+          bytes = new Uint8Array(await res.arrayBuffer());
+          if (onBytes) onBytes(bytes.byteLength, bytes.byteLength, false);
+        }
+        cache.put(url, new Response(bytes, { headers: { 'Content-Type': 'application/octet-stream' } })).catch(() => {});
+        caches.keys().then(keys => keys.forEach(k => {
+          if (k.startsWith('family-cd-fp-') && k !== cacheName) caches.delete(k);
+        })).catch(() => {});
+        return bytes;
       } catch (_) {}
     }
-    return { res: await fetch(url), fromCache: false };
+    const res = await fetch(url);
+    if (!res.ok) throw new Error('声纹库加载失败，请检查网络');
+    const bytes = new Uint8Array(await res.arrayBuffer());
+    if (onBytes) onBytes(bytes.byteLength, bytes.byteLength, false);
+    return bytes;
+  }
+
+  async function gunzipBytes(gzUint8) {
+    if (typeof DecompressionStream === 'undefined') {
+      throw new Error('当前浏览器版本过旧，请用系统自带 Safari 或最新版微信打开');
+    }
+    const ds = new DecompressionStream('gzip');
+    const stream = new Blob([gzUint8]).stream().pipeThrough(ds);
+    return new Response(stream).arrayBuffer();
   }
 
   async function loadDB(onProgress) {
@@ -262,19 +264,50 @@
     if (onProgress) dbProgressListeners.push(onProgress);
     if (dbLoading) return dbLoading;
     dbLoading = (async () => {
-      emitDbProgress('正在连接声纹库（首次下载后将永久缓存在本机）…');
-      const [metaOut, binOut] = await Promise.all([
-        fetchCached('./fp_meta.json?v=4'),
-        fetchCached('./fingerprints.bin?v=4')
-      ]);
-      if (!metaOut.res.ok || !binOut.res.ok) throw new Error('声纹库加载失败，请检查网络');
-      const meta = await metaOut.res.json();
-      const buf = binOut.fromCache
-        ? await binOut.res.arrayBuffer()
-        : await readBufferWithProgress(binOut.res, '正在下载声纹库');
+      const CACHE_NAME = 'family-cd-fp-v4-gz';
+      const CHUNK_URLS = [
+        './fp_v4_0.dat?v=4',
+        './fp_v4_1.dat?v=4',
+        './fp_v4_2.dat?v=4',
+        './fp_v4_3.dat?v=4',
+      ];
+      emitDbProgress('正在 4 通道加速下载声纹库（共 11 MB，首次下载后永久缓存）…');
+
+      const chunkGot = [0, 0, 0, 0];
+      const chunkTot = [2880000, 2880000, 2880000, 2880000];
+      let lastEmit = 0;
+
+      const metaPromise = fetchCachedBytes('./fp_meta.json?v=4', null, CACHE_NAME)
+        .then(u8 => JSON.parse(new TextDecoder().decode(u8)));
+
+      const chunkPromises = CHUNK_URLS.map((url, idx) =>
+        fetchCachedBytes(url, (got, tot, fromCache) => {
+          chunkGot[idx] = got;
+          if (tot > 0) chunkTot[idx] = tot;
+          if (fromCache) return;
+          const now = Date.now();
+          if (now - lastEmit > 200) {
+            lastEmit = now;
+            const sumGot = chunkGot[0] + chunkGot[1] + chunkGot[2] + chunkGot[3];
+            const sumTot = chunkTot[0] + chunkTot[1] + chunkTot[2] + chunkTot[3];
+            const pct = Math.min(99, Math.round((sumGot / Math.max(1, sumTot)) * 100));
+            emitDbProgress(`4 通道加速下载声纹库 ${pct}%（${(sumGot / 1048576).toFixed(1)} / ${(sumTot / 1048576).toFixed(1)} MB）`);
+          }
+        }, CACHE_NAME)
+      );
+
+      const [meta, ...chunks] = await Promise.all([metaPromise, ...chunkPromises]);
+      emitDbProgress('正在极速解压声纹库…');
+      let gzLen = 0;
+      for (const c of chunks) gzLen += c.byteLength;
+      const gzMerged = new Uint8Array(gzLen);
+      let pos = 0;
+      for (const c of chunks) { gzMerged.set(c, pos); pos += c.byteLength; }
+
+      const buf = await gunzipBytes(gzMerged);
       const dv = new DataView(buf);
       const magic = String.fromCharCode(dv.getUint8(0), dv.getUint8(1), dv.getUint8(2), dv.getUint8(3));
-      if (magic !== 'FCD4') throw new Error('声纹库正在更新，请刷新页面后重试');
+      if (magic !== 'FCP4') throw new Error('声纹库正在更新，请刷新页面后重试');
       const numBuckets = dv.getUint32(4, true);
       const totalEntries = dv.getUint32(8, true);
       const counts = new Uint16Array(buf, 12, numBuckets);
@@ -285,8 +318,11 @@
         acc += counts[i];
       }
       offsets[numBuckets] = acc;
-      const postings = new Uint8Array(buf, 12 + numBuckets * 2, totalEntries * 3);
-      dbCache = { meta, offsets, postings, numBuckets };
+      const baseOff = 12 + numBuckets * 2;
+      const p0 = new Uint8Array(buf, baseOff, totalEntries);
+      const p1 = new Uint8Array(buf, baseOff + totalEntries, totalEntries);
+      const p2 = new Uint8Array(buf, baseOff + totalEntries * 2, totalEntries);
+      dbCache = { meta, offsets, p0, p1, p2, numBuckets };
       dbProgressListeners = [];
       return dbCache;
     })();
@@ -300,7 +336,7 @@
   }
 
   function matchHashes(qHashes, db) {
-    const { meta, offsets, postings } = db;
+    const { meta, offsets, p0, p1, p2 } = db;
     const votes = new Map();
     const bestPerTrack = new Float32Array(meta.length);
 
@@ -314,8 +350,7 @@
       if (cnt === 0) continue;
       const w = IDF_TBL[cnt < 4096 ? cnt : 4095] * mult;
       for (let p = s; p < e; p++) {
-        const b = p * 3;
-        const packed = postings[b] | (postings[b + 1] << 8) | (postings[b + 2] << 16);
+        const packed = p0[p] | (p1[p] << 8) | (p2[p] << 16);
         const trackId = packed >>> 15;
         const tdb = packed & 0x7FFF;
         const deltaBin = Math.round((tdb - tq) / 4);
